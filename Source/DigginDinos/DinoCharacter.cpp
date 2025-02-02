@@ -1,0 +1,55 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "DinoCharacter.h"
+#include "DinoConstants.h"
+#include "Camera/CameraComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Components/CapsuleComponent.h"
+// Sets default values
+ADinoCharacter::ADinoCharacter():
+	PlayerCamera(nullptr),
+	SpringArm(nullptr)
+{
+ 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+	SetRootComponent(GetCapsuleComponent());
+
+	SpringArm = CreateDefaultSubobject<USpringArmComponent>("Spring Arm");
+	SpringArm->SetupAttachment(GetCapsuleComponent());
+	SpringArm->TargetArmLength = DinoConstants::DefaultCamDistance;
+	SpringArm->bDoCollisionTest = true;
+	SpringArm->bUsePawnControlRotation = true;
+
+	PlayerCamera = CreateDefaultSubobject<UCameraComponent>("Camera");
+	PlayerCamera->bUsePawnControlRotation = false;
+	PlayerCamera->SetupAttachment(SpringArm);
+
+	GetCharacterMovement()->bOrientRotationToMovement = true;
+	bUseControllerRotationPitch = false;
+	bUseControllerRotationYaw = false;
+	bUseControllerRotationRoll = false;
+	GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxWalkSpeed;
+}
+
+// Called when the game starts or when spawned
+void ADinoCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+}
+
+// Called every frame
+void ADinoCharacter::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+}
+
+// Called to bind functionality to input
+void ADinoCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+}
+

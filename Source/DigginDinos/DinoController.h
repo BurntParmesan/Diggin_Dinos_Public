@@ -1,0 +1,81 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/PlayerController.h"
+#include "DinoController.generated.h"
+
+/**
+ * 
+ */
+UCLASS()
+class DIGGINDINOS_API ADinoController : public APlayerController
+{
+	GENERATED_BODY()
+
+public:
+	ADinoController();
+
+protected:
+	virtual void BeginPlay() override;
+	virtual void OnPossess(APawn* aPawn) override;
+	virtual void OnUnPossess() override;
+	virtual void SetupInputComponent() override;
+
+public:
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputMappingContext* InputMappingContext;
+	//movement related actions
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputAction* XMoveInputAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputAction* YMoveInputAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputAction* JumpInputAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputAction* SprintInputAction;
+
+
+	//Camera related actions
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputAction* LookInputAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputAction* MouseMoveAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputAction* MouseZoomInAction;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputAction* MouseZoomOutAction;
+
+protected:
+	//movement related actions
+	void OnXMovement(const struct FInputActionValue& Value);
+	void OnYMovement(const struct FInputActionValue& Value);
+
+	void OnJump(const struct FInputActionValue& Value);
+	void OnJumpReleased(const struct FInputActionValue& Value);
+
+	void OnSprint(const struct FInputActionValue& Value); 
+	void OnSprintReleased(const struct FInputActionValue& Value);
+
+	//camera related actions
+	void OnMouseMove(const struct FInputActionValue& Value);
+
+	void OnLook(const struct FInputActionValue& Value);
+	void OnLookReleased(const struct FInputActionValue& Value);
+
+	void OnMouseZoomIn(const struct FInputActionValue& Value);
+	void OnMouseZoomOut(const struct FInputActionValue& Value);
+
+private:
+	class ADinoCharacter* DinoCharacter;
+	class UEnhancedInputLocalPlayerSubsystem* InputSubsystem;
+
+	bool IsLookActive;
+};
