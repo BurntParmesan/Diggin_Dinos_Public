@@ -27,7 +27,7 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
 	class UInputMappingContext* InputMappingContext;
-	//movement related actions
+	//Movement related actions
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
 	class UInputAction* XMoveInputAction;
 
@@ -53,8 +53,12 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
 	class UInputAction* MouseZoomOutAction;
 
+	//Other actions
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputAction* InteractAction;
+
 protected:
-	//movement related actions
+	//Movement related actions
 	void OnXMovement(const struct FInputActionValue& Value);
 	void OnYMovement(const struct FInputActionValue& Value);
 
@@ -64,7 +68,7 @@ protected:
 	void OnSprint(const struct FInputActionValue& Value); 
 	void OnSprintReleased(const struct FInputActionValue& Value);
 
-	//camera related actions
+	//Camera related actions
 	void OnMouseMove(const struct FInputActionValue& Value);
 
 	void OnLook(const struct FInputActionValue& Value);
@@ -72,6 +76,9 @@ protected:
 
 	void OnMouseZoomIn(const struct FInputActionValue& Value);
 	void OnMouseZoomOut(const struct FInputActionValue& Value);
+
+	//Other actions
+	void OnInteract(const struct FInputActionValue& Value);
 
 private:
 	class ADinoCharacter* DinoCharacter;

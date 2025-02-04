@@ -7,10 +7,13 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "DigSite.h"
+
 // Sets default values
-ADinoCharacter::ADinoCharacter():
+ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
-	SpringArm(nullptr)
+	SpringArm(nullptr),
+	NearestDigSite(nullptr)
 {
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
@@ -43,6 +46,13 @@ void ADinoCharacter::BeginPlay()
 void ADinoCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	GEngine->ClearOnScreenDebugMessages();
+	if (NearestDigSite != nullptr)
+	{
+		DistanceToNearestSite = GetDistanceTo(NearestDigSite);
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("the distance to the nearest dig site is %f"), DistanceToNearestSite));
+	}
 
 }
 

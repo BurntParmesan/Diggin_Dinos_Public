@@ -11,6 +11,7 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "Engine.h"
 #include "DinoConstants.h"
+#include "GameConstants.h"
 
 ADinoController::ADinoController() :
 	InputMappingContext(nullptr),
@@ -132,6 +133,21 @@ void ADinoController::OnMouseZoomOut(const FInputActionValue& Value)
 	}
 }
 
+void ADinoController::OnInteract(const FInputActionValue& Value)
+{
+	if (DinoCharacter->NearestDigSite == nullptr)
+	{
+		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
+		DinoCharacter->NearestDigSite = gamemode->GetNearestDigSiteToPlayer();
+	}
+	else if (DinoCharacter->DistanceToNearestSite <= GameConstants::DigSiteInteractDistance)
+	{
+		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
+		gamemode->StartMiniGame(DinoCharacter->NearestDigSite);
+		DinoCharacter->NearestDigSite = nullptr;
+	}
+}
+
 void ADinoController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
@@ -153,6 +169,8 @@ void ADinoController::SetupInputComponent()
 
 		EnhancedInputComponent->BindAction(MouseZoomInAction, ETriggerEvent::Triggered, this, &ADinoController::OnMouseZoomIn);
 		EnhancedInputComponent->BindAction(MouseZoomOutAction, ETriggerEvent::Triggered, this, &ADinoController::OnMouseZoomOut);
+
+		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &ADinoController::OnInteract);
 	}
 
 }

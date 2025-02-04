@@ -6,6 +6,8 @@
 #include "GameFramework/Character.h"
 #include "DinoCharacter.generated.h"
 
+class ADigSite;
+
 UCLASS()
 class DIGGINDINOS_API ADinoCharacter : public ACharacter
 {
@@ -20,6 +22,9 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Camera")
 	class USpringArmComponent* SpringArm;
+
+	ADigSite* NearestDigSite;
+	float DistanceToNearestSite;
 
 protected:
 	// Called when the game starts or when spawned
