@@ -138,7 +138,7 @@ void ADinoController::OnInteract(const FInputActionValue& Value)
 	if (DinoCharacter->NearestDigSite == nullptr)
 	{
 		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
-		DinoCharacter->NearestDigSite = gamemode->GetNearestDigSiteToPlayer();
+		DinoCharacter->NearestDigSite = gamemode->GetNearestDigSiteToPlayer(DinoCharacter);
 	}
 	else if (DinoCharacter->DistanceToNearestSite <= GameConstants::DigSiteInteractDistance)
 	{

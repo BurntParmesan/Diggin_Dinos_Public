@@ -105,16 +105,16 @@ void ADiggingGameModeBase::MoveDigSite(ADigSite* DigSite)
 	DigSite->SetActorLocation(newPos);
 }
 
-ADigSite* ADiggingGameModeBase::GetNearestDigSiteToPlayer()
+ADigSite* ADiggingGameModeBase::GetNearestDigSiteToPlayer(ADinoCharacter* Player)
 {
 	ADigSite* NearestSite = DigSites[EDigSiteType::Beach][0];
-	float DistToNearestSite = Character->GetDistanceTo(NearestSite);
+	float DistToNearestSite = Player->GetDistanceTo(NearestSite);
 
 	for (auto pair : DigSites)
 	{
 		for (int i = 0; i < pair.Value.Num(); i++)
 		{
-			float dist = Character->GetDistanceTo(pair.Value[i]);
+			float dist = Player->GetDistanceTo(pair.Value[i]);
 
 			if (dist < DistToNearestSite)
 			{

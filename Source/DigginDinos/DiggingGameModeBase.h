@@ -7,9 +7,8 @@
 #include "DigSite.h"
 #include "DiggingGameModeBase.generated.h"
 
-/**
- * 
- */
+class ADinoCharacter;
+
 UCLASS()
 class DIGGINDINOS_API ADiggingGameModeBase : public AGameModeBase
 {
@@ -22,7 +21,7 @@ public:
 	TSubclassOf<class ADigSite> DigSiteTemplate;
 
 	void StartMiniGame(ADigSite* DigSite);
-	ADigSite* GetNearestDigSiteToPlayer();
+	ADigSite* GetNearestDigSiteToPlayer(ADinoCharacter* Player);
 
 protected:
 	virtual void BeginPlay() override;
