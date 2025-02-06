@@ -33,6 +33,7 @@ namespace GameConstants
 	};
 
 	constexpr float DigSiteInteractDistance = 60.0f;
+	constexpr float DigSiteMinDetectionDistance = 500.0f;
 
 	//Mini Game Constants
 	constexpr int NumMiniGameRows = 9;

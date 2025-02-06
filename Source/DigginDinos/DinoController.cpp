@@ -12,6 +12,7 @@
 #include "Engine.h"
 #include "DinoConstants.h"
 #include "GameConstants.h"
+#include "DigSiteManager.h"
 
 ADinoController::ADinoController() :
 	InputMappingContext(nullptr),
@@ -138,12 +139,12 @@ void ADinoController::OnInteract(const FInputActionValue& Value)
 	if (DinoCharacter->NearestDigSite == nullptr)
 	{
 		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
-		DinoCharacter->NearestDigSite = gamemode->GetNearestDigSiteToPlayer(DinoCharacter);
+		DinoCharacter->NearestDigSite = gamemode->GetDigSiteManager()->GetNearestDigSiteToPlayer(DinoCharacter);
 	}
 	else if (DinoCharacter->DistanceToNearestSite <= GameConstants::DigSiteInteractDistance)
 	{
 		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
-		gamemode->StartMiniGame(DinoCharacter->NearestDigSite);
+		gamemode->GetDigSiteManager()->StartMiniGame(DinoCharacter->NearestDigSite);
 		DinoCharacter->NearestDigSite = nullptr;
 	}
 }
