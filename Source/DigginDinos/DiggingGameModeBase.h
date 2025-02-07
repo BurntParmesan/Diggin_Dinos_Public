@@ -8,7 +8,7 @@
 #include "DiggingGameModeBase.generated.h"
 
 class ADinoCharacter;
-class ADigSiteManager;
+class CDigSiteManager;
 
 UCLASS()
 class DIGGINDINOS_API ADiggingGameModeBase : public AGameModeBase
@@ -18,8 +18,10 @@ class DIGGINDINOS_API ADiggingGameModeBase : public AGameModeBase
 public:
 	ADiggingGameModeBase();
 
-	ADigSiteManager* GetDigSiteManager();
-	void SetDigSiteManager(ADigSiteManager* manager);
+	CDigSiteManager* GetDigSiteManager();
+
+	UPROPERTY(EditAnyWhere, Category = "Templates")
+	TSubclassOf<class ADigSite> DigSiteTemplate;
 
 protected:
 	virtual void BeginPlay() override;
@@ -28,5 +30,5 @@ private:
 
 	UPROPERTY() class ADinoCharacter* Character;
 
-	ADigSiteManager* DigSiteManager;
+	CDigSiteManager* DigSiteManager;
 };

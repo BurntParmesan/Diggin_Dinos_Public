@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "ButtonUserWidget.h"
+#include "MiniGameGridButtonWidget.h"
 #include "MinigameWidget.h"
 #include "MiniGamePieceButtonWidget.generated.h"
 
@@ -11,12 +11,14 @@
  * 
  */
 UCLASS()
-class DIGGINDINOS_API UMiniGamePieceButtonWidget : public UButtonUserWidget
+class DIGGINDINOS_API UMiniGamePieceButtonWidget : public UMiniGameGridButtonWidget
 {
 	GENERATED_BODY()
 	
 public:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	EGamePieceType ActivePiece = EGamePieceType::Unknown;
 
-	void RandomizePiece();
+	UPROPERTY(BlueprintReadOnly)
+	int PieceCount;
 };

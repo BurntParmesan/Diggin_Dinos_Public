@@ -7,7 +7,6 @@
 #include "ButtonUserWidget.generated.h"
 
 class UButton;
-class UMinigameWidget;
 
 UCLASS()
 class DIGGINDINOS_API UButtonUserWidget : public UUserWidget
@@ -20,11 +19,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UButton> Button;
 
-	void SetParentMiniGame(UMinigameWidget* game);
-
 protected:
 	UFUNCTION()
-	void OnClicked();
-	
-	UMinigameWidget* ParentMinigame;
+	virtual void OnClicked();
+
+	UFUNCTION()
+	virtual void OnHovered();
 };

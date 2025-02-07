@@ -38,6 +38,6 @@ namespace GameConstants
 	//Mini Game Constants
 	constexpr int NumMiniGameRows = 9;
 	constexpr int NumMiniGameColumns = 9;
-	constexpr int NumActiveMiniGamePieces = 4;
-	constexpr int NumMiniGamePieceTypes = 7;
+	constexpr int NumInitialMiniGamePieces = 10;
+	constexpr int NumMiniGamePieceTypes = 6;
 }

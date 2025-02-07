@@ -10,18 +10,17 @@ UENUM(BlueprintType)
 enum class EGamePieceType : uint8
 {
 	Unknown			UMETA(DisplayName = "Unknown"),
-	O				UMETA(DisplayName = "O"),
-	I				UMETA(DisplayName = "I"),
-	S				UMETA(DisplayName = "S"),
-	Z				UMETA(DisplayName = "Z"),
+	Square			UMETA(DisplayName = "Square"),
+	BigCorner		UMETA(DisplayName = "BigCorner"),
+	SmallCorner		UMETA(DisplayName = "SmallCorner"),
+	Line			UMETA(DisplayName = "Line"),
 	L				UMETA(DisplayName = "L"),
-	J				UMETA(DisplayName = "J"),
 	T				UMETA(DisplayName = "T")
 };
 
 class UGridPanel;
-class UVerticalBox;
 class UButtonUserWidget;
+class UMiniGamePieceButtonWidget;
 
 UCLASS()
 class DIGGINDINOS_API UMinigameWidget : public UUserWidget
@@ -29,21 +28,18 @@ class DIGGINDINOS_API UMinigameWidget : public UUserWidget
 	GENERATED_BODY()
 public:
 	virtual void NativeConstruct() override;
-
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UGridPanel> GridPanel;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
-	TObjectPtr<UVerticalBox> VerticalBox;
+	TMap<EGamePieceType, UMiniGamePieceButtonWidget*>  PieceButtons;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
 	TSubclassOf<UUserWidget> GridButtonWidgetTemplate;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
-	TSubclassOf<UUserWidget> PieceButtonWidgetTemplate;
-
 	void OnButtonPressed(UButtonUserWidget* pressedButton);
 
 protected:
-	UButtonUserWidget* ActivePieceButton;
+	UMiniGamePieceButtonWidget* ActivePieceButton = nullptr;
 };

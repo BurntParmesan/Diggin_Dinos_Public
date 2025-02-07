@@ -3,21 +3,19 @@
 
 #include "ButtonUserWidget.h"
 #include "Components/Button.h"
-#include "MinigameWidget.h"
 
 void UButtonUserWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
 
 	Button->OnClicked.AddDynamic(this, &UButtonUserWidget::OnClicked);
-}
-
-void UButtonUserWidget::SetParentMiniGame(UMinigameWidget* game)
-{
-	ParentMinigame = game;
+	Button->OnHovered.AddDynamic(this, &UButtonUserWidget::OnHovered);
 }
 
 void UButtonUserWidget::OnClicked()
 {
-	ParentMinigame->OnButtonPressed(this);
+}
+
+void UButtonUserWidget::OnHovered()
+{
 }

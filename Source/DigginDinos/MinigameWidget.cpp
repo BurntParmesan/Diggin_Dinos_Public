@@ -3,9 +3,8 @@
 
 #include "MinigameWidget.h"
 #include "Components/GridPanel.h"
-#include "Components/VerticalBox.h"
 #include "Components/Button.h"
-#include "ButtonUserWidget.h"
+#include "MiniGameGridButtonWidget.h"
 #include "MiniGamePieceButtonWidget.h"
 #include "GameConstants.h"
 
@@ -13,28 +12,38 @@ void UMinigameWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
 
+	//Generate Grid
 	for (int i = 0; i < GameConstants::NumMiniGameRows; i++)
 	{
 		for (int j = 0; j < GameConstants::NumMiniGameColumns; j++)
 		{
-			UButtonUserWidget* widget = CreateWidget<UButtonUserWidget>(this, GridButtonWidgetTemplate);
+			UMiniGameGridButtonWidget* widget = CreateWidget<UMiniGameGridButtonWidget>(this, GridButtonWidgetTemplate);
 			GridPanel->AddChildToGrid(widget, i, j);
 			widget->SetParentMiniGame(this);
 		}
 	}
 
-	for (int i = 0; i < GameConstants::NumActiveMiniGamePieces; i++)
+	//Randomize Pieces
+	for (int i = 0; i < GameConstants::NumInitialMiniGamePieces; i++)
 	{
-		UButtonUserWidget* widget = CreateWidget<UMiniGamePieceButtonWidget>(this, PieceButtonWidgetTemplate);
-		VerticalBox->AddChildToVerticalBox(widget);
-		widget->SetParentMiniGame(this);
+		EGamePieceType randPiece = EGamePieceType(FMath::RandRange(1, GameConstants::NumMiniGamePieceTypes));
+		PieceButtons[randPiece]->PieceCount++;
 	}
 }
 
 void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 {
-	if (pressedButton->GetParent() == Cast<UPanelWidget>(VerticalBox))
+	UMiniGamePieceButtonWidget* pieceButton = Cast<UMiniGamePieceButtonWidget>(pressedButton);
+	if (pieceButton != nullptr)
 	{
+		ActivePieceButton = pieceButton;
+	}
+	else if (ActivePieceButton != nullptr)
+	{
+		UMiniGameGridButtonWidget* gridButton = Cast<UMiniGameGridButtonWidget>(pressedButton);
+		if (gridButton != nullptr)
+		{
 
+		}
 	}
 }
