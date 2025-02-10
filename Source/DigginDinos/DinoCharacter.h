@@ -26,9 +26,15 @@ public:
 	ADigSite* NearestDigSite;
 	float DistanceToNearestSite;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Phone")
+	TSubclassOf<class UPhoneWidget> phoneWidgetTemplate;
+
+	UPhoneWidget* phoneWidget;
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+
 
 public:	
 	// Called every frame

@@ -7,6 +7,7 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "PhoneWidget.h"
 #include "DigSite.h"
 
 // Sets default values
@@ -34,12 +35,20 @@ ADinoCharacter::ADinoCharacter() :
 	bUseControllerRotationYaw = false;
 	bUseControllerRotationRoll = false;
 	GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxWalkSpeed;
+
+
 }
 
 // Called when the game starts or when spawned
 void ADinoCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+
+	//phoneWidget = GetWorld()->SpawnActor<UPhoneWidget>(phoneWidgetTemplate);
+	phoneWidget = CreateWidget<UPhoneWidget>(GetWorld(), phoneWidgetTemplate);
+	phoneWidget->AddToViewport();
+	//GetWorld()->GetGameViewport()->AddToRoot()
+	//phoneWidget->SetState(EPhoneState::Inactive);
 }
 
 // Called every frame

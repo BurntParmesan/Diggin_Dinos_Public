@@ -13,6 +13,7 @@
 #include "DinoConstants.h"
 #include "GameConstants.h"
 #include "DigSiteManager.h"
+#include "PhoneWidget.h"
 
 ADinoController::ADinoController() :
 	InputMappingContext(nullptr),
@@ -149,6 +150,11 @@ void ADinoController::OnInteract(const FInputActionValue& Value)
 	}
 }
 
+void ADinoController::OnPhoneToggle(const FInputActionValue& Value)
+{
+	DinoCharacter->phoneWidget->ToggleState();
+}
+
 void ADinoController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
@@ -172,6 +178,9 @@ void ADinoController::SetupInputComponent()
 		EnhancedInputComponent->BindAction(MouseZoomOutAction, ETriggerEvent::Triggered, this, &ADinoController::OnMouseZoomOut);
 
 		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &ADinoController::OnInteract);
+
+		EnhancedInputComponent->BindAction(PhoneToggleAction, ETriggerEvent::Started, this, &ADinoController::OnPhoneToggle);
+
 	}
 
 }
