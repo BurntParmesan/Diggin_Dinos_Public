@@ -58,6 +58,11 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 			ActivePieceButton = pieceButton;
 			pieceButton->SetColorAndOpacity(pieceButton->PressedColor);
 		}
+
+		/*for (int i = 0; i < HoveredGridButtons.Num(); i++)
+		{
+			HoveredGridButtons[i]->Button->SetStyle(HoveredGridButtons[i]->DefaultStyle);
+		}*/
 		
 	}
 	else if (ActivePieceButton != nullptr)
@@ -84,19 +89,7 @@ void UMinigameWidget::OnButtonHovered(UButtonUserWidget* hoveredButton)
 		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(hoveredButton);
 		if (button != nullptr)
 		{
-
 			FindHoveredGridButtons(GridPanel->GetChildIndex(hoveredButton));
-
-			//int x = GridPanel->GetChildIndex(Cast<UWidget>(pressedButton));
-			//UMiniGameGridButtonWidget* y = Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(x + 1));
-			//FButtonStyle f = y->Button->GetStyle();
-			//f.Normal = f.Hovered;
-			//y->Button->SetStyle(f);
-
-			//button->SetColorAndOpacity(button->HoveredColor);
-			//FButtonStyle f;
-			//button->Button->SetStyle();
-
 		}
 	}
 }
@@ -105,8 +98,14 @@ void UMinigameWidget::FindHoveredGridButtons(int GridButtonIndex)
 {
 	if (ActivePieceButton != nullptr)
 	{
+		//Reset old hovered buttons
+		for (int i = 0; i < HoveredGridButtons.Num(); i++)
+		{
+			HoveredGridButtons[i]->Button->SetStyle(HoveredGridButtons[i]->DefaultStyle);
+		}
 		HoveredGridButtons.Empty();
 
+		//Find indices of buttons in shape
 		TArray<int> indices;
 		indices.Add(GridButtonIndex);
 
@@ -162,12 +161,14 @@ void UMinigameWidget::FindHoveredGridButtons(int GridButtonIndex)
 			}
 		}
 
-		
-
-		//Get button at each index
+		//Get button at each index and set style to hovered
 		for (int i = 0; i < indices.Num(); i++)
 		{
-			HoveredGridButtons.Add(Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i])));
+			UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i]));
+			HoveredGridButtons.Add(button);
+			FButtonStyle style = button->Button->GetStyle();
+			style.Normal = style.Hovered;
+			button->Button->SetStyle(style);
 		}
 	}
 }

@@ -7,6 +7,7 @@
 #include "MiniGameGridButtonWidget.generated.h"
 
 class UMinigameWidget;
+struct FButtonStyle;
 
 UCLASS()
 class DIGGINDINOS_API UMiniGameGridButtonWidget : public UButtonUserWidget
@@ -26,6 +27,8 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Colors")
 	FLinearColor PressedColor;
+
+	FButtonStyle DefaultStyle;
 
 protected:
 	virtual void OnClicked() override;
