@@ -6,6 +6,13 @@
 #include "Blueprint/UserWidget.h"
 #include "PhoneAppWidget.generated.h"
 
+UENUM(BlueprintType)
+enum class EPhoneAppState : uint8
+{
+	Unknown			UMETA(DisplayName = "Unknown"),
+	Active			UMETA(DisplayName = "Active"),
+	Inactive		UMETA(DisplayName = "Inactive")
+};
 /**
  * 
  */
@@ -16,5 +23,13 @@ class DIGGINDINOS_API UPhoneAppWidget : public UUserWidget
 public:
 	virtual void NativeConstruct() override;
 
-	virtual void Init() = 0;
+	virtual void Init();
+
+	class ADinoCharacter* character;
+
+	void ToggleState();
+	void SetState(EPhoneAppState newState);
+protected:
+	EPhoneAppState state;
+
 };

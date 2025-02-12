@@ -3,9 +3,11 @@
 #include "PhoneWidget.h"
 #include "PhoneApp.h"
 #include "Components/UniformGridPanel.h"
-#include "Components/CanvasPanel.h"
+#include "Components/Overlay.h"
 #include "PhoneAppButtonWidget.h"
 #include "PhoneAppWidget.h"
+#include "DinoCharacter.h"
+#include "Components/Button.h"
 
 
 void UPhoneWidget::NativeConstruct()
@@ -19,11 +21,20 @@ void UPhoneWidget::NativeConstruct()
 		Apps.Push(app);
 		//creating the app button
 		app->AppButton = CreateWidget<UPhoneAppButtonWidget>(this, app->AppButtonTemplate);
+		app->AppButton->parentApp = app;
+		//app->AppButton->OnClicked.AddDynamic(this, &UPhoneAppButtonWidget::LaunchApp);
 		GridPanel->AddChildToUniformGrid(app->AppButton,0,i);
 		//creating the app content
+
+		//TODO: SETUP CHARACTER REFRENCE TO GET DISTANCE FOR BONE METER
+		//SETUP BUTTON TRIGGERING THE APP
+		//SETUP UI
+		//SETUP BONE APP
 		app->AppContents = CreateWidget<UPhoneAppWidget>(this, app->AppContentsTemplate);
+		app->AppContents->character = Cast<ADinoCharacter>(GetPlayerContext().GetPlayerController()->GetCharacter());
 		app->AppContents->Init();
-		AppCanvas->AddChildToCanvas(app->AppContents);
+		AppCanvas->AddChildToOverlay(app->AppContents);
+
 	}
 	SetState(EPhoneState::Inactive);
 }
@@ -38,10 +49,11 @@ void UPhoneWidget::SetState(EPhoneState newState)
 		case EPhoneState::Unknown:
 			break;
 		case EPhoneState::Active:
-			Visibility = ESlateVisibility::Visible;
+			SetVisibility(ESlateVisibility::Visible);
 			break;
 		case EPhoneState::Inactive:
-			Visibility = ESlateVisibility::Hidden;
+			SetVisibility(ESlateVisibility::Hidden);
+
 			break;
 		default:
 			break;

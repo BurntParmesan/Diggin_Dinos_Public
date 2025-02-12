@@ -16,6 +16,10 @@ class DIGGINDINOS_API UPhoneAppButtonWidget : public UButtonUserWidget
 public:
 	virtual void NativeConstruct() override;
 
+	class UPhoneApp* parentApp;
+	//virtual void LaunchApp();
+
 protected:
 	virtual void OnClicked() override;
+
 };

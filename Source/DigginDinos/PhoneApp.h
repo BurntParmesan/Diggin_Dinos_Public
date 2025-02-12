@@ -18,8 +18,8 @@ public:
 		TSubclassOf<class UPhoneAppWidget>  AppContentsTemplate;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
-	TSubclassOf<class UUserWidget> AppButtonTemplate;
+	TSubclassOf<class UPhoneAppButtonWidget> AppButtonTemplate;
 
 	UPhoneAppWidget* AppContents;
-	UUserWidget* AppButton;
+	UPhoneAppButtonWidget* AppButton;
 };

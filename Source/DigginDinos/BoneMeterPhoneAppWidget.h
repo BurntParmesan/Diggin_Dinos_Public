@@ -9,6 +9,7 @@
 /**
  * 
  */
+class UImage;
 UCLASS()
 class DIGGINDINOS_API UBoneMeterPhoneAppWidget : public UPhoneAppWidget
 {
@@ -16,4 +17,10 @@ class DIGGINDINOS_API UBoneMeterPhoneAppWidget : public UPhoneAppWidget
 	
 public:
 	virtual void Init() override;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UImage> Needle;
+
+protected:
+	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 };

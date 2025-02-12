@@ -19,7 +19,7 @@ enum class EPhoneState : uint8
 };
 class UUniformGridPanel;
 class UPhoneApp;
-class UCanvasPanel;
+class UOverlay;
 UCLASS()
 class DIGGINDINOS_API UPhoneWidget : public UUserWidget
 {
@@ -40,7 +40,7 @@ public:
 	TObjectPtr<UUniformGridPanel> GridPanel;
 
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
-	TObjectPtr<UCanvasPanel> AppCanvas;
+	TObjectPtr<UOverlay> AppCanvas;
 
 	UFUNCTION()
 	void SetState(EPhoneState newState);
