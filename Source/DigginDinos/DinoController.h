@@ -57,6 +57,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
 	class UInputAction* InteractAction;
 
+	//Options
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Options")
+	bool InvertLookY;
+
 protected:
 	//Movement related actions
 	void OnXMovement(const struct FInputActionValue& Value);

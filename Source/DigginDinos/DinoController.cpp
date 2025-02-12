@@ -26,7 +26,8 @@ ADinoController::ADinoController() :
 	MouseZoomInAction(nullptr),
 	MouseZoomOutAction(nullptr),
 	DinoCharacter(nullptr),
-	IsLookActive(false)
+	IsLookActive(false),
+	InvertLookY(false)
 {
 }
 
@@ -55,7 +56,14 @@ void ADinoController::OnMouseMove(const struct FInputActionValue& Value)
 	if (IsLookActive) {
 		FVector2D Direction = Value.Get<FVector2D>();
 		DinoCharacter->AddControllerYawInput(Direction.X);
-		DinoCharacter->AddControllerPitchInput(Direction.Y);
+		if (InvertLookY == true)
+		{
+			DinoCharacter->AddControllerPitchInput(Direction.Y * -1);
+		}
+		else
+		{
+			DinoCharacter->AddControllerPitchInput(Direction.Y);
+		}
 		int winsizeX;
 		int winsizeY;
 	GetViewportSize(winsizeX,winsizeY);

@@ -3,9 +3,12 @@
 
 #include "MiniGameGridButtonWidget.h"
 #include "MinigameWidget.h"
+#include "Components/Button.h"
 
 void UMiniGameGridButtonWidget::NativeConstruct()
 {
+	Button->OnClicked.AddDynamic(this, &UMiniGameGridButtonWidget::OnClicked);
+	Button->OnHovered.AddDynamic(this, &UMiniGameGridButtonWidget::OnHovered);
 }
 
 void UMiniGameGridButtonWidget::SetParentMiniGame(UMinigameWidget* game)
@@ -16,4 +19,9 @@ void UMiniGameGridButtonWidget::SetParentMiniGame(UMinigameWidget* game)
 void UMiniGameGridButtonWidget::OnClicked()
 {
 	ParentMiniGame->OnButtonPressed(this);
+}
+
+void UMiniGameGridButtonWidget::OnHovered()
+{
+	ParentMiniGame->OnButtonHovered(this);
 }

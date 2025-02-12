@@ -18,9 +18,20 @@ public:
 
 	void SetParentMiniGame(UMinigameWidget* game);
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Colors")
+	FLinearColor BaseColor;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Colors")
+	FLinearColor HoveredColor;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Colors")
+	FLinearColor PressedColor;
+
 protected:
 	virtual void OnClicked() override;
 
 	UMinigameWidget* ParentMiniGame;
-	
+
+private:
+	void OnHovered() override;
 };

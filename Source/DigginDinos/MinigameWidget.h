@@ -19,8 +19,10 @@ enum class EGamePieceType : uint8
 };
 
 class UGridPanel;
+class UUniformGridPanel;
 class UButtonUserWidget;
 class UMiniGamePieceButtonWidget;
+class UMiniGameGridButtonWidget;
 
 UCLASS()
 class DIGGINDINOS_API UMinigameWidget : public UUserWidget
@@ -33,13 +35,19 @@ public:
 	TObjectPtr<UGridPanel> GridPanel;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
-	TMap<EGamePieceType, UMiniGamePieceButtonWidget*>  PieceButtons;
+	TObjectPtr<UUniformGridPanel> PieceButtonGridPanel;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
 	TSubclassOf<UUserWidget> GridButtonWidgetTemplate;
 
 	void OnButtonPressed(UButtonUserWidget* pressedButton);
+	void OnButtonHovered(UButtonUserWidget* hoveredButton);
 
 protected:
+
+	void FindHoveredGridButtons(int GridButtonIndex);
+
 	UMiniGamePieceButtonWidget* ActivePieceButton = nullptr;
+	TMap<EGamePieceType, UMiniGamePieceButtonWidget*>  PieceButtons;
+	TArray<UMiniGameGridButtonWidget*> HoveredGridButtons;
 };
