@@ -137,12 +137,8 @@ void ADinoController::OnMouseZoomOut(const FInputActionValue& Value)
 
 void ADinoController::OnInteract(const FInputActionValue& Value)
 {
-	if (DinoCharacter->NearestDigSite == nullptr)
-	{
-		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
-		DinoCharacter->NearestDigSite = gamemode->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(DinoCharacter);
-	}
-	else if (DinoCharacter->DistanceToNearestSite <= GameConstants::DigSiteInteractDistance)
+	//move to F button
+	 if (DinoCharacter->NearestDigSite != nullptr && DinoCharacter->DistanceToNearestSite <= GameConstants::DigSiteInteractDistance)
 	{
 		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
 		gamemode->GetDigSiteManager()->StartMiniGame(DinoCharacter->NearestDigSite);
