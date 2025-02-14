@@ -4,6 +4,7 @@
 #include "PhoneAppButtonWidget.h"
 #include "PhoneApp.h"
 #include "PhoneAppWidget.h"
+#include "PhoneWidget.h"
 
 void UPhoneAppButtonWidget::NativeConstruct()
 {
@@ -13,6 +14,7 @@ void UPhoneAppButtonWidget::NativeConstruct()
 
 void UPhoneAppButtonWidget::OnClicked()
 {
+	phone->CloseAllApps();
 	parentApp->AppContents->ToggleState();
 }
 

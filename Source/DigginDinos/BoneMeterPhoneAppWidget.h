@@ -20,6 +20,7 @@ enum class EBoneMeterState : uint8
  */
 class UImage;
 class UButton;
+class UTextBlock;
 UCLASS()
 class DIGGINDINOS_API UBoneMeterPhoneAppWidget : public UPhoneAppWidget
 {
@@ -37,21 +38,30 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UButton> StopBtn;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UTextBlock> StatusText;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float NeedleMinAngle;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float NeedleMaxAngle;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FText stoppedStatusText;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FText runningStatusText;
+
 	UFUNCTION()
-	void OnStartClicked();
+	void OnStart();
 	UFUNCTION()
-	void OnStopClicked();
+	void OnStop();
 protected:
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 
 	float characterStartDistance;
 
-
 	EBoneMeterState boneMeterState;
+
 };

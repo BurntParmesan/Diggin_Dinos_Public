@@ -17,6 +17,7 @@ public:
 	virtual void NativeConstruct() override;
 
 	class UPhoneApp* parentApp;
+	class UPhoneWidget* phone;
 	//virtual void LaunchApp();
 
 protected:

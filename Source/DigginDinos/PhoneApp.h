@@ -6,7 +6,7 @@
 #include "GameFramework/Actor.h"
 #include "PhoneApp.generated.h"
 
-UCLASS()
+UCLASS(Blueprintable)
 class DIGGINDINOS_API UPhoneApp :public UObject
 {
 	GENERATED_BODY()

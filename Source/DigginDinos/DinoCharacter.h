@@ -31,6 +31,8 @@ public:
 
 	UPhoneWidget* phoneWidget;
 
+	class UBoneMeterPhoneAppWidget* boneMeterApp;
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

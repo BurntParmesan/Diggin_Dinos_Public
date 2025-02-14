@@ -23,6 +23,7 @@ void UPhoneWidget::NativeConstruct()
 			//creating the app button
 			app->AppButton = CreateWidget<UPhoneAppButtonWidget>(this, app->AppButtonTemplate);
 			app->AppButton->parentApp = app;
+			app->AppButton->phone = this;
 			//app->AppButton->OnClicked.AddDynamic(this, &UPhoneAppButtonWidget::LaunchApp);
 			if (i > 1) {
 				GridPanel->AddChildToUniformGrid(app->AppButton, 1, i-2);
@@ -75,5 +76,11 @@ void UPhoneWidget::ToggleState() {
 	}
 	else {
 		SetState(EPhoneState::Inactive);
+	}
+}
+
+void UPhoneWidget::CloseAllApps() {
+	for (UPhoneApp* app : Apps) {
+		app->AppContents->SetState(EPhoneAppState::Inactive);
 	}
 }

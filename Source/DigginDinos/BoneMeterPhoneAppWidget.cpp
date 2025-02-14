@@ -8,14 +8,18 @@
 #include "Components/Button.h"
 #include "DiggingGameModeBase.h"
 #include "DigSiteManager.h"
+#include "Components/TextBlock.h"
+
 void UBoneMeterPhoneAppWidget::Init()
 {
 	//perform setup here
 	SetVisibility(ESlateVisibility::Hidden);
 	state = EPhoneAppState::Inactive;
-	StartBtn->OnClicked.AddDynamic(this, &UBoneMeterPhoneAppWidget::OnStartClicked);
-	StopBtn->OnClicked.AddDynamic(this, &UBoneMeterPhoneAppWidget::OnStopClicked);
+	StartBtn->OnClicked.AddDynamic(this, &UBoneMeterPhoneAppWidget::OnStart);
+	StopBtn->OnClicked.AddDynamic(this, &UBoneMeterPhoneAppWidget::OnStop);
 	boneMeterState = EBoneMeterState::Inactive;
+	StatusText->SetText(stoppedStatusText);
+	character->boneMeterApp = this;
 }
 
 void UBoneMeterPhoneAppWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
@@ -27,29 +31,23 @@ void UBoneMeterPhoneAppWidget::NativeTick(const FGeometry& MyGeometry, float InD
 	}
 }
 
-void UBoneMeterPhoneAppWidget::OnStartClicked()
+void UBoneMeterPhoneAppWidget::OnStart()
 {
 	if (boneMeterState == EBoneMeterState::Inactive) {
 		boneMeterState = EBoneMeterState::Active;
 		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
 		character->NearestDigSite = gamemode->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(character);
 		characterStartDistance = character->GetDistanceTo(character->NearestDigSite);
+		StatusText->SetText(runningStatusText);
 	}
 }
 
-void UBoneMeterPhoneAppWidget::OnStopClicked()
+void UBoneMeterPhoneAppWidget::OnStop()
 {
 	if (boneMeterState == EBoneMeterState::Active) {
 		boneMeterState = EBoneMeterState::Inactive;
 		characterStartDistance = 0.0f;
+		StatusText->SetText(stoppedStatusText);
+
 	}
 }
-
-
-//okay
-//need to implement the start and stop buttons
-//the start will replace the logic bound to e right now
-//and it'll store the players location at the time of pressing it
-//the stop button will just set it back to the start
-
-//need to go back to stopped once the thing is digged up

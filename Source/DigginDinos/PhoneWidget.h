@@ -48,6 +48,8 @@ public:
 	UFUNCTION()
 	void ToggleState();
 
+	UFUNCTION()
+	void CloseAllApps();
 protected:
 	EPhoneState state;
 
