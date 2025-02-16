@@ -6,15 +6,6 @@
 #include "PhoneAppWidget.h"
 #include "BoneMeterPhoneAppWidget.generated.h"
 
-
-UENUM(BlueprintType)
-enum class EBoneMeterState : uint8
-{
-	Unknown			UMETA(DisplayName = "Unknown"),
-	Active			UMETA(DisplayName = "Active"),
-	Inactive		UMETA(DisplayName = "Inactive")
-};
-
 /**
  * 
  */
@@ -42,12 +33,6 @@ public:
 	TObjectPtr<UTextBlock> StatusText;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float NeedleMinAngle;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float NeedleMaxAngle;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FText stoppedStatusText;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
@@ -57,11 +42,10 @@ public:
 	void OnStart();
 	UFUNCTION()
 	void OnStop();
+
+	UFUNCTION()
+	void SetNeedle(float angle);
 protected:
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
-
-	float characterStartDistance;
-
-	EBoneMeterState boneMeterState;
 
 };

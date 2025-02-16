@@ -42,6 +42,9 @@ public:
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UOverlay> AppCanvas;
 
+	UPROPERTY()
+	class UPhoneContainerWidget* containerWidget;
+
 	UFUNCTION()
 	void SetState(EPhoneState newState);
 
@@ -50,6 +53,9 @@ public:
 
 	UFUNCTION()
 	void CloseAllApps();
+
+	UFUNCTION()
+	void Init(UPhoneContainerWidget* container);
 protected:
 	EPhoneState state;
 

@@ -14,4 +14,6 @@ class DIGGINDINOS_API UClosetPhoneApp : public UPhoneApp
 {
 	GENERATED_BODY()
 	
+public:
+	virtual void Init() override;
 };

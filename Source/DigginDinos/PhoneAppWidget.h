@@ -25,7 +25,7 @@ public:
 
 	virtual void Init();
 
-	class ADinoCharacter* character;
+	class UPhoneApp* parentApp;
 
 	void ToggleState();
 	void SetState(EPhoneAppState newState);

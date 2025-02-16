@@ -3,3 +3,20 @@
 
 #include "ArtifactPhoneApp.h"
 
+void UArtifactPhoneApp::Init()
+{
+}
+
+//void UArtifactPhoneApp::Tick(float DeltaTime)
+//{
+//}
+//
+//bool UArtifactPhoneApp::IsTickable() const
+//{
+//	return true;
+//}
+//
+//TStatId UArtifactPhoneApp::GetStatId() const
+//{
+//	return TStatId();
+//}

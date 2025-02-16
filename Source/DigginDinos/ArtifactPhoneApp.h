@@ -14,4 +14,11 @@ class DIGGINDINOS_API UArtifactPhoneApp : public UPhoneApp
 {
 	GENERATED_BODY()
 	
+public:
+	 virtual void Init() override;
+protected:
+	// virtual void Tick(float DeltaTime) override;
+	// virtual bool IsTickable() const override ;
+ //TStatId GetStatId() const ;
+
 };

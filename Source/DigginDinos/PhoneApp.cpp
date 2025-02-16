@@ -2,12 +2,3 @@
 
 
 #include "PhoneApp.h"
-
-// Sets default values
-UPhoneApp::UPhoneApp()
-{
-
-
-}
-
-

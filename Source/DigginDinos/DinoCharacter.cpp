@@ -9,12 +9,12 @@
 #include "Components/CapsuleComponent.h"
 #include "PhoneWidget.h"
 #include "DigSite.h"
+#include "PhoneContainerWidget.h"
 
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
-	SpringArm(nullptr),
-	NearestDigSite(nullptr)
+	SpringArm(nullptr)
 {
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
@@ -45,7 +45,7 @@ void ADinoCharacter::BeginPlay()
 	Super::BeginPlay();
 
 	//phoneWidget = GetWorld()->SpawnActor<UPhoneWidget>(phoneWidgetTemplate);
-	phoneWidget = CreateWidget<UPhoneWidget>(GetWorld(), phoneWidgetTemplate);
+	phoneWidget = CreateWidget<UPhoneContainerWidget>(GetWorld(), phoneWidgetTemplate);
 	phoneWidget->AddToViewport();
 	//GetWorld()->GetGameViewport()->AddToRoot()
 	//phoneWidget->SetState(EPhoneState::Inactive);
@@ -56,12 +56,12 @@ void ADinoCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	GEngine->ClearOnScreenDebugMessages();
-	if (NearestDigSite != nullptr)
-	{
-		DistanceToNearestSite = GetDistanceTo(NearestDigSite);
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("the distance to the nearest dig site is %f"), DistanceToNearestSite));
-	}
+	//GEngine->ClearOnScreenDebugMessages();
+	//if (NearestDigSite != nullptr)
+	//{
+	//	DistanceToNearestSite = GetDistanceTo(NearestDigSite);
+	//	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("the distance to the nearest dig site is %f"), DistanceToNearestSite));
+	//}
 
 }
 
