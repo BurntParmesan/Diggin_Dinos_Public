@@ -47,7 +47,7 @@ protected:
 
 	void FindHoveredGridButtons(int anchorIndex);
 	void CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor);
-	void RotateGridShape(TArray<int>& indices, int& anchor);
+	void GenerateRotatedShape(TArray<FVector2D>& relativeCoordinates);
 
 	UMiniGamePieceButtonWidget* ActivePieceButton = nullptr;
 	TMap<EGamePieceType, UMiniGamePieceButtonWidget*> PieceButtons;

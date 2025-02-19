@@ -101,44 +101,21 @@ void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 
 		//Find indices of buttons in shape
 		TArray<int> indices;
-		indices.Add(anchorIndex);
+		TArray<FVector2D> RelativeCoordinates;
 
-		switch (ActivePieceButton->ActivePiece)
+		GenerateRotatedShape(RelativeCoordinates);
+		int anchorX = anchorIndex % GameConstants::NumMiniGameColumns;
+		int anchorY = anchorIndex / GameConstants::NumMiniGameColumns;
+
+		for (int i = 0; i < RelativeCoordinates.Num(); i++)
 		{
-		case EGamePieceType::Square:
-			indices.Add(anchorIndex - GameConstants::NumMiniGameColumns);
-			indices.Add(anchorIndex - GameConstants::NumMiniGameColumns + 1);
-			indices.Add(anchorIndex + 1);
-			break;
-		case EGamePieceType::BigCorner:
-			indices.Add(anchorIndex - 1);
-			indices.Add(anchorIndex - 2);
-			indices.Add(anchorIndex + GameConstants::NumMiniGameColumns);
-			indices.Add(anchorIndex + GameConstants::NumMiniGameColumns * 2);
-			break;
-		case EGamePieceType::SmallCorner:
-			indices.Add(anchorIndex + 1);
-			indices.Add(anchorIndex + GameConstants::NumMiniGameColumns);
-			break;
-		case EGamePieceType::Line:
-			indices.Add(anchorIndex - GameConstants::NumMiniGameColumns);
-			indices.Add(anchorIndex + GameConstants::NumMiniGameColumns);
-			break;
-		case EGamePieceType::L:
-			indices.Add(anchorIndex - GameConstants::NumMiniGameColumns);
-			indices.Add(anchorIndex - GameConstants::NumMiniGameColumns * 2);
-			indices.Add(anchorIndex + 1);
-			break;
-		case EGamePieceType::T:
-			indices.Add(anchorIndex - GameConstants::NumMiniGameColumns);
-			indices.Add(anchorIndex + GameConstants::NumMiniGameColumns);
-			indices.Add(anchorIndex + 1);
-			break;
-		}
+			int indexX = RelativeCoordinates[i].X + anchorX;
+			int indexY = RelativeCoordinates[i].Y + anchorY;
 
+			indices.Add(indexY * GameConstants::NumMiniGameColumns + indexX);
+		}
+		
 		CheckIndiciesAreOnGrid(indices, anchorIndex);
-		//RotateGridShape(indices, anchorIndex);
-		//CheckIndiciesAreOnGrid(indices, anchorIndex);
 		
 		//Get button at each index and set style to hovered
 		for (int i = 0; i < indices.Num(); i++)
@@ -156,16 +133,6 @@ void UMinigameWidget::CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor)
 {
 	indices.Sort();
 
-	int anchorListPos;
-	for (int i = 0; i < indices.Num() - 1; i++)
-	{
-		if (indices[i] == anchor)
-		{
-			anchorListPos = i;
-			break;
-		}
-	}
-
 	//Check if shape loops horizontally
 	for (int i = 0; i < indices.Num() - 1; i++)
 	{
@@ -180,7 +147,7 @@ void UMinigameWidget::CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor)
 		if (x2 < 0)
 			x2 += GameConstants::NumMiniGameColumns - 1;
 
-		if (abs(x1 - x2) > 1)
+		if (abs(x1 - x2) > 2)
 		{
 			int mouseX = anchor % GameConstants::NumMiniGameColumns;
 			if (mouseX > GameConstants::NumMiniGameColumns / 2)
@@ -217,43 +184,53 @@ void UMinigameWidget::CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor)
 			indices[i] -= GameConstants::NumMiniGameColumns;
 		}
 	}
-
-	anchor = indices[anchorListPos];
 }
 
-void UMinigameWidget::RotateGridShape(TArray<int>& indices, int& anchor)
+void UMinigameWidget::GenerateRotatedShape(TArray<FVector2D>& relativeCoordinates)
 {
-	int anchorListPos;
-	for (int i = 0; i < indices.Num() - 1; i++)
+	relativeCoordinates.Add({ 0,0 });
+	switch (ActivePieceButton->ActivePiece)
 	{
-		if (indices[i] == anchor)
-		{
-			anchorListPos = i;
-			break;
-		}
+	case EGamePieceType::Square:
+		relativeCoordinates.Add({ 0,1 });
+		relativeCoordinates.Add({ 1,1 });
+		relativeCoordinates.Add({ 1,0 });
+		break;
+	case EGamePieceType::BigCorner:
+		relativeCoordinates.Add({ -2,0 });
+		relativeCoordinates.Add({ -1,0 });
+		relativeCoordinates.Add({ 0,-1 });
+		relativeCoordinates.Add({ 0,-2 });
+		break;
+	case EGamePieceType::SmallCorner:
+		relativeCoordinates.Add({ 1,0 });
+		relativeCoordinates.Add({ 0,-1 });
+		break;
+	case EGamePieceType::Line:
+		relativeCoordinates.Add({ 0,1 });
+		relativeCoordinates.Add({ 0,-1 });
+		break;
+	case EGamePieceType::L:
+		relativeCoordinates.Add({ 1,0 });
+		relativeCoordinates.Add({ 0,1 });
+		relativeCoordinates.Add({ 0,2 });
+		break;
+	case EGamePieceType::T:
+		relativeCoordinates.Add({ 0,1 });
+		relativeCoordinates.Add({ 0,-1 });
+		relativeCoordinates.Add({ 1,0 });
+		break;
 	}
-	int anchorX = anchor % GameConstants::NumMiniGameColumns;
-	int anchorY = anchor / GameConstants::NumMiniGameColumns;
 
 	for (int i = 0; i < RotationSteps; i++)
 	{
-		for (int j = 0; j < indices.Num(); j++)
+		for (int j = 0; j < relativeCoordinates.Num(); j++)
 		{
-			int x = indices[j] % GameConstants::NumMiniGameColumns;
-			if (x < 0)
-				x += GameConstants::NumMiniGameColumns - 1;
-			x -= anchorX;
+			int newX = relativeCoordinates[j].Y * -1;
+			int newY = relativeCoordinates[j].X;
 
-			int y = indices[j] / GameConstants::NumMiniGameColumns;
-			y -= anchorY;
-
-			int newX = y * -1 + anchorX;
-			int newY = x + anchorY;
-
-			indices[j] = newY * GameConstants::NumMiniGameColumns + newX;
-			int h = 1;
+			relativeCoordinates[j].Y = newY;
+			relativeCoordinates[j].X = newX;
 		}
 	}
-
-	anchor = indices[anchorListPos];
 }
