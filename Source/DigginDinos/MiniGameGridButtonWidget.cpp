@@ -9,6 +9,7 @@ void UMiniGameGridButtonWidget::NativeConstruct()
 {
 	Button->OnClicked.AddDynamic(this, &UMiniGameGridButtonWidget::OnClicked);
 	Button->OnHovered.AddDynamic(this, &UMiniGameGridButtonWidget::OnHovered);
+	Button->OnUnhovered.AddDynamic(this, &UMiniGameGridButtonWidget::OnUnhovered);
 	DefaultStyle = Button->GetStyle();
 }
 
@@ -25,4 +26,9 @@ void UMiniGameGridButtonWidget::OnClicked()
 void UMiniGameGridButtonWidget::OnHovered()
 {
 	ParentMiniGame->OnButtonHovered(this);
+}
+
+void UMiniGameGridButtonWidget::OnUnhovered()
+{
+	ParentMiniGame->OnButtonUnhovered(this);
 }

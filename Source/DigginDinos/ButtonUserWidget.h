@@ -25,4 +25,7 @@ protected:
 
 	UFUNCTION()
 	virtual void OnHovered();
+
+	UFUNCTION()
+	virtual void OnUnhovered();
 };

@@ -42,15 +42,19 @@ public:
 
 	void OnButtonPressed(UButtonUserWidget* pressedButton);
 	void OnButtonHovered(UButtonUserWidget* hoveredButton);
+	void OnButtonUnhovered(UButtonUserWidget* unhoveredButton);
+
+	void RotateShape();
 
 protected:
 
 	void FindHoveredGridButtons(int anchorIndex);
 	void CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor);
 	void GenerateRotatedShape(TArray<FVector2D>& relativeCoordinates);
+	void ResetHoveredButtons();
 
 	UMiniGamePieceButtonWidget* ActivePieceButton = nullptr;
 	TMap<EGamePieceType, UMiniGamePieceButtonWidget*> PieceButtons;
 	TArray<UMiniGameGridButtonWidget*> HoveredGridButtons;
-	int RotationSteps = 4;
+	int RotationSteps = 0;
 };

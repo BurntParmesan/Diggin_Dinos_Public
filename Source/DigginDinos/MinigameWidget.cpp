@@ -88,16 +88,32 @@ void UMinigameWidget::OnButtonHovered(UButtonUserWidget* hoveredButton)
 	}
 }
 
+void UMinigameWidget::OnButtonUnhovered(UButtonUserWidget* unhoveredButton)
+{
+	UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(unhoveredButton);
+	if (button != nullptr)
+	{
+		ResetHoveredButtons();
+	}
+}
+
+void UMinigameWidget::RotateShape()
+{
+	if (RotationSteps == 3)
+	{
+		RotationSteps = 0;
+	}
+	else
+	{
+		RotationSteps++;
+	}
+}
+
 void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 {
 	if (ActivePieceButton != nullptr)
 	{
-		//Reset old hovered buttons
-		for (int i = 0; i < HoveredGridButtons.Num(); i++)
-		{
-			HoveredGridButtons[i]->Button->SetStyle(HoveredGridButtons[i]->DefaultStyle);
-		}
-		HoveredGridButtons.Empty();
+		ResetHoveredButtons();
 
 		//Find indices of buttons in shape
 		TArray<int> indices;
@@ -116,14 +132,28 @@ void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 		}
 		
 		CheckIndiciesAreOnGrid(indices, anchorIndex);
-		
+
 		//Get button at each index and set style to hovered
+		bool mouseIsOnShape = false;
 		for (int i = 0; i < indices.Num(); i++)
 		{
 			UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i]));
 			HoveredGridButtons.Add(button);
 			FButtonStyle style = button->Button->GetStyle();
 			style.Normal = style.Hovered;
+			button->Button->SetStyle(style);
+			if (indices[i] == anchorIndex)
+			{
+				mouseIsOnShape = true;
+			}
+		}
+
+		//If mouse isn't on shape set mouse hovered button's style to normal
+		if (!mouseIsOnShape)
+		{
+			UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(anchorIndex));
+			FButtonStyle style = button->Button->GetStyle();
+			style.Hovered = style.Normal;
 			button->Button->SetStyle(style);
 		}
 	}
@@ -233,4 +263,13 @@ void UMinigameWidget::GenerateRotatedShape(TArray<FVector2D>& relativeCoordinate
 			relativeCoordinates[j].X = newX;
 		}
 	}
+}
+
+void UMinigameWidget::ResetHoveredButtons()
+{
+	for (int i = 0; i < HoveredGridButtons.Num(); i++)
+	{
+		HoveredGridButtons[i]->Button->SetStyle(HoveredGridButtons[i]->DefaultStyle);
+	}
+	HoveredGridButtons.Empty();
 }

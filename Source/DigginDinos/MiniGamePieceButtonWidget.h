@@ -21,4 +21,8 @@ public:
 
 	UPROPERTY(BlueprintReadOnly)
 	int PieceCount;
+
+protected:
+	void OnHovered() override;
+	void OnUnhovered() override;
 };

@@ -10,6 +10,7 @@ void UButtonUserWidget::NativeConstruct()
 
 	Button->OnClicked.AddDynamic(this, &UButtonUserWidget::OnClicked);
 	Button->OnHovered.AddDynamic(this, &UButtonUserWidget::OnHovered);
+	Button->OnUnhovered.AddDynamic(this, &UButtonUserWidget::OnUnhovered);
 }
 
 void UButtonUserWidget::OnClicked()
@@ -17,5 +18,9 @@ void UButtonUserWidget::OnClicked()
 }
 
 void UButtonUserWidget::OnHovered()
+{
+}
+
+void UButtonUserWidget::OnUnhovered()
 {
 }

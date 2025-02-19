@@ -32,9 +32,8 @@ public:
 
 protected:
 	virtual void OnClicked() override;
+	virtual void OnHovered() override;
+	virtual void OnUnhovered() override;
 
 	UMinigameWidget* ParentMiniGame;
-
-private:
-	void OnHovered() override;
 };
