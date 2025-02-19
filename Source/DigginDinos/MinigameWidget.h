@@ -45,9 +45,12 @@ public:
 
 protected:
 
-	void FindHoveredGridButtons(int GridButtonIndex);
+	void FindHoveredGridButtons(int anchorIndex);
+	void CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor);
+	void RotateGridShape(TArray<int>& indices, int& anchor);
 
 	UMiniGamePieceButtonWidget* ActivePieceButton = nullptr;
-	TMap<EGamePieceType, UMiniGamePieceButtonWidget*>  PieceButtons;
+	TMap<EGamePieceType, UMiniGamePieceButtonWidget*> PieceButtons;
 	TArray<UMiniGameGridButtonWidget*> HoveredGridButtons;
+	int RotationSteps = 4;
 };

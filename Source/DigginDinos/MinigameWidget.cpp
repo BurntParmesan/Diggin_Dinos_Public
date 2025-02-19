@@ -57,13 +57,7 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 		{
 			ActivePieceButton = pieceButton;
 			pieceButton->SetColorAndOpacity(pieceButton->PressedColor);
-		}
-
-		/*for (int i = 0; i < HoveredGridButtons.Num(); i++)
-		{
-			HoveredGridButtons[i]->Button->SetStyle(HoveredGridButtons[i]->DefaultStyle);
-		}*/
-		
+		}	
 	}
 	else if (ActivePieceButton != nullptr)
 	{
@@ -94,7 +88,7 @@ void UMinigameWidget::OnButtonHovered(UButtonUserWidget* hoveredButton)
 	}
 }
 
-void UMinigameWidget::FindHoveredGridButtons(int GridButtonIndex)
+void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 {
 	if (ActivePieceButton != nullptr)
 	{
@@ -107,60 +101,45 @@ void UMinigameWidget::FindHoveredGridButtons(int GridButtonIndex)
 
 		//Find indices of buttons in shape
 		TArray<int> indices;
-		indices.Add(GridButtonIndex);
+		indices.Add(anchorIndex);
 
 		switch (ActivePieceButton->ActivePiece)
 		{
 		case EGamePieceType::Square:
-			indices.Add(GridButtonIndex - GameConstants::NumMiniGameColumns);
-			indices.Add(GridButtonIndex - GameConstants::NumMiniGameColumns + 1);
-			indices.Add(GridButtonIndex + 1);
+			indices.Add(anchorIndex - GameConstants::NumMiniGameColumns);
+			indices.Add(anchorIndex - GameConstants::NumMiniGameColumns + 1);
+			indices.Add(anchorIndex + 1);
 			break;
 		case EGamePieceType::BigCorner:
-			indices.Add(GridButtonIndex - 1);
-			indices.Add(GridButtonIndex - 2);
-			indices.Add(GridButtonIndex + GameConstants::NumMiniGameColumns);
-			indices.Add(GridButtonIndex + GameConstants::NumMiniGameColumns * 2);
+			indices.Add(anchorIndex - 1);
+			indices.Add(anchorIndex - 2);
+			indices.Add(anchorIndex + GameConstants::NumMiniGameColumns);
+			indices.Add(anchorIndex + GameConstants::NumMiniGameColumns * 2);
 			break;
 		case EGamePieceType::SmallCorner:
-			indices.Add(GridButtonIndex + 1);
-			indices.Add(GridButtonIndex + GameConstants::NumMiniGameColumns);
+			indices.Add(anchorIndex + 1);
+			indices.Add(anchorIndex + GameConstants::NumMiniGameColumns);
 			break;
 		case EGamePieceType::Line:
-			indices.Add(GridButtonIndex - GameConstants::NumMiniGameColumns);
-			indices.Add(GridButtonIndex + GameConstants::NumMiniGameColumns);
+			indices.Add(anchorIndex - GameConstants::NumMiniGameColumns);
+			indices.Add(anchorIndex + GameConstants::NumMiniGameColumns);
 			break;
 		case EGamePieceType::L:
-			indices.Add(GridButtonIndex - GameConstants::NumMiniGameColumns);
-			indices.Add(GridButtonIndex + GameConstants::NumMiniGameColumns);
-			indices.Add(GridButtonIndex + GameConstants::NumMiniGameColumns + 1);
+			indices.Add(anchorIndex - GameConstants::NumMiniGameColumns);
+			indices.Add(anchorIndex - GameConstants::NumMiniGameColumns * 2);
+			indices.Add(anchorIndex + 1);
 			break;
 		case EGamePieceType::T:
-			indices.Add(GridButtonIndex - GameConstants::NumMiniGameColumns);
-			indices.Add(GridButtonIndex + GameConstants::NumMiniGameColumns);
-			indices.Add(GridButtonIndex + 1);
+			indices.Add(anchorIndex - GameConstants::NumMiniGameColumns);
+			indices.Add(anchorIndex + GameConstants::NumMiniGameColumns);
+			indices.Add(anchorIndex + 1);
 			break;
 		}
 
-		//Make sure all indices are on the grid
-		indices.Sort();
+		CheckIndiciesAreOnGrid(indices, anchorIndex);
+		//RotateGridShape(indices, anchorIndex);
+		//CheckIndiciesAreOnGrid(indices, anchorIndex);
 		
-		while (indices[0] < 0)
-		{
-			for (int i = 0; i < indices.Num(); i++)
-			{
-				indices[i] += GameConstants::NumMiniGameColumns;
-			}
-		}
-
-		while (indices[indices.Num() - 1] > GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows - 1)
-		{
-			for (int i = 0; i < indices.Num(); i++)
-			{
-				indices[i] -= GameConstants::NumMiniGameColumns;
-			}
-		}
-
 		//Get button at each index and set style to hovered
 		for (int i = 0; i < indices.Num(); i++)
 		{
@@ -171,4 +150,110 @@ void UMinigameWidget::FindHoveredGridButtons(int GridButtonIndex)
 			button->Button->SetStyle(style);
 		}
 	}
+}
+
+void UMinigameWidget::CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor)
+{
+	indices.Sort();
+
+	int anchorListPos;
+	for (int i = 0; i < indices.Num() - 1; i++)
+	{
+		if (indices[i] == anchor)
+		{
+			anchorListPos = i;
+			break;
+		}
+	}
+
+	//Check if shape loops horizontally
+	for (int i = 0; i < indices.Num() - 1; i++)
+	{
+		//Get x coordinate of a pair of indicies
+		int x1 = indices[i] % GameConstants::NumMiniGameColumns;
+		int x2 = indices[i + 1] % GameConstants::NumMiniGameColumns;
+
+		//Flip x values if negative
+		if (x1 < 0)
+			x1 += GameConstants::NumMiniGameColumns - 1;
+
+		if (x2 < 0)
+			x2 += GameConstants::NumMiniGameColumns - 1;
+
+		if (abs(x1 - x2) > 1)
+		{
+			int mouseX = anchor % GameConstants::NumMiniGameColumns;
+			if (mouseX > GameConstants::NumMiniGameColumns / 2)
+			{
+				for (int j = 0; j < indices.Num(); j++)
+				{
+					indices[j]--;
+				}
+			}
+			else
+			{
+				for (int j = 0; j < indices.Num(); j++)
+				{
+					indices[j]++;
+				}
+			}
+			i = -1;
+		}
+	}
+
+	//Check if indicies are too high or low
+	while (indices[0] < 0)
+	{
+		for (int i = 0; i < indices.Num(); i++)
+		{
+			indices[i] += GameConstants::NumMiniGameColumns;
+		}
+	}
+
+	while (indices[indices.Num() - 1] > GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows - 1)
+	{
+		for (int i = 0; i < indices.Num(); i++)
+		{
+			indices[i] -= GameConstants::NumMiniGameColumns;
+		}
+	}
+
+	anchor = indices[anchorListPos];
+}
+
+void UMinigameWidget::RotateGridShape(TArray<int>& indices, int& anchor)
+{
+	int anchorListPos;
+	for (int i = 0; i < indices.Num() - 1; i++)
+	{
+		if (indices[i] == anchor)
+		{
+			anchorListPos = i;
+			break;
+		}
+	}
+	int anchorX = anchor % GameConstants::NumMiniGameColumns;
+	int anchorY = anchor / GameConstants::NumMiniGameColumns;
+
+	for (int i = 0; i < RotationSteps; i++)
+	{
+		for (int j = 0; j < indices.Num(); j++)
+		{
+			int x = indices[j] % GameConstants::NumMiniGameColumns;
+			if (x < 0)
+				x += GameConstants::NumMiniGameColumns - 1;
+			x -= anchorX;
+
+			int y = indices[j] / GameConstants::NumMiniGameColumns;
+			y -= anchorY;
+
+			int newX = y * -1 + anchorX;
+			int newY = x + anchorY;
+
+			indices[j] = newY * GameConstants::NumMiniGameColumns + newX;
+			int h = 1;
+		}
+	}
+
+	anchor = indices[anchorListPos];
 }
