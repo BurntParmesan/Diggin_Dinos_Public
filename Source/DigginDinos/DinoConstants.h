@@ -6,7 +6,7 @@ namespace DinoConstants {
 	//movement constants
 	constexpr float MinWalkSpeed = 300.0f;
 	constexpr float MaxWalkSpeed = 400.0f;
-	constexpr float MaxRunSpeed = 600.0f;
+	constexpr float MaxRunSpeed = 800.0f;
 	constexpr float JumpHeight = 50.0f;
 
 	//camera constants
