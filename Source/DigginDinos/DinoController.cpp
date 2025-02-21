@@ -13,6 +13,9 @@
 #include "DinoConstants.h"
 #include "GameConstants.h"
 #include "DigSiteManager.h"
+#include "PhoneWidget.h"
+#include "BoneMeterPhoneApp.h"
+#include "PhoneContainerWidget.h"
 
 ADinoController::ADinoController() :
 	InputMappingContext(nullptr),
@@ -144,17 +147,18 @@ void ADinoController::OnMouseZoomOut(const FInputActionValue& Value)
 
 void ADinoController::OnInteract(const FInputActionValue& Value)
 {
-	if (DinoCharacter->NearestDigSite == nullptr)
+	 if (DinoCharacter->boneMeterApp->GetNearestDigSite() != nullptr && DinoCharacter->boneMeterApp->GetDistanceToNearestDigSite() <= GameConstants::DigSiteInteractDistance)
 	{
 		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
-		DinoCharacter->NearestDigSite = gamemode->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(DinoCharacter);
+		gamemode->GetDigSiteManager()->StartMiniGame(DinoCharacter->boneMeterApp->GetNearestDigSite());
+		DinoCharacter->boneMeterApp->OnStop();
+		DinoCharacter->boneMeterApp->OnStart();
 	}
-	else if (DinoCharacter->DistanceToNearestSite <= GameConstants::DigSiteInteractDistance)
-	{
-		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
-		gamemode->GetDigSiteManager()->StartMiniGame(DinoCharacter->NearestDigSite);
-		DinoCharacter->NearestDigSite = nullptr;
-	}
+}
+
+void ADinoController::OnPhoneToggle(const FInputActionValue& Value)
+{
+	DinoCharacter->phoneWidget->ToggleState();
 }
 
 void ADinoController::SetupInputComponent()
@@ -180,6 +184,9 @@ void ADinoController::SetupInputComponent()
 		EnhancedInputComponent->BindAction(MouseZoomOutAction, ETriggerEvent::Triggered, this, &ADinoController::OnMouseZoomOut);
 
 		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &ADinoController::OnInteract);
+
+		EnhancedInputComponent->BindAction(PhoneToggleAction, ETriggerEvent::Started, this, &ADinoController::OnPhoneToggle);
+
 	}
 
 }

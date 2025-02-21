@@ -57,10 +57,13 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
 	class UInputAction* InteractAction;
 
-	//Options
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputAction* PhoneToggleAction;
+
+//Options
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Options")
 	bool InvertLookY;
-
 protected:
 	//Movement related actions
 	void OnXMovement(const struct FInputActionValue& Value);
@@ -83,6 +86,8 @@ protected:
 
 	//Other actions
 	void OnInteract(const struct FInputActionValue& Value);
+
+	void OnPhoneToggle(const struct FInputActionValue& Value);
 
 private:
 	class ADinoCharacter* DinoCharacter;

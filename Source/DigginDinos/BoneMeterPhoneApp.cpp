@@ -1,0 +1,73 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "BoneMeterPhoneApp.h"
+#include "DinoCharacter.h"
+#include "Kismet/KismetMathLibrary.h"
+#include "BoneMeterPhoneAppWidget.h"
+#include "DiggingGameModeBase.h"
+#include "DigSiteManager.h"
+#include "CollapsedBoneMeterWidget.h"
+#include "PhoneWidget.h"
+#include "Components/Overlay.h"
+#include "PhoneContainerWidget.h"
+UBoneMeterPhoneApp::UBoneMeterPhoneApp()
+{
+}
+
+void UBoneMeterPhoneApp::Init()
+{
+	boneMeterState = EBoneMeterState::Inactive;
+	character->boneMeterApp = this;
+	collapsedMeter = CreateWidget<UCollapsedBoneMeterWidget>(phone->containerWidget, collapsedMeterTemplate);
+	collapsedMeter->SetVisibility(ESlateVisibility::Hidden);
+	phone->containerWidget->CollapsedBoneMeterOverlay->AddChildToOverlay(collapsedMeter);
+
+}
+
+void UBoneMeterPhoneApp::OnStart()
+{
+	if (boneMeterState == EBoneMeterState::Inactive) {
+		boneMeterState = EBoneMeterState::Active;
+		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
+		NearestDigSite = gamemode->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(character);
+		characterStartDistance = character->GetDistanceTo(NearestDigSite);
+		collapsedMeter->SetVisibility(ESlateVisibility::Visible);
+	}
+}
+
+void UBoneMeterPhoneApp::OnStop()
+{
+	if (boneMeterState == EBoneMeterState::Active) {
+		boneMeterState = EBoneMeterState::Inactive;
+		NearestDigSite = nullptr;
+		characterStartDistance = 0.0f;
+		UBoneMeterPhoneAppWidget* contents = Cast<UBoneMeterPhoneAppWidget>(AppContents);
+		contents->SetNeedle(NeedleMinAngle);
+		collapsedMeter->SetVisibility(ESlateVisibility::Hidden);
+
+	}
+}
+
+void UBoneMeterPhoneApp::Tick(float delta)
+{
+	if (boneMeterState == EBoneMeterState::Active && NearestDigSite != nullptr) {
+		DistanceToNearestSite = character->GetDistanceTo(NearestDigSite);
+		float distPerc = DistanceToNearestSite / characterStartDistance;
+		float needleAngle = UKismetMathLibrary::Clamp(UKismetMathLibrary::Lerp(NeedleMaxAngle, NeedleMinAngle, distPerc), NeedleMinAngle, NeedleMaxAngle);
+		UBoneMeterPhoneAppWidget* contents = Cast<UBoneMeterPhoneAppWidget>(AppContents);
+		contents->SetNeedle(needleAngle);
+		collapsedMeter->SetNeedle(needleAngle);
+	}
+}
+
+bool UBoneMeterPhoneApp::IsTickable() const
+{
+	return true;
+}
+
+
+TStatId UBoneMeterPhoneApp::GetStatId() const
+{
+	return TStatId();
+}

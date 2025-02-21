@@ -23,12 +23,17 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Camera")
 	class USpringArmComponent* SpringArm;
 
-	ADigSite* NearestDigSite;
-	float DistanceToNearestSite;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Phone")
+	TSubclassOf<class UPhoneContainerWidget> phoneWidgetTemplate;
+
+	class UPhoneContainerWidget* phoneWidget;
+
+	class UBoneMeterPhoneApp* boneMeterApp;
 
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+
 
 public:	
 	// Called every frame
