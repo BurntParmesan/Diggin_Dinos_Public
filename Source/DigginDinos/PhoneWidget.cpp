@@ -8,6 +8,7 @@
 #include "PhoneAppWidget.h"
 #include "DinoCharacter.h"
 #include "Components/Button.h"
+#include <Blueprint/WidgetBlueprintLibrary.h>
 
 
 void UPhoneWidget::NativeConstruct()
@@ -26,9 +27,13 @@ void UPhoneWidget::SetState(EPhoneState newState)
 			break;
 		case EPhoneState::Active:
 			SetVisibility(ESlateVisibility::Visible);
+			Apps[0]->AppButton->SetFocus();
+			Apps[0]->AppButton->SetKeyboardFocus();
+			//SetKeyboardFocus();
 			break;
 		case EPhoneState::Inactive:
 			SetVisibility(ESlateVisibility::Hidden);
+			UWidgetBlueprintLibrary::SetFocusToGameViewport();
 
 			break;
 		default:
