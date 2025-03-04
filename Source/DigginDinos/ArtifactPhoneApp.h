@@ -1,4 +1,8 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+// Copyright Sandcastle games - Created for Algonquin college GAM1528_020
+//Author: Felix Turgeon
+//Change log: 
+//	3-3-2025: Added comment block at top -FT
+//	2-15-2025: Initial creation - FT
 
 #pragma once
 
@@ -17,8 +21,5 @@ class DIGGINDINOS_API UArtifactPhoneApp : public UPhoneApp
 public:
 	 virtual void Init() override;
 protected:
-	// virtual void Tick(float DeltaTime) override;
-	// virtual bool IsTickable() const override ;
- //TStatId GetStatId() const ;
 
 };

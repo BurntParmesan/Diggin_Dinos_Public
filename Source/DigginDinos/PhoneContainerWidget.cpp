@@ -1,8 +1,13 @@
+// Copyright Sandcastle games - Created for Algonquin college GAM1528_020
+//Author: Felix Turgeon
+//Change log: 
+//	3-3-2025: Added comment block at top -FT
+//	2-14-2025: Initial creation - FT
+
 #include "PhoneContainerWidget.h"
 #include "PhoneWidget.h"
 #include "Components/Button.h"
 #include "Components/Overlay.h"
-//#include "Framework/Application/NavigationConfig.h"
 
 void UPhoneContainerWidget::NativeConstruct()
 {
@@ -11,12 +16,6 @@ void UPhoneContainerWidget::NativeConstruct()
 	PhoneWidget->Init(this);
 	PhoneToggleButton->OnClicked.AddDynamic(this, &UPhoneContainerWidget::ToggleState);
 	SetFocus();
-
-	//auto NavConfig = FSlateApplication::Get().GetNavigationConfig();
-	//NavConfig->KeyEventRules.Remove(EKeys::Gamepad_LeftStick_Down);
-	//NavConfig->KeyEventRules.Remove(EKeys::Gamepad_LeftStick_Up);
-	//NavConfig->KeyEventRules.Remove(EKeys::Gamepad_LeftStick_Left);
-	//NavConfig->KeyEventRules.Remove(EKeys::Gamepad_LeftStick_Right);
 }
 
 void UPhoneContainerWidget::ToggleState()
