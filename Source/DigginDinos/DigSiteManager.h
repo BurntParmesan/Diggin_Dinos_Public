@@ -8,20 +8,31 @@
 
 #include "CoreMinimal.h"
 #include "DigSite.h"
+#include "DigSiteManager.generated.h"
 
 class ADinoCharacter;
 
-class DIGGINDINOS_API CDigSiteManager
+UCLASS()
+class DIGGINDINOS_API ADigSiteManager : public AActor
 {
-public:
-	CDigSiteManager(UWorld* world, TSubclassOf<class ADigSite> digSiteTemplate);
-	~CDigSiteManager();
+	GENERATED_BODY()
 
-	void StartMiniGame(ADigSite* DigSite);
+public:
+	ADigSiteManager();
+
+	void StartMiniGame(ADigSite* DigSite, ADinoCharacter* Player);
 
 	ADigSite* GetNearestValidDigSiteToPlayer(ADinoCharacter* Player);
 
+	UPROPERTY(EditAnyWhere, Category = "Templates")
+	TSubclassOf<class ADigSite> DigSiteTemplate;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Templates")
+	TSubclassOf<UUserWidget> MinigameWidgetTemplate;
+
 protected:
+	virtual void BeginPlay() override;
+
 	FVector GetEmptyDigSiteSpawnPoint(EDigSiteType type);
 	bool IsDigSiteSpawnPointEmpty(FVector position, EDigSiteType type);
 	void SpawnDigSite(FVector position, EDigSiteType type);
@@ -29,6 +40,4 @@ protected:
 
 private:
 	TMap<EDigSiteType, TArray<ADigSite*>> DigSites;
-	UWorld* World;
-	TSubclassOf<class ADigSite> DigSiteTemplate;
 };

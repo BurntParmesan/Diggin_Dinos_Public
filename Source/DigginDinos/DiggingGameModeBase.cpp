@@ -10,8 +10,7 @@
 #include "Math/UnrealMathUtility.h"
 
 ADiggingGameModeBase::ADiggingGameModeBase(): 
-	Character(nullptr),
-	DigSiteManager(nullptr)
+	Character(nullptr)
 {
 }
 
@@ -20,11 +19,13 @@ void ADiggingGameModeBase::BeginPlay()
 	//FActorSpawnParameters SpawnParams;
 	//SpawnParams.Owner = this;
 	//Character = GetWorld()->SpawnActor<ADinoCharacter>(ADinoCharacter::StaticClass(), FVector(0, 0, 100), FRotator(), SpawnParams);
-
-	DigSiteManager = new CDigSiteManager(GetWorld(), DigSiteTemplate);
+	
+	DigSiteManager = GetWorld()->SpawnActor<ADigSiteManager>(DigSiteManagerTemplate, FVector::Zero(), FRotator());
+	
 }
 
-CDigSiteManager* ADiggingGameModeBase::GetDigSiteManager()
+ADigSiteManager* ADiggingGameModeBase::GetDigSiteManager()
 {
 	return DigSiteManager;
 }
+

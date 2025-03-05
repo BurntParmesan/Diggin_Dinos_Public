@@ -31,6 +31,10 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
 	class UInputMappingContext* InputMappingContext;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputMappingContext* MinigameMappingContext;
+
 	//Movement related actions
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
 	class UInputAction* XMoveInputAction;
@@ -65,9 +69,16 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
 	class UInputAction* PhoneToggleAction;
 
-//Options
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputAction* MinigameRotateAction;
+
+	//Options
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Options")
 	bool InvertLookY;
+
+	void StartMinigame();
+	void EndMinigame();
+
 protected:
 	//Movement related actions
 	void OnXMovement(const struct FInputActionValue& Value);
@@ -92,6 +103,8 @@ protected:
 	void OnInteract(const struct FInputActionValue& Value);
 
 	void OnPhoneToggle(const struct FInputActionValue& Value);
+
+	void OnMinigameRotate(const struct FInputActionValue& Value);
 
 private:
 	class ADinoCharacter* DinoCharacter;

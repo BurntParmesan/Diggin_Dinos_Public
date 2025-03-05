@@ -10,11 +10,18 @@
 #include "GameConstants.h"
 #include "DinoCharacter.h"
 #include "Math/UnrealMathUtility.h"
+#include "MinigameWidget.h"
+#include "DinoCharacterState.h"
 
-CDigSiteManager::CDigSiteManager(UWorld* world, TSubclassOf<class ADigSite> digSiteTemplate):
-	World(world),
-	DigSiteTemplate(digSiteTemplate)
+ADigSiteManager::ADigSiteManager()
 {
+	
+}
+
+void ADigSiteManager::BeginPlay()
+{
+	Super::BeginPlay();
+
 	//Initialize Dig Site Map
 	DigSites.Add(EDigSiteType::Beach, TArray<ADigSite*>());
 	DigSites.Add(EDigSiteType::Field, TArray<ADigSite*>());
@@ -43,11 +50,7 @@ CDigSiteManager::CDigSiteManager(UWorld* world, TSubclassOf<class ADigSite> digS
 	}
 }
 
-CDigSiteManager::~CDigSiteManager()
-{
-}
-
-FVector CDigSiteManager::GetEmptyDigSiteSpawnPoint(EDigSiteType type)
+FVector ADigSiteManager::GetEmptyDigSiteSpawnPoint(EDigSiteType type)
 {
 	FVector pos;
 	int index;
@@ -80,7 +83,7 @@ FVector CDigSiteManager::GetEmptyDigSiteSpawnPoint(EDigSiteType type)
 	}
 }
 
-bool CDigSiteManager::IsDigSiteSpawnPointEmpty(FVector position, EDigSiteType type)
+bool ADigSiteManager::IsDigSiteSpawnPointEmpty(FVector position, EDigSiteType type)
 {
 	for (int i = 0; i < DigSites[type].Num(); i++)
 	{
@@ -92,14 +95,14 @@ bool CDigSiteManager::IsDigSiteSpawnPointEmpty(FVector position, EDigSiteType ty
 	return true;
 }
 
-void CDigSiteManager::SpawnDigSite(FVector position, EDigSiteType type)
+void ADigSiteManager::SpawnDigSite(FVector position, EDigSiteType type)
 {
-	ADigSite* DigSite = World->SpawnActor<ADigSite>(DigSiteTemplate, position, FRotator());
+	ADigSite* DigSite = GetWorld()->SpawnActor<ADigSite>(DigSiteTemplate, position, FRotator());
 	DigSite->SetDigSiteType(type);
 	DigSites[type].Add(DigSite);
 }
 
-void CDigSiteManager::MoveDigSite(ADigSite* DigSite)
+void ADigSiteManager::MoveDigSite(ADigSite* DigSite)
 {
 	EDigSiteType type = DigSite->GetDigSiteType();
 
@@ -108,7 +111,7 @@ void CDigSiteManager::MoveDigSite(ADigSite* DigSite)
 	DigSite->SetActorLocation(newPos);
 }
 
-ADigSite* CDigSiteManager::GetNearestValidDigSiteToPlayer(ADinoCharacter* Player)
+ADigSite* ADigSiteManager::GetNearestValidDigSiteToPlayer(ADinoCharacter* Player)
 {
 	ADigSite* NearestSite = nullptr;
 	float DistToNearestSite = GameConstants::DigSiteMinDetectionDistance * 100;
@@ -129,9 +132,13 @@ ADigSite* CDigSiteManager::GetNearestValidDigSiteToPlayer(ADinoCharacter* Player
 	return NearestSite;
 }
 
-void CDigSiteManager::StartMiniGame(ADigSite* DigSite)
+void ADigSiteManager::StartMiniGame(ADigSite* DigSite, ADinoCharacter* Player)
 {
-	//TODO Trigger Minigame
+	UMinigameWidget* minigame = CreateWidget<UMinigameWidget>(GetWorld(), MinigameWidgetTemplate);
+
+	Cast<ADinoCharacterState>(Player->GetPlayerState())->SetMinigame(minigame);
+
+	minigame->AddToViewport();
 
 	MoveDigSite(DigSite);
 }

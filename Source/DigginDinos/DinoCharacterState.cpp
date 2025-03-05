@@ -6,8 +6,19 @@
 
 
 #include "DinoCharacterState.h"
+#include "MinigameWidget.h"
 
 ADinoCharacterState::ADinoCharacterState()
 {
 
+}
+
+UMinigameWidget* ADinoCharacterState::GetMinigame()
+{
+    return Minigame;
+}
+
+void ADinoCharacterState::SetMinigame(UMinigameWidget* minigame)
+{
+    Minigame = minigame;
 }

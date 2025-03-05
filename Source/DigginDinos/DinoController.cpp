@@ -20,6 +20,8 @@
 #include "PhoneWidget.h"
 #include "BoneMeterPhoneApp.h"
 #include "PhoneContainerWidget.h"
+#include "DinoCharacterState.h"
+#include "MinigameWidget.h"
 
 ADinoController::ADinoController() :
 	InputMappingContext(nullptr),
@@ -78,6 +80,25 @@ void ADinoController::OnMouseMove(const struct FInputActionValue& Value)
 	}
 }
 
+void ADinoController::StartMinigame()
+{
+	InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
+	if (InputSubsystem != nullptr)
+	{
+		InputSubsystem->RemoveMappingContext(InputMappingContext);
+		InputSubsystem->AddMappingContext(MinigameMappingContext, 0);
+	}
+}
+
+void ADinoController::EndMinigame()
+{
+	InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
+	if (InputSubsystem != nullptr)
+	{
+		InputSubsystem->RemoveMappingContext(MinigameMappingContext);
+		InputSubsystem->AddMappingContext(InputMappingContext, 0);
+	}
+}
 
 void ADinoController::OnXMovement(const FInputActionValue& Value) {
 	
@@ -154,7 +175,8 @@ void ADinoController::OnInteract(const FInputActionValue& Value)
 	 if (DinoCharacter->boneMeterApp->GetNearestDigSite() != nullptr && DinoCharacter->boneMeterApp->GetDistanceToNearestDigSite() <= GameConstants::DigSiteInteractDistance)
 	{
 		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
-		gamemode->GetDigSiteManager()->StartMiniGame(DinoCharacter->boneMeterApp->GetNearestDigSite());
+		gamemode->GetDigSiteManager()->StartMiniGame(DinoCharacter->boneMeterApp->GetNearestDigSite(), DinoCharacter);
+		StartMinigame();
 		DinoCharacter->boneMeterApp->OnStop();
 		DinoCharacter->boneMeterApp->OnStart();
 	}
@@ -163,6 +185,11 @@ void ADinoController::OnInteract(const FInputActionValue& Value)
 void ADinoController::OnPhoneToggle(const FInputActionValue& Value)
 {
 	DinoCharacter->phoneWidget->ToggleState();
+}
+
+void ADinoController::OnMinigameRotate(const FInputActionValue& Value)
+{
+	Cast<ADinoCharacterState>(DinoCharacter->GetPlayerState())->GetMinigame()->RotateShape();
 }
 
 void ADinoController::SetupInputComponent()
@@ -190,6 +217,8 @@ void ADinoController::SetupInputComponent()
 		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &ADinoController::OnInteract);
 
 		EnhancedInputComponent->BindAction(PhoneToggleAction, ETriggerEvent::Started, this, &ADinoController::OnPhoneToggle);
+
+		EnhancedInputComponent->BindAction(MinigameRotateAction, ETriggerEvent::Triggered, this, &ADinoController::OnMinigameRotate);
 
 	}
 
