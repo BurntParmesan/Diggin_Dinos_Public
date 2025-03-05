@@ -14,6 +14,7 @@
 #include "PhoneWidget.h"
 #include "Components/Overlay.h"
 #include "PhoneContainerWidget.h"
+#include "GameConstants.h"
 UBoneMeterPhoneApp::UBoneMeterPhoneApp()
 {
 }
@@ -66,6 +67,9 @@ void UBoneMeterPhoneApp::Tick(float delta)
 {
 	if (boneMeterState == EBoneMeterState::Active && NearestDigSite != nullptr) {
 		DistanceToNearestSite = character->GetDistanceTo(NearestDigSite);
+		if (DistanceToNearestSite <= GameConstants::DigSiteInteractDistance && !NearestDigSite->revealed) {
+			NearestDigSite->RevealDigSite();
+		}
 		float distPerc = DistanceToNearestSite / characterStartDistance;
 		float needleAngle = UKismetMathLibrary::Clamp(UKismetMathLibrary::Lerp(NeedleMaxAngle, NeedleMinAngle, distPerc), NeedleMinAngle, NeedleMaxAngle);
 		UBoneMeterPhoneAppWidget* contents = Cast<UBoneMeterPhoneAppWidget>(AppContents);

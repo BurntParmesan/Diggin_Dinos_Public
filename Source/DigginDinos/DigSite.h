@@ -43,7 +43,19 @@ public:
 
 	EDigSiteType GetDigSiteType();
 
+	UFUNCTION()
+	void ResetDigSite();
+
+	UFUNCTION()
+	void RevealDigSite();
+
+	void SetVisibility(bool isVisible);
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
-	bool IsVisible;
+	bool OverrideIsVisible;
+
+	bool revealed;
+	//UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Values")
+	//bool IsVisible;
 
 };

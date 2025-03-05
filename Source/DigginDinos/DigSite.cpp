@@ -12,7 +12,8 @@
 // Sets default values
 ADigSite::ADigSite() :
 	Type(EDigSiteType::Unknown),
-	IsVisible(false)
+	OverrideIsVisible(false),
+	revealed(false)
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
@@ -24,20 +25,17 @@ ADigSite::ADigSite() :
 void ADigSite::BeginPlay()
 {
 	Super::BeginPlay();
-	if (!IsVisible) {
-		auto mesh = GetComponentByClass<UStaticMeshComponent>();
-		if (mesh) {
-			mesh->SetVisibility(false, true);
-		}
+	auto mesh = GetComponentByClass<UStaticMeshComponent>();
+	if (mesh) {
+		mesh->SetVisibility(OverrideIsVisible, true);
 	}
-	
+	revealed = false;
 }
 
 // Called every frame
 void ADigSite::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
 }
 
 void ADigSite::SetDigSiteType(EDigSiteType type)
@@ -48,5 +46,33 @@ void ADigSite::SetDigSiteType(EDigSiteType type)
 EDigSiteType ADigSite::GetDigSiteType()
 {
 	return Type;
+}
+
+void ADigSite::ResetDigSite()
+{
+	SetVisibility(false);
+	revealed = false;
+}
+
+void ADigSite::RevealDigSite()
+{
+	if (!revealed) {
+		SetVisibility(true);
+		revealed = true;
+	}
+}
+
+
+void ADigSite::SetVisibility(bool isVisible)
+{
+	auto mesh = GetComponentByClass<UStaticMeshComponent>();
+	if (mesh) {
+		if (OverrideIsVisible) {
+			mesh->SetVisibility(true, true);
+		}
+		else {
+			mesh->SetVisibility(isVisible, true);
+		}
+	}
 }
 

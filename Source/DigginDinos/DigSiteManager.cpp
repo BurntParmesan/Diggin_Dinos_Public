@@ -109,6 +109,7 @@ void ADigSiteManager::MoveDigSite(ADigSite* DigSite)
 	FVector newPos = GetEmptyDigSiteSpawnPoint(type);
 
 	DigSite->SetActorLocation(newPos);
+	DigSite->ResetDigSite();
 }
 
 ADigSite* ADigSiteManager::GetNearestValidDigSiteToPlayer(ADinoCharacter* Player)
