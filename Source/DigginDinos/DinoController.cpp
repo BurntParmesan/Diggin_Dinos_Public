@@ -22,6 +22,7 @@
 #include "PhoneContainerWidget.h"
 #include "DinoCharacterState.h"
 #include "MinigameWidget.h"
+#include "RootUserWidget.h"
 
 ADinoController::ADinoController() :
 	InputMappingContext(nullptr),
@@ -88,6 +89,8 @@ void ADinoController::StartMinigame()
 		InputSubsystem->RemoveMappingContext(InputMappingContext);
 		InputSubsystem->AddMappingContext(MinigameMappingContext, 0);
 	}
+
+	DinoCharacter->rootWidget->SetVisibility(ESlateVisibility::Collapsed);
 }
 
 void ADinoController::EndMinigame()
@@ -98,6 +101,8 @@ void ADinoController::EndMinigame()
 		InputSubsystem->RemoveMappingContext(MinigameMappingContext);
 		InputSubsystem->AddMappingContext(InputMappingContext, 0);
 	}
+	DinoCharacter->rootWidget->SetVisibility(ESlateVisibility::Visible);
+
 }
 
 void ADinoController::OnXMovement(const FInputActionValue& Value) {
