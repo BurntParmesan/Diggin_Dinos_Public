@@ -15,6 +15,7 @@
 #include "Components/Overlay.h"
 #include "PhoneContainerWidget.h"
 #include "GameConstants.h"
+#include "Components/CapsuleComponent.h"
 UBoneMeterPhoneApp::UBoneMeterPhoneApp()
 {
 }
@@ -66,7 +67,9 @@ void UBoneMeterPhoneApp::Restart()
 void UBoneMeterPhoneApp::Tick(float delta)
 {
 	if (boneMeterState == EBoneMeterState::Active && NearestDigSite != nullptr) {
-		DistanceToNearestSite = character->GetDistanceTo(NearestDigSite);
+		FVector characterFootPosition = character->GetActorLocation();
+		characterFootPosition.Z -= character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+		DistanceToNearestSite = FVector::Distance(characterFootPosition,NearestDigSite->GetActorLocation());
 		if (DistanceToNearestSite <= GameConstants::DigSiteInteractDistance && !NearestDigSite->revealed) {
 			NearestDigSite->RevealDigSite();
 		}
