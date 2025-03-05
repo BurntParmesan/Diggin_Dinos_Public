@@ -16,9 +16,8 @@
 UENUM(BlueprintType)
 enum class EBoneMeterState : uint8
 {
-	Unknown			UMETA(DisplayName = "Unknown"),
-	Active			UMETA(DisplayName = "Active"),
-	Inactive		UMETA(DisplayName = "Inactive")
+	Inactive		UMETA(DisplayName = "Inactive"),
+	Active			UMETA(DisplayName = "Active")
 };
 
 UCLASS(Blueprintable)
@@ -47,12 +46,17 @@ public:
 	void OnStop();
 
 	UFUNCTION()
+	void Restart();
+
+	UFUNCTION()
 	ADigSite* GetNearestDigSite() { return NearestDigSite; };
 
 	UFUNCTION()
 	float GetDistanceToNearestDigSite() { return DistanceToNearestSite; };
 protected:
+	UPROPERTY()
 	UCollapsedBoneMeterWidget* collapsedMeter;
+	UPROPERTY()
 	EBoneMeterState boneMeterState;
 	float characterStartDistance;
 	ADigSite* NearestDigSite;

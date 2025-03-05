@@ -30,18 +30,18 @@ void UBoneMeterPhoneApp::Init()
 
 void UBoneMeterPhoneApp::OnStart()
 {
-	if (boneMeterState == EBoneMeterState::Inactive) {
-		boneMeterState = EBoneMeterState::Active;
-		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
-		NearestDigSite = gamemode->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(character);
-		characterStartDistance = character->GetDistanceTo(NearestDigSite);
-		collapsedMeter->SetVisibility(ESlateVisibility::Visible);
+	if (boneMeterState != EBoneMeterState::Active) {
+		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(character->GetWorld()->GetAuthGameMode());
+			NearestDigSite = gamemode->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(character);
+			characterStartDistance = character->GetDistanceTo(NearestDigSite);
+			collapsedMeter->SetVisibility(ESlateVisibility::Visible);
+			boneMeterState = EBoneMeterState::Active;
 	}
 }
 
 void UBoneMeterPhoneApp::OnStop()
 {
-	if (boneMeterState == EBoneMeterState::Active) {
+	if (boneMeterState != EBoneMeterState::Inactive) {
 		boneMeterState = EBoneMeterState::Inactive;
 		NearestDigSite = nullptr;
 		characterStartDistance = 0.0f;
@@ -50,6 +50,15 @@ void UBoneMeterPhoneApp::OnStop()
 		collapsedMeter->SetVisibility(ESlateVisibility::Hidden);
 
 	}
+}
+
+void UBoneMeterPhoneApp::Restart()
+{
+	ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(character->GetWorld()->GetAuthGameMode());
+	NearestDigSite = gamemode->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(character);
+	characterStartDistance = character->GetDistanceTo(NearestDigSite);
+	collapsedMeter->SetVisibility(ESlateVisibility::Visible);
+	boneMeterState = EBoneMeterState::Active;
 }
 
 void UBoneMeterPhoneApp::Tick(float delta)
