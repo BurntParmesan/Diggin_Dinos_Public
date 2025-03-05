@@ -23,10 +23,19 @@ void UMinigameWidget::NativeConstruct()
 	//Generate Grid
 	for (int i = 0; i < GameConstants::NumMiniGameRows; i++)
 	{
+		//Top Grid
 		for (int j = 0; j < GameConstants::NumMiniGameColumns; j++)
 		{
 			UMiniGameGridButtonWidget* widget = CreateWidget<UMiniGameGridButtonWidget>(this, GridButtonWidgetTemplate);
 			GridPanel->AddChildToGrid(widget, i, j);
+			widget->SetParentMiniGame(this);
+		}
+
+		//Bottom Grid
+		for (int j = 0; j < GameConstants::NumMiniGameColumns; j++)
+		{
+			UMiniGameGridButtonWidget* widget = CreateWidget<UMiniGameGridButtonWidget>(this, BottomGridButtonWidgetTemplate);
+			BottomGridPanel->AddChildToGrid(widget, i, j);
 			widget->SetParentMiniGame(this);
 		}
 	}
@@ -88,7 +97,14 @@ void UMinigameWidget::OnButtonHovered(UButtonUserWidget* hoveredButton)
 		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(hoveredButton);
 		if (button != nullptr)
 		{
-			FindHoveredGridButtons(GridPanel->GetChildIndex(hoveredButton));
+			if (GridPanel->GetChildIndex(hoveredButton) != -1)
+			{
+				FindHoveredGridButtons(GridPanel->GetChildIndex(hoveredButton));
+			}
+			else
+			{
+				FindHoveredGridButtons(BottomGridPanel->GetChildIndex(hoveredButton));
+			}
 		}
 	}
 }
@@ -142,11 +158,19 @@ void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 		bool mouseIsOnShape = false;
 		for (int i = 0; i < indices.Num(); i++)
 		{
+			//Check which layer is hovered
 			UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i]));
+			if (button->Visibility == ESlateVisibility::Hidden)
+			{
+				button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i]));
+			}
 			HoveredGridButtons.Add(button);
+
+			//Set style
 			FButtonStyle style = button->Button->GetStyle();
 			style.Normal = style.Hovered;
 			button->Button->SetStyle(style);
+
 			if (indices[i] == anchorIndex)
 			{
 				mouseIsOnShape = true;
@@ -157,6 +181,10 @@ void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 		if (!mouseIsOnShape)
 		{
 			UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(anchorIndex));
+			if (button->Visibility == ESlateVisibility::Hidden)
+			{
+				button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(anchorIndex));
+			}
 			FButtonStyle style = button->Button->GetStyle();
 			style.Hovered = style.Normal;
 			button->Button->SetStyle(style);
