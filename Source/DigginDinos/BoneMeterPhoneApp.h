@@ -54,7 +54,9 @@ public:
 	UFUNCTION()
 	float GetDistanceToNearestDigSite() { return DistanceToNearestSite; };
 protected:
+	UPROPERTY()
 	UCollapsedBoneMeterWidget* collapsedMeter;
+	UPROPERTY()
 	EBoneMeterState boneMeterState;
 	float characterStartDistance;
 	ADigSite* NearestDigSite;

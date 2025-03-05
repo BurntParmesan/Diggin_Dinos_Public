@@ -61,7 +61,8 @@ public:
 	UFUNCTION()
 	void Init(UPhoneContainerWidget* container);
 protected:
+	UPROPERTY()
 	EPhoneState state;
-
+	UPROPERTY()
 	TArray<UPhoneApp*> Apps;
 };
