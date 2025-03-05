@@ -43,4 +43,7 @@ public:
 
 	EDigSiteType GetDigSiteType();
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
+	bool IsVisible;
+
 };

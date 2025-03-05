@@ -11,7 +11,8 @@
 
 // Sets default values
 ADigSite::ADigSite() :
-	Type(EDigSiteType::Unknown)
+	Type(EDigSiteType::Unknown),
+	IsVisible(false)
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
@@ -23,6 +24,12 @@ ADigSite::ADigSite() :
 void ADigSite::BeginPlay()
 {
 	Super::BeginPlay();
+	if (!IsVisible) {
+		auto mesh = GetComponentByClass<UStaticMeshComponent>();
+		if (mesh) {
+			mesh->SetVisibility(false, true);
+		}
+	}
 	
 }
 

@@ -155,7 +155,7 @@ void ADinoController::OnInteract(const FInputActionValue& Value)
 	{
 		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
 		gamemode->GetDigSiteManager()->StartMiniGame(DinoCharacter->boneMeterApp->GetNearestDigSite());
-		DinoCharacter->boneMeterApp->Restart();
+		DinoCharacter->boneMeterApp->OnStop();
 	}
 }
 

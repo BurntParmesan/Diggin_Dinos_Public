@@ -52,6 +52,7 @@ void UBoneMeterPhoneApp::OnStop()
 	}
 }
 
+//no longer used, can probably delete
 void UBoneMeterPhoneApp::Restart()
 {
 	ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(character->GetWorld()->GetAuthGameMode());
