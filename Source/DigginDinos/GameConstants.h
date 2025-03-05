@@ -10,26 +10,37 @@ namespace GameConstants
 	constexpr int MountainNumDigSites = 1;
 	constexpr int JungleNumDigSites = 1;
 
+	// Spawn digsite {1060,-6750,130}
+
 	const TArray<FVector> BeachDigSiteLocations =
-	{	{1000,0,100},
-		{456,1000,100},
-		{704,612,100}
+	{	{-6030,5850,30},
+		{-7060,710,30},
+		{-4730,-5530,30},
+		{-10,-8370,30},
+		{6350,-6910,30},
+		{7070,2800,30},
+		{1550,6970,30}
 	};
 
 	const TArray<FVector> FieldDigSiteLocations =
-	{	{923,2345,100},
-		{623,436,100},
-		{1923,852,100}
+	{	{-1350,-4640,300},
+		{-2960,-1170,300},
+		{-3610,2140,300},
+		{-2730,5020,300}
 	};
 
 	const TArray<FVector> MountainDigSiteLocations =
-	{	{-1245,243,100},
-		{-543,-584,100}
+	{	{1210,-1770,1230},
+		{-320,1530,1230},
+		{-1560,-570,830},
+		{2350,480,890}
 	};
 
 	const TArray<FVector> JungleDigSiteLocations =
-	{	{1234,-854,100},
-		{-1873,24,100}
+	{	{3040,-3530,440},
+		{4760,-1690,440},
+		{1040,2940,440},
+		{2780,4020,440}
 	};
 
 	constexpr float DigSiteInteractDistance = 60.0f;
