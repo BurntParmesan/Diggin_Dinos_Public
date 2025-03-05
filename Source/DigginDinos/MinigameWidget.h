@@ -40,10 +40,16 @@ public:
 	TObjectPtr<UGridPanel> GridPanel;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UGridPanel> BottomGridPanel;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UUniformGridPanel> PieceButtonGridPanel;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
 	TSubclassOf<UUserWidget> GridButtonWidgetTemplate;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
+	TSubclassOf<UUserWidget> BottomGridButtonWidgetTemplate;
 
 	void OnButtonPressed(UButtonUserWidget* pressedButton);
 	void OnButtonHovered(UButtonUserWidget* hoveredButton);

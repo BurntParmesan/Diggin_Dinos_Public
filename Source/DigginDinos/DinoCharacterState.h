@@ -13,6 +13,9 @@
 /**
  * 
  */
+
+class UMinigameWidget;
+
 UCLASS()
 class DIGGINDINOS_API ADinoCharacterState : public APlayerState
 {
@@ -22,4 +25,9 @@ class DIGGINDINOS_API ADinoCharacterState : public APlayerState
 public:
 	ADinoCharacterState();
 
+	UMinigameWidget* GetMinigame();
+	void SetMinigame(UMinigameWidget* minigame);
+
+private:
+	UMinigameWidget* Minigame = nullptr;
 };
