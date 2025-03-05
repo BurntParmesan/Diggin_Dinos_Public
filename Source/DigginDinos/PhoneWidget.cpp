@@ -31,8 +31,11 @@ void UPhoneWidget::SetState(EPhoneState newState)
 			break;
 		case EPhoneState::Active:
 			SetVisibility(ESlateVisibility::Visible);
-			Apps[0]->AppButton->SetFocus();
-			Apps[0]->AppButton->SetKeyboardFocus();
+			if (Apps.Num() > 0) {
+				if(Apps[0] != NULL)
+				Apps[0]->AppButton->SetFocus();
+				Apps[0]->AppButton->SetKeyboardFocus();
+			}
 			//SetKeyboardFocus();
 			break;
 		case EPhoneState::Inactive:

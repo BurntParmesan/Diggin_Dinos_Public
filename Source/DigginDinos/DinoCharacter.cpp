@@ -13,6 +13,7 @@
 #include "PhoneWidget.h"
 #include "DigSite.h"
 #include "PhoneContainerWidget.h"
+#include "RootUserWidget.h"
 
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
@@ -48,8 +49,9 @@ void ADinoCharacter::BeginPlay()
 	Super::BeginPlay();
 
 	//phoneWidget = GetWorld()->SpawnActor<UPhoneWidget>(phoneWidgetTemplate);
-	phoneWidget = CreateWidget<UPhoneContainerWidget>(GetWorld(), phoneWidgetTemplate);
-	phoneWidget->AddToViewport();
+	rootWidget = CreateWidget<URootUserWidget>(GetWorld(), rootWidgetTemplate);
+	phoneWidget =Cast<UPhoneContainerWidget>( rootWidget->GetWidgetFromName("PhoneContainerWidget"));
+	rootWidget->AddToViewport();
 	//GetWorld()->GetGameViewport()->AddToRoot()
 	//phoneWidget->SetState(EPhoneState::Inactive);
 }

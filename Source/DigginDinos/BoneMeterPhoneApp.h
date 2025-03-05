@@ -16,9 +16,8 @@
 UENUM(BlueprintType)
 enum class EBoneMeterState : uint8
 {
-	Unknown			UMETA(DisplayName = "Unknown"),
-	Active			UMETA(DisplayName = "Active"),
-	Inactive		UMETA(DisplayName = "Inactive")
+	Inactive		UMETA(DisplayName = "Inactive"),
+	Active			UMETA(DisplayName = "Active")
 };
 
 UCLASS(Blueprintable)
@@ -45,6 +44,9 @@ public:
 
 	UFUNCTION()
 	void OnStop();
+
+	UFUNCTION()
+	void Restart();
 
 	UFUNCTION()
 	ADigSite* GetNearestDigSite() { return NearestDigSite; };

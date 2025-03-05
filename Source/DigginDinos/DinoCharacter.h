@@ -28,8 +28,9 @@ public:
 	class USpringArmComponent* SpringArm;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Phone")
-	TSubclassOf<class UPhoneContainerWidget> phoneWidgetTemplate;
+	TSubclassOf<class URootUserWidget> rootWidgetTemplate;
 
+	class URootUserWidget* rootWidget;
 	class UPhoneContainerWidget* phoneWidget;
 
 	class UBoneMeterPhoneApp* boneMeterApp;

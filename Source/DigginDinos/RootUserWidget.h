@@ -1,0 +1,27 @@
+// Copyright Sandcastle games - Created for Algonquin college GAM1528_020
+//Author: Felix Turgeon
+//Change log: 
+//	3-4-2025: Initial creation - FT
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Blueprint/UserWidget.h"
+#include "RootUserWidget.generated.h"
+
+/**
+ * 
+ */
+class UPhoneContainerWidget;
+class UMiniMapWidget;
+UCLASS()
+class DIGGINDINOS_API URootUserWidget : public UUserWidget
+{
+	GENERATED_BODY()
+	
+public:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UPhoneContainerWidget> PhoneContainerWidget;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UMiniMapWidget> MiniMapWidget;
+};
