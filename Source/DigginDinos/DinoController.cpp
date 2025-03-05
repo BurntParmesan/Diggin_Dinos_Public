@@ -124,12 +124,12 @@ void ADinoController::OnYMovement(const FInputActionValue& Value)
 
 void ADinoController::OnJump(const FInputActionValue& Value)
 {
-			DinoCharacter->Jump();
+	DinoCharacter->Jump();
 }
 
 void ADinoController::OnJumpReleased(const FInputActionValue& Value)
 {
-			DinoCharacter->StopJumping();
+	DinoCharacter->StopJumping();
 }
 
 void ADinoController::OnSprint(const FInputActionValue& Value)

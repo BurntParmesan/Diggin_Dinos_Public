@@ -14,6 +14,8 @@
 /**
  * 
  */
+class UTextBlock;
+
 UCLASS()
 class DIGGINDINOS_API UMiniGamePieceButtonWidget : public UMiniGameGridButtonWidget
 {
@@ -25,6 +27,12 @@ public:
 
 	UPROPERTY(BlueprintReadOnly)
 	int PieceCount;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UTextBlock> PieceCountText;
+
+	void SetPieceCount(int count);
+	int GetPieceCount();
 
 protected:
 	void OnHovered() override;

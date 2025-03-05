@@ -128,6 +128,11 @@ void UMinigameWidget::RotateShape()
 	{
 		RotationSteps++;
 	}
+
+	if (LastAnchorIndex != -1)
+	{
+		FindHoveredGridButtons(LastAnchorIndex);
+	}
 }
 
 void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
@@ -190,6 +195,8 @@ void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 			button->Button->SetStyle(style);
 		}
 	}
+
+	LastAnchorIndex = anchorIndex;
 }
 
 void UMinigameWidget::CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor)

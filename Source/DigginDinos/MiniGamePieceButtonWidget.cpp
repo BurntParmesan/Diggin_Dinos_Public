@@ -8,6 +8,18 @@
 #include "MiniGamePieceButtonWidget.h"
 #include "GameConstants.h"
 
+
+
+void UMiniGamePieceButtonWidget::SetPieceCount(int count)
+{
+    PieceCount = count;
+}
+
+int UMiniGamePieceButtonWidget::GetPieceCount()
+{
+    return PieceCount;
+}
+
 void UMiniGamePieceButtonWidget::OnHovered()
 {
 }

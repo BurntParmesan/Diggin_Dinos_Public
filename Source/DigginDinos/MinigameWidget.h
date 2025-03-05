@@ -68,4 +68,5 @@ protected:
 	TMap<EGamePieceType, UMiniGamePieceButtonWidget*> PieceButtons;
 	TArray<UMiniGameGridButtonWidget*> HoveredGridButtons;
 	int RotationSteps = 0;
+	int LastAnchorIndex = -1;
 };
