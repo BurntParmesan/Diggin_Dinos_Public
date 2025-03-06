@@ -18,6 +18,7 @@ class DIGGINDINOS_API UCollapsedBoneMeterWidget : public UUserWidget
 {
 	GENERATED_BODY()
 public:
+	///<summary>Updates angle of the needle.</summary>
 	UFUNCTION()
 	void SetNeedle(float angle);
 

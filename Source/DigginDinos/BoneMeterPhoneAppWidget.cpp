@@ -24,11 +24,6 @@ void UBoneMeterPhoneAppWidget::Init()
 	StatusText->SetText(stoppedStatusText);
 }
 
-void UBoneMeterPhoneAppWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
-{
-
-}
-
 void UBoneMeterPhoneAppWidget::OnStart()
 {
 	UBoneMeterPhoneApp* parent = static_cast<UBoneMeterPhoneApp*>(parentApp);

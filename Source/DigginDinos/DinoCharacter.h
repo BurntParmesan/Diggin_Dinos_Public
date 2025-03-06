@@ -1,6 +1,7 @@
 // Copyright Sandcastle games - Created for Algonquin college GAM1528_020
 //Author: Felix Turgeon
 //Change log: 
+//	3-5-2025: Added function comments -FT
 //	3-3-2025: Added comment block at top -FT
 //	1-27-2025: Initial creation - FT
 
@@ -18,7 +19,9 @@ class DIGGINDINOS_API ADinoCharacter : public ACharacter
 	GENERATED_BODY()
 
 public:
-	// Sets default values for this character's properties
+	/// <summary>
+	/// Initializes the characters components and properties
+	/// </summary>
 	ADinoCharacter();
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Camera")
@@ -52,6 +55,9 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+	/// <summary>
+	/// Hides and reveals the phone model in the dino's hand.
+	/// </summary>
 	UFUNCTION()
 	void TogglePhoneMesh();
 

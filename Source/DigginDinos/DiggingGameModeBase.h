@@ -1,6 +1,7 @@
 // Copyright Sandcastle games - Created for Algonquin college GAM1528_020
 //Author: Felix Turgeon
 //Change log: 
+//	3-5-2025: Added function comments -FT
 //	3-3-2025: Added comment block at top -FT
 //	1-27-2025: Initial creation - FT
 #pragma once
@@ -19,19 +20,29 @@ class DIGGINDINOS_API ADiggingGameModeBase : public AGameModeBase
 	GENERATED_BODY()
 	
 public:
+	/// <summary>
+	/// Constructor
+	/// </summary>
 	ADiggingGameModeBase();
 
 	UPROPERTY(EditAnyWhere, Category = "Templates")
-	TSubclassOf<class ADigSiteManager> DigSiteManagerTemplate;
+	TSubclassOf<ADigSiteManager> DigSiteManagerTemplate;
 
+	/// <summary>
+	/// Returns the digsite manager
+	/// </summary>
+	/// <returns>A reference to the digsite manager</returns>
 	ADigSiteManager* GetDigSiteManager();
 
 protected:
+	/// <summary>
+	/// Instanciates digsite manager
+	/// </summary>
 	virtual void BeginPlay() override;
 
 private:
 
-	UPROPERTY() class ADinoCharacter* Character;
+	UPROPERTY() ADinoCharacter* Character;
 
 	ADigSiteManager* DigSiteManager;
 };

@@ -17,21 +17,32 @@ enum class EPhoneAppState : uint8
 	Active			UMETA(DisplayName = "Active"),
 	Inactive		UMETA(DisplayName = "Inactive")
 };
-/**
- * 
- */
+
 UCLASS()
 class DIGGINDINOS_API UPhoneAppWidget : public UUserWidget
 {
 	GENERATED_BODY()
 public:
+	/// <summary>
+	/// creates all necessary widgets
+	/// </summary>
 	virtual void NativeConstruct() override;
-
+	/// <summary>
+	/// initializes the app widgets values
+	/// </summary>
 	virtual void Init();
 
 	class UPhoneApp* parentApp;
 
+	/// <summary>
+	/// switches between active and inactive based on the phones current state
+	/// </summary>
 	void ToggleState();
+
+	/// <summary>
+	/// Sets the phones state
+	/// </summary>
+	/// <param name="newState">The EPhoneAppState to switch to</param>
 	void SetState(EPhoneAppState newState);
 protected:
 	EPhoneAppState state;

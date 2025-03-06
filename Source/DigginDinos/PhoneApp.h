@@ -1,6 +1,7 @@
 // Copyright Sandcastle games - Created for Algonquin college GAM1528_020
 //Author: Felix Turgeon
 //Change log: 
+//  3-5-2025: Added function summaries -FT
 //	3-3-2025: Added comment block at top -FT
 //	2-14-2025: Initial creation - FT
 #pragma once
@@ -15,7 +16,7 @@ class DIGGINDINOS_API UPhoneApp :public UObject
 	GENERATED_BODY()
 	
 public:	
-	// Sets default values for this actor's properties
+	///<summary>Sets default values for this app's properties.</summary>
 	virtual void Init() PURE_VIRTUAL(UPhoneApp::Init);
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
 	TSubclassOf<class UPhoneAppWidget>  AppContentsTemplate;
@@ -27,7 +28,4 @@ public:
 	UPhoneAppButtonWidget* AppButton;
 	class ADinoCharacter* character;
 	class UPhoneWidget* phone;
-	//virtual void Tick(float DeltaTime) PURE_VIRTUAL(UPhoneApp::Tick);
-	//virtual bool IsTickable() const PURE_VIRTUAL(FTickableGameObject::IsTickable, return true;);
-	//virtual TStatId GetStatId() const PURE_VIRTUAL(UPhoneApp::GetStatId, return TStatId(););
 };

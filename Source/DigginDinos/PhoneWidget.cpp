@@ -15,10 +15,6 @@
 #include <Blueprint/WidgetBlueprintLibrary.h>
 
 
-void UPhoneWidget::NativeConstruct()
-{
-	Super::NativeConstruct();
-}
 
 void UPhoneWidget::SetState(EPhoneState newState)
 {
@@ -65,7 +61,7 @@ void UPhoneWidget::CloseAllApps() {
 	}
 }
 
-void UPhoneWidget::Init(UPhoneContainerWidget* container)
+void UPhoneWidget::Init()
 {
 	//Create an app button for each one defined within the blueprint
 	for (int i = 0; i < AppTemplates.Num(); i++) {

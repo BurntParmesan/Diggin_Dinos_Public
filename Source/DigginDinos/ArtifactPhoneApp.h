@@ -1,6 +1,7 @@
 // Copyright Sandcastle games - Created for Algonquin college GAM1528_020
 //Author: Felix Turgeon
 //Change log: 
+//  3-5-2025: Added function summaries -FT
 //	3-3-2025: Added comment block at top -FT
 //	2-15-2025: Initial creation - FT
 
@@ -19,7 +20,8 @@ class DIGGINDINOS_API UArtifactPhoneApp : public UPhoneApp
 	GENERATED_BODY()
 	
 public:
-	 virtual void Init() override;
+	///<summary>Sets default values for this app's properties.</summary>
+	virtual void Init() override;
 protected:
 
 };

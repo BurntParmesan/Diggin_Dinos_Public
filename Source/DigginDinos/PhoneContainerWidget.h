@@ -9,9 +9,7 @@
 #include "Blueprint/UserWidget.h"
 #include "PhoneContainerWidget.generated.h"
 
-/**
- * 
- */
+
 class UButton;
 class UPhoneWidget;
 class UOverlay;
@@ -20,6 +18,9 @@ class DIGGINDINOS_API UPhoneContainerWidget : public UUserWidget
 {
 	GENERATED_BODY()
 public:
+	/// <summary>
+	/// Sets up the phone related widgets
+	/// </summary>
 	virtual void NativeConstruct() override;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
@@ -31,6 +32,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UOverlay> CollapsedBoneMeterOverlay;
 
+	/// <summary>
+	/// hides or unhides the phone related widgets based on the phones current visibility
+	/// </summary>
 	UFUNCTION()
 	void ToggleState();
 

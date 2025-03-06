@@ -19,5 +19,6 @@ class DIGGINDINOS_API USettingsPhoneApp : public UPhoneApp
 	GENERATED_BODY()
 	
 public:
+	///<summary>Sets default values for this app's properties.</summary>
 	virtual void Init() override;
 };

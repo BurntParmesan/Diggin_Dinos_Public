@@ -10,9 +10,6 @@
 #include "Blueprint/UserWidget.h"
 #include "PhoneWidget.generated.h"
 
-/**
- * 
- */
 
 UENUM(BlueprintType)
 enum class EPhoneState : uint8
@@ -30,14 +27,9 @@ class DIGGINDINOS_API UPhoneWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
-	virtual void NativeConstruct() override;
-	//virtual void SynchronizeProperties() override;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TArray<TSubclassOf<UPhoneApp>> AppTemplates;
-
-	//UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
-	//TSubclassOf<APhoneApp> ActiveApp;
 
 	//UI Eelements
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
@@ -49,17 +41,28 @@ public:
 	UPROPERTY()
 	class UPhoneContainerWidget* containerWidget;
 
+	/// <summary>
+	/// Changes the phones current state
+	/// </summary>
+	/// <param name="newState">the state to change the phone to</param>
 	UFUNCTION()
 	void SetState(EPhoneState newState);
-
+	/// <summary>
+	/// toggles the phones state between active and inactive
+	/// </summary>
 	UFUNCTION()
 	void ToggleState();
-
+	/// <summary>
+	/// closes any apps that might be open on the phone. 
+	/// </summary>
 	UFUNCTION()
 	void CloseAllApps();
 
+	/// <summary>
+	/// configures the phone, it's apps, and their buttons.
+	/// </summary>
 	UFUNCTION()
-	void Init(UPhoneContainerWidget* container);
+	void Init();
 protected:
 	UPROPERTY()
 	EPhoneState state;

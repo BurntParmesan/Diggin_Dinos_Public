@@ -10,16 +10,13 @@
 #include "Math/UnrealMathUtility.h"
 
 ADiggingGameModeBase::ADiggingGameModeBase(): 
-	Character(nullptr)
+	Character(nullptr),
+	DigSiteManager(nullptr)
 {
 }
 
 void ADiggingGameModeBase::BeginPlay()
 {
-	//FActorSpawnParameters SpawnParams;
-	//SpawnParams.Owner = this;
-	//Character = GetWorld()->SpawnActor<ADinoCharacter>(ADinoCharacter::StaticClass(), FVector(0, 0, 100), FRotator(), SpawnParams);
-	
 	DigSiteManager = GetWorld()->SpawnActor<ADigSiteManager>(DigSiteManagerTemplate, FVector::Zero(), FRotator());
 	
 }

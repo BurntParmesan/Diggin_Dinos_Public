@@ -9,21 +9,25 @@
 #include "Blueprint/UserWidget.h"
 #include "ButtonUserWidget.h"
 #include "PhoneAppButtonWidget.generated.h"
-/**
- * 
- */
+
 UCLASS()
 class DIGGINDINOS_API UPhoneAppButtonWidget : public UButtonUserWidget
 {
 	GENERATED_BODY()
 public:
+	/// <summary>
+/// creates all necessary widget components
+/// </summary>
 	virtual void NativeConstruct() override;
 
 	class UPhoneApp* parentApp;
 	class UPhoneWidget* phone;
-	//virtual void LaunchApp();
 
 protected:
+	
+	/// <summary>
+	/// Launches the app associated to this button.
+	/// </summary>
 	virtual void OnClicked() override;
 
 };

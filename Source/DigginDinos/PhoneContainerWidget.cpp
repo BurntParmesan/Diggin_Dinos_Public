@@ -13,7 +13,7 @@ void UPhoneContainerWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
 	PhoneWidget->containerWidget = this;
-	PhoneWidget->Init(this);
+	PhoneWidget->Init();
 	PhoneToggleButton->OnClicked.AddDynamic(this, &UPhoneContainerWidget::ToggleState);
 	SetFocus();
 }

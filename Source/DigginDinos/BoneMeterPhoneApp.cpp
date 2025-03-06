@@ -16,9 +16,6 @@
 #include "PhoneContainerWidget.h"
 #include "GameConstants.h"
 #include "Components/CapsuleComponent.h"
-UBoneMeterPhoneApp::UBoneMeterPhoneApp()
-{
-}
 
 void UBoneMeterPhoneApp::Init()
 {
@@ -52,16 +49,6 @@ void UBoneMeterPhoneApp::OnStop()
 		collapsedMeter->SetVisibility(ESlateVisibility::Hidden);
 
 	}
-}
-
-//no longer used, can probably delete
-void UBoneMeterPhoneApp::Restart()
-{
-	ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(character->GetWorld()->GetAuthGameMode());
-	NearestDigSite = gamemode->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(character);
-	characterStartDistance = character->GetDistanceTo(NearestDigSite);
-	collapsedMeter->SetVisibility(ESlateVisibility::Visible);
-	boneMeterState = EBoneMeterState::Active;
 }
 
 void UBoneMeterPhoneApp::Tick(float delta)
