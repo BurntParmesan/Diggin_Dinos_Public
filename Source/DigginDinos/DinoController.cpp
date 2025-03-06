@@ -189,6 +189,7 @@ void ADinoController::OnInteract(const FInputActionValue& Value)
 void ADinoController::OnPhoneToggle(const FInputActionValue& Value)
 {
 	DinoCharacter->phoneWidget->ToggleState();
+	DinoCharacter->TogglePhoneMesh();
 }
 
 void ADinoController::OnMinigameRotate(const FInputActionValue& Value)

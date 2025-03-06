@@ -40,7 +40,11 @@ ADinoCharacter::ADinoCharacter() :
 	bUseControllerRotationRoll = false;
 	GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxWalkSpeed;
 
+	DinoMesh = CreateDefaultSubobject<UStaticMeshComponent>("Dino Mesh");
+	DinoMesh->SetupAttachment(RootComponent);
 
+	PhoneMesh = CreateDefaultSubobject<UStaticMeshComponent>("Phone Mesh");
+	PhoneMesh->SetupAttachment(DinoMesh, FName("PhoneSocket"));
 }
 
 // Called when the game starts or when spawned
@@ -75,5 +79,10 @@ void ADinoCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
+}
+
+void ADinoCharacter::TogglePhoneMesh()
+{
+	PhoneMesh->ToggleVisibility();
 }
 
