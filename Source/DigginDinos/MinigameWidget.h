@@ -28,6 +28,7 @@ class UUniformGridPanel;
 class UButtonUserWidget;
 class UMiniGamePieceButtonWidget;
 class UMiniGameGridButtonWidget;
+class ADigSite;
 
 UCLASS()
 class DIGGINDINOS_API UMinigameWidget : public UUserWidget
@@ -51,11 +52,15 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
 	TSubclassOf<UUserWidget> BottomGridButtonWidgetTemplate;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
+	bool ArtifactDebugDisplay;
+
 	void OnButtonPressed(UButtonUserWidget* pressedButton);
 	void OnButtonHovered(UButtonUserWidget* hoveredButton);
 	void OnButtonUnhovered(UButtonUserWidget* unhoveredButton);
 
 	void RotateShape();
+	void GenerateArtifacts(ADigSite* digsite);
 
 protected:
 
@@ -63,10 +68,13 @@ protected:
 	void CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor);
 	void GenerateRotatedShape(TArray<FVector2D>& relativeCoordinates);
 	void ResetHoveredButtons();
+	void EndMinigame();
 
 	UMiniGamePieceButtonWidget* ActivePieceButton = nullptr;
 	TMap<EGamePieceType, UMiniGamePieceButtonWidget*> PieceButtons;
 	TArray<UMiniGameGridButtonWidget*> HoveredGridButtons;
+	TArray<UMiniGameGridButtonWidget*> ArtifactGridButtons;
 	int RotationSteps = 0;
 	int LastAnchorIndex = -1;
+	int PiecesRemaining = 0;
 };

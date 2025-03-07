@@ -7,12 +7,14 @@
 
 #include "MiniGamePieceButtonWidget.h"
 #include "GameConstants.h"
+#include "Components/TextBlock.h"
 
 
 
 void UMiniGamePieceButtonWidget::SetPieceCount(int count)
 {
     PieceCount = count;
+    PieceCountText->SetText(FText::FromString(FString::FromInt(PieceCount)));
 }
 
 int UMiniGamePieceButtonWidget::GetPieceCount()
