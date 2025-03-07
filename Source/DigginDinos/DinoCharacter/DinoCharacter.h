@@ -37,6 +37,7 @@ public:
 	class UPhoneContainerWidget* phoneWidget;
 
 	class UBoneMeterPhoneApp* boneMeterApp;
+	class UClosetPhoneApp* closetApp;
 
 	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UMeshComponent> DinoMesh;

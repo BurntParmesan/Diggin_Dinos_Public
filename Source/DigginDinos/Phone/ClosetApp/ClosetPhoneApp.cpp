@@ -6,8 +6,21 @@
 
 #include "ClosetPhoneApp.h"
 
+
+#include "ClosetPhoneApp.h"
+#include "DinoCharacter.h"
+#include "Kismet/KismetMathLibrary.h"
+#include "ClosetPhoneAppWidget.h"
+#include "PhoneWidget.h"
+#include "Components/Overlay.h"
+#include "PhoneContainerWidget.h"
+
 void UClosetPhoneApp::Init()
 {
+	ClosetState = EClosetState::Inactive;
+	character->closetApp = this;
+	ClosetWidget = CreateWidget<UClosetPhoneAppWidget>(phone->containerWidget, ClosetWidgetTemplate);
+	ClosetWidget->SetVisibility(ESlateVisibility::Hidden);
 }
 
 //void UClosetPhoneApp::Tick(float DeltaTime)

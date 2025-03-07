@@ -11,14 +11,32 @@
 #include "ClosetPhoneApp.generated.h"
 
 /**
- * 
+ *
  */
-UCLASS()
+
+UENUM(BlueprintType)
+enum class EClosetState : uint8
+{
+	Unknown			UMETA(DisplayName = "Unknown"),
+	Active			UMETA(DisplayName = "Active"),
+	Inactive		UMETA(DisplayName = "Inactive")
+};
+
+UCLASS(Blueprintable)
 class DIGGINDINOS_API UClosetPhoneApp : public UPhoneApp
 {
 	GENERATED_BODY()
-	
+
 public:
-	///<summary>Sets default values for this app's properties.</summary>
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
+	TSubclassOf<class UClosetPhoneAppWidget> ClosetWidgetTemplate;
+
 	virtual void Init() override;
+
+	UFUNCTION()
+	EClosetState GetState() { return ClosetState; }
+
+protected:
+	EClosetState ClosetState;
+	UClosetPhoneAppWidget* ClosetWidget;
 };
