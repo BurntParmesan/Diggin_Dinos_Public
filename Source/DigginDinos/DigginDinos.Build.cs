@@ -12,6 +12,9 @@ public class DigginDinos : ModuleRules
 
 		PrivateDependencyModuleNames.AddRange(new string[] {  });
 
+		PublicIncludePaths.AddRange(new string[] { "DigginDinos/CharacterCustomization", "DigginDinos/Digsites", "DigginDinos/DinoCharacter", "DigginDinos/GameModes", "DigginDinos/Minigame", "DigginDinos/MiniMap", 
+			"DigginDinos/Phone", "DigginDinos/Phone/ArtifactApp", "DigginDinos/Phone/BoneMeterApp", "DigginDinos/Phone/ClosetApp", "DigginDinos/Phone/SettingsApp", "DigginDinos/UI" });
+
 		// Uncomment if you are using Slate UI
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
 		
