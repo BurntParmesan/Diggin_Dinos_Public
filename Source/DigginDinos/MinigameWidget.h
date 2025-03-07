@@ -44,6 +44,9 @@ public:
 	TObjectPtr<UGridPanel> BottomGridPanel;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UGridPanel> ArtifactGridPanel;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UUniformGridPanel> PieceButtonGridPanel;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
@@ -51,6 +54,9 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
 	TSubclassOf<UUserWidget> BottomGridButtonWidgetTemplate;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
+	TSubclassOf<UUserWidget> ArtifactGridButtonWidgetTemplate;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
 	bool ArtifactDebugDisplay;
@@ -74,6 +80,7 @@ protected:
 	TMap<EGamePieceType, UMiniGamePieceButtonWidget*> PieceButtons;
 	TArray<UMiniGameGridButtonWidget*> HoveredGridButtons;
 	TArray<UMiniGameGridButtonWidget*> ArtifactGridButtons;
+	TArray<UMiniGameGridButtonWidget*> CoinGridButtons;
 	int RotationSteps = 0;
 	int LastAnchorIndex = -1;
 	int PiecesRemaining = 0;

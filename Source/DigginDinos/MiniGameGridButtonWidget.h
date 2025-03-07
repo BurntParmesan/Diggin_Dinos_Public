@@ -33,6 +33,7 @@ public:
 	FLinearColor PressedColor;
 
 	FButtonStyle DefaultStyle;
+	bool bIsArtifact = false;
 
 protected:
 	virtual void OnClicked() override;

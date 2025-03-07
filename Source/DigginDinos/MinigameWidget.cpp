@@ -44,6 +44,16 @@ void UMinigameWidget::NativeConstruct()
 			BottomGridPanel->AddChildToGrid(widget, i, j);
 			widget->SetParentMiniGame(this);
 		}
+
+		//Artifact Grid
+		for (int j = 0; j < GameConstants::NumMiniGameColumns; j++)
+		{
+			UMiniGameGridButtonWidget* widget = CreateWidget<UMiniGameGridButtonWidget>(this, ArtifactGridButtonWidgetTemplate);
+			ArtifactGridPanel->AddChildToGrid(widget, i, j);
+			widget->SetParentMiniGame(this);
+			widget->bIsArtifact = true;
+			widget->SetVisibility(ESlateVisibility::Hidden);
+		}
 	}
 
 	//Initialize Piece Button Map
@@ -318,10 +328,34 @@ void UMinigameWidget::GenerateArtifacts(ADigSite* digsite)
 	{
 		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i]));
 		ArtifactGridButtons.Add(button);
+
+		UMiniGameGridButtonWidget* widget = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(indices[i]));
+		widget->SetColorAndOpacity(FLinearColor::Red);
+		widget->SetVisibility(ESlateVisibility::HitTestInvisible);
+
 		if (ArtifactDebugDisplay == true)
 		{
 			Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i]))->SetColorAndOpacity(FLinearColor::Green);
 			Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i]))->SetColorAndOpacity(FLinearColor::Green);
+		}
+	}
+
+	int numCoins = FMath::RandRange(0, GameConstants::MaxCoinsPerMinigame);
+	for (int i = 0; i < numCoins; i++)
+	{
+		int index = FMath::RandRange(0, GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
+		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(index));
+		if (button->Visibility == ESlateVisibility::Hidden)
+		{
+			CoinGridButtons.Add(button);
+			button->SetColorAndOpacity(FLinearColor::White);
+			button->SetVisibility(ESlateVisibility::HitTestInvisible);
+
+			if (ArtifactDebugDisplay == true)
+			{
+				Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(index))->SetColorAndOpacity(FLinearColor::Green);
+				Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(index))->SetColorAndOpacity(FLinearColor::Green);
+			}
 		}
 	}
 }
