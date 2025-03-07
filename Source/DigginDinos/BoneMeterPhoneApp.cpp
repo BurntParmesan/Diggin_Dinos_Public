@@ -30,11 +30,12 @@ void UBoneMeterPhoneApp::Init()
 void UBoneMeterPhoneApp::OnStart()
 {
 	if (boneMeterState != EBoneMeterState::Active) {
+		boneMeterState = EBoneMeterState::Active;
 		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(character->GetWorld()->GetAuthGameMode());
 			NearestDigSite = gamemode->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(character);
 			characterStartDistance = character->GetDistanceTo(NearestDigSite);
 			collapsedMeter->SetVisibility(ESlateVisibility::Visible);
-			boneMeterState = EBoneMeterState::Active;
+			
 	}
 }
 

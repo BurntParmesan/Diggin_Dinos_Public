@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1">
+  <help_text/>
+  <zoom_level>5</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1100</x>
+      <y>285</y>
+      <w>185</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>UPhoneContainerWidget
+--
++PhoneToggleButton: TObjectPtr&lt;UButton&gt;
++PhoneWidget: TObjectPtr&lt;UPhoneWidget&gt;
++CollapsedBoneMeterOverlay: TObjectPtr&lt;UOverlay&gt;
+--
++NativeConstruct() : void
++ToggleState() : void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1215</x>
+      <y>380</y>
+      <w>105</w>
+      <h>35</h>
+    </coordinates>
+    <panel_attributes>/UUserWidget/
+--
++NativeConstruct(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1235</x>
+      <y>340</y>
+      <w>15</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;80.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>805</x>
+      <y>285</y>
+      <w>170</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>UPhoneWidget
+--
++AppTemplates: TArray&lt;TSubclassOf&lt;UPhoneApp&gt;&gt;
++GridPanel: TObjectPtr&lt;UUniformGridPanel&gt; 
++AppCanvas: TObjectPtr&lt;UOverlay&gt; 
++containerWidget: UPhoneContainerWidget*
+#state: EPhoneState
+#Apps: TArray&lt;UPhoneApp*&gt;
+--
++NativeConstruct(): void
++SetState(EPhoneState newState): void
++ToggleState(): void
++CloseAllApps(): void
++Init(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>970</x>
+      <y>385</y>
+      <w>255</w>
+      <h>15</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>490.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>970</x>
+      <y>305</y>
+      <w>140</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>260.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>770</x>
+      <y>530</y>
+      <w>235</w>
+      <h>75</h>
+    </coordinates>
+    <panel_attributes>/UPhoneApp/
+--
++AppContentsTemplate: TSubclassOf&lt;class UPhoneAppWidget&gt;
++AppButtonTemplate: TSubclassOf&lt;class UPhoneAppButtonWidget&gt;
++AppContents: UPhoneAppWidget*
++AppButton: UPhoneAppButtonWidget*
++character: ADinoCharacter*
++phone: UPhoneWidget*
+--
++Init(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>880</x>
+      <y>390</y>
+      <w>20</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m1=1
+m2=*</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;280.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1015</x>
+      <y>465</y>
+      <w>155</w>
+      <h>55</h>
+    </coordinates>
+    <panel_attributes>UPhoneAppButtonWidget
+--
++parentApp: UPhoneApp*
++phone: UPhoneWidget*
+--
++NativeConstruct(): void
+#OnClicked(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1080</x>
+      <y>525</y>
+      <w>155</w>
+      <h>75</h>
+    </coordinates>
+    <panel_attributes>UPhoneAppWidget
+--
++parentApp: UPhoneApp*
+#state: EPhoneAppState
+--
++NativeConstruct(): void
++Init(): void
++ToggleState(): void
++SetState(EPhoneAppState newState): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1000</x>
+      <y>560</y>
+      <w>90</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>10.0;10.0;160.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>980</x>
+      <y>395</y>
+      <w>105</w>
+      <h>55</h>
+    </coordinates>
+    <panel_attributes>/UButtonUserWidget/
+--
++Button: TObjectPtr&lt;UButton&gt;
+--
++NativeConstruct()
+#OnClicked(): void
+#OnHovered(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1080</x>
+      <y>405</y>
+      <w>145</w>
+      <h>15</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>270.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>365</x>
+      <y>530</y>
+      <w>275</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>ADinoCharacter
+--
++PlayerCamera: UCameraComponent*
++SpringArm: USpringArmComponent*
++phoneWidget: UPhoneContainerWidget*
++boneMeterApp: UBoneMeterPhoneApp*
++rootWidgetTemplate: TSubclassOf&lt;class URootUserWidget&gt;
++rootWidget: URootUserWidget*
++DinoMesh: TObjectPtr&lt;UMeshComponent&gt;
++PhoneMesh: TObjectPtr&lt;UMeshComponent&gt;
+--
+#BeginPlay(): void
++Tick(float DeltaTime): void
++SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent): void
++ADinoCharacter(): void
++TogglePhoneMesh(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>635</x>
+      <y>565</y>
+      <w>145</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=*
+m2=1</panel_attributes>
+    <additional_attributes>270.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1220</x>
+      <y>410</y>
+      <w>15</w>
+      <h>125</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;230.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1025</x>
+      <y>445</y>
+      <w>15</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>935</x>
+      <y>490</y>
+      <w>90</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>10.0;80.0;10.0;10.0;160.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>590</x>
+      <y>250</y>
+      <w>595</w>
+      <h>290</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>10.0;560.0;10.0;10.0;1160.0;10.0;1160.0;70.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>815</x>
+      <y>165</y>
+      <w>210</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>URootUserWidget
+--
++PhoneContainerWidget : TObjectPtr&lt;UPhoneContainerWidget&gt;
++MiniMapWidget : TObjectPtr&lt;UMiniMapWidget&gt;</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1020</x>
+      <y>190</y>
+      <w>300</w>
+      <h>200</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>580.0;380.0;580.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>555</x>
+      <y>200</y>
+      <w>270</w>
+      <h>340</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>10.0;660.0;10.0;10.0;520.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1020</x>
+      <y>200</y>
+      <w>220</w>
+      <h>95</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>10.0;10.0;410.0;10.0;410.0;170.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>365</x>
+      <y>675</y>
+      <w>140</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>DinoConstants
+--
++ constexpr float : MinWalkSpeed
++ constexpr float : MaxWalkSpeed
++ constexpr float : MaxRunSpeed
++ constexpr float : JumpHeight
++ constexpr float : DefaultCamDistance
++ constexpr float : CamAdjustmentRate
++ constexpr float : CamMinDistance
++ constexpr float : CamMaxDistance</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>240</x>
+      <y>720</y>
+      <w>135</w>
+      <h>15</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;.</panel_attributes>
+    <additional_attributes>250.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>50</x>
+      <y>530</y>
+      <w>195</w>
+      <h>310</h>
+    </coordinates>
+    <panel_attributes>ADinoController
+--
++InputMappingContext: UInputMappingContext* 
++MinigameMappingContext: UInputMappingContext* 
++XMoveInputAction : UInputAction * 
++YMoveInputAction :  UInputAction *
++JumpInputAction :  UInputAction *
++SprintInputAction :  UInputAction *
++LookInputAction :  UInputAction *
++MouseMoveAction :  UInputAction *
++MouseZoomInAction :  UInputAction *
++MouseZoomOutAction :  UInputAction *
++InteractAction :  UInputAction *
++PhoneToggleAction :  UInputAction *
++MinigameRotateAction :  UInputAction *
+-DinoCharacter : ADinoCharacter*
+-InputSubsystem : UEnhancedInputLocalPlayerSubsystem*
+-IsLookActive : Bool
+--
++ADinoController()
+#BeginPlay(): void
+#OnPosess(APawn*): void
+#OnUnPosess(): void
+#SetupInputComponent(): void
+#OnXMovement(FInputActionValue&amp;): void
+#OnYMovement(FInputActionValue&amp;): void
+#OnJump(FInputActionValue&amp;): void
+#OnJumpReleased(FInputActionValue&amp;): void
+#OnSprint(FInputActionValue&amp;): void
+#OnSprintReleased(FInputActionValue&amp;): void
+#OnLook(FInputActionValue&amp;): void
+#OnLookReleased(FInputActionValue&amp;): void
+#OnMouseZoomIn(FInputActionValue&amp;): void
+#OnMouseZoomOut(FInputActionValue&amp;): void
+#OnInteract(FInputActionValue&amp;): void
+#OnPhoneToggle(FInputActionValue&amp;): void
+#OnMinigameRotate(FInputActionValue&amp;): void
++StartMinigame() : void
++EndMinigame() : void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>240</x>
+      <y>570</y>
+      <w>135</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>10.0;10.0;250.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>95</x>
+      <y>450</y>
+      <w>105</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>APlayerController
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>140</x>
+      <y>465</y>
+      <w>15</w>
+      <h>75</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>255</x>
+      <y>480</y>
+      <w>105</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>AGameModeBase
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>305</x>
+      <y>440</y>
+      <w>15</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;80.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>230</x>
+      <y>375</y>
+      <w>175</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>ADiggingGameModeBase
+--
++DigSiteTemplate: TSubclassOf&lt;class ADigSite&gt;
+-DigSiteManager: CDigSiteManager*
+-Character: ADinoCharacter*
+--
++ADiggingGameModeBase(): void
++GetDigSiteManager(): CDigSiteManager*
+#BeginPlay(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>400</x>
+      <y>420</y>
+      <w>40</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>10.0;10.0;50.0;10.0;50.0;220.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>445</x>
+      <y>450</y>
+      <w>105</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>ACharacter
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>495</x>
+      <y>465</y>
+      <w>15</w>
+      <h>75</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;130.0</additional_attributes>
+  </element>
+</diagram>
