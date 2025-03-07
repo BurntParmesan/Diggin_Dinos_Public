@@ -15,6 +15,12 @@
 #include "MiniGameGridButtonWidget.h"
 #include "MiniGamePieceButtonWidget.h"
 #include "GameConstants.h"
+#include "GameFramework/GameState.h"
+#include "GameFramework/PlayerState.h"
+#include "DinoCharacterState.h"
+#include "DinoController.h"
+#include "ArtifactList.h"
+#include "DigSite.h"
 
 void UMinigameWidget::NativeConstruct()
 {
@@ -38,6 +44,16 @@ void UMinigameWidget::NativeConstruct()
 			BottomGridPanel->AddChildToGrid(widget, i, j);
 			widget->SetParentMiniGame(this);
 		}
+
+		//Artifact Grid
+		for (int j = 0; j < GameConstants::NumMiniGameColumns; j++)
+		{
+			UMiniGameGridButtonWidget* widget = CreateWidget<UMiniGameGridButtonWidget>(this, ArtifactGridButtonWidgetTemplate);
+			ArtifactGridPanel->AddChildToGrid(widget, i, j);
+			widget->SetParentMiniGame(this);
+			widget->bIsArtifact = true;
+			widget->SetVisibility(ESlateVisibility::Hidden);
+		}
 	}
 
 	//Initialize Piece Button Map
@@ -53,8 +69,10 @@ void UMinigameWidget::NativeConstruct()
 	for (int i = 0; i < GameConstants::NumInitialMiniGamePieces; i++)
 	{
 		EGamePieceType randPiece = EGamePieceType(FMath::RandRange(1, GameConstants::NumMiniGamePieceTypes));
-		PieceButtons[randPiece]->PieceCount++;
+		PieceButtons[randPiece]->SetPieceCount(PieceButtons[randPiece]->GetPieceCount() + 1);
 	}
+
+	PiecesRemaining = GameConstants::NumInitialMiniGamePieces;
 }
 
 void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
@@ -67,7 +85,7 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 			ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
 		}
 
-		if (pieceButton->PieceCount > 0)
+		if (pieceButton->GetPieceCount() > 0)
 		{
 			ActivePieceButton = pieceButton;
 			pieceButton->SetColorAndOpacity(pieceButton->PressedColor);
@@ -82,10 +100,29 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 			{
 				HoveredGridButtons[i]->SetVisibility(ESlateVisibility::Hidden);
 			}
+
+			for (int i = 0; i < ArtifactGridButtons.Num(); i++)
+			{
+				if (ArtifactGridButtons[i]->Visibility != ESlateVisibility::Hidden)
+				{
+					break;
+				}
+				else if (i == ArtifactGridButtons.Num() - 1)
+				{
+					EndMinigame();
+				}
+			}
+
 			HoveredGridButtons.Empty();
-			ActivePieceButton->PieceCount--;
+			ActivePieceButton->SetPieceCount(ActivePieceButton->GetPieceCount() - 1);
 			ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
 			ActivePieceButton = nullptr;
+
+			PiecesRemaining--;
+			if (PiecesRemaining == 0)
+			{
+				EndMinigame();
+			}
 		}
 	}
 }
@@ -256,6 +293,73 @@ void UMinigameWidget::CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor)
 	}
 }
 
+void UMinigameWidget::GenerateArtifacts(ADigSite* digsite)
+{
+	ArtifactList::Artifact artifact;
+
+	switch (digsite->GetDigSiteType())
+	{
+	case EDigSiteType::Jungle:
+		artifact = ArtifactList::JungleTable[FMath::RandRange(0, ArtifactList::JungleTable.Num() - 1)];
+		break;
+	case EDigSiteType::Beach:
+		artifact = ArtifactList::BeachTable[FMath::RandRange(0, ArtifactList::BeachTable.Num() - 1)];
+		break;
+	case EDigSiteType::Field:
+		artifact = ArtifactList::FieldTable[FMath::RandRange(0, ArtifactList::FieldTable.Num() - 1)];
+		break;
+	case EDigSiteType::Mountain:
+		artifact = ArtifactList::MountainTable[FMath::RandRange(0, ArtifactList::MountainTable.Num() - 1)];
+		break;
+	}
+
+	int artifactOffset = FMath::RandRange(0, GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
+	TArray<int> indices;
+
+	for (int i = 0; i < artifact.RelativeCoords.Num(); i++)
+	{
+		int index = artifact.RelativeCoords[i].Y * GameConstants::NumMiniGameColumns + artifact.RelativeCoords[i].X;
+		indices.Add(index + artifactOffset);
+	}
+
+	CheckIndiciesAreOnGrid(indices, artifactOffset);
+
+	for (int i = 0; i < indices.Num(); i++)
+	{
+		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i]));
+		ArtifactGridButtons.Add(button);
+
+		UMiniGameGridButtonWidget* widget = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(indices[i]));
+		widget->SetColorAndOpacity(FLinearColor::Red);
+		widget->SetVisibility(ESlateVisibility::HitTestInvisible);
+
+		if (ArtifactDebugDisplay == true)
+		{
+			Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i]))->SetColorAndOpacity(FLinearColor::Green);
+			Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i]))->SetColorAndOpacity(FLinearColor::Green);
+		}
+	}
+
+	int numCoins = FMath::RandRange(0, GameConstants::MaxCoinsPerMinigame);
+	for (int i = 0; i < numCoins; i++)
+	{
+		int index = FMath::RandRange(0, GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
+		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(index));
+		if (button->Visibility == ESlateVisibility::Hidden)
+		{
+			CoinGridButtons.Add(button);
+			button->SetColorAndOpacity(FLinearColor::White);
+			button->SetVisibility(ESlateVisibility::HitTestInvisible);
+
+			if (ArtifactDebugDisplay == true)
+			{
+				Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(index))->SetColorAndOpacity(FLinearColor::Green);
+				Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(index))->SetColorAndOpacity(FLinearColor::Green);
+			}
+		}
+	}
+}
+
 void UMinigameWidget::GenerateRotatedShape(TArray<FVector2D>& relativeCoordinates)
 {
 	relativeCoordinates.Add({ 0,0 });
@@ -312,4 +416,21 @@ void UMinigameWidget::ResetHoveredButtons()
 		HoveredGridButtons[i]->Button->SetStyle(HoveredGridButtons[i]->DefaultStyle);
 	}
 	HoveredGridButtons.Empty();
+}
+
+void UMinigameWidget::EndMinigame()
+{
+	TArray<APlayerState*> players = GetWorld()->GetGameState()->PlayerArray;
+
+	for (APlayerState* player : players)
+	{
+		ADinoCharacterState* dinoPlayer = Cast<ADinoCharacterState>(player);
+		if (dinoPlayer->GetMinigame() == this)
+		{
+			Cast<ADinoController>(dinoPlayer->GetPlayerController())->EndMinigame();
+			dinoPlayer->SetMinigame(nullptr);
+		}
+	}
+	RemoveFromViewport();
+	Destruct();
 }

@@ -24,15 +24,24 @@ void UMiniGameGridButtonWidget::SetParentMiniGame(UMinigameWidget* game)
 
 void UMiniGameGridButtonWidget::OnClicked()
 {
-	ParentMiniGame->OnButtonPressed(this);
+	if (!bIsArtifact)
+	{
+		ParentMiniGame->OnButtonPressed(this);
+	}
 }
 
 void UMiniGameGridButtonWidget::OnHovered()
 {
-	ParentMiniGame->OnButtonHovered(this);
+	if (!bIsArtifact)
+	{
+		ParentMiniGame->OnButtonHovered(this);
+	}
 }
 
 void UMiniGameGridButtonWidget::OnUnhovered()
 {
-	ParentMiniGame->OnButtonUnhovered(this);
+	if (!bIsArtifact)
+	{
+		ParentMiniGame->OnButtonUnhovered(this);
+	}
 }

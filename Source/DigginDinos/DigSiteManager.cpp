@@ -141,5 +141,7 @@ void ADigSiteManager::StartMiniGame(ADigSite* DigSite, ADinoCharacter* Player)
 
 	minigame->AddToViewport();
 
+	minigame->GenerateArtifacts(DigSite);
+
 	MoveDigSite(DigSite);
 }

@@ -51,4 +51,5 @@ namespace GameConstants
 	constexpr int NumMiniGameColumns = 9;
 	constexpr int NumInitialMiniGamePieces = 10;
 	constexpr int NumMiniGamePieceTypes = 6;
+	constexpr int MaxCoinsPerMinigame = 5;
 }

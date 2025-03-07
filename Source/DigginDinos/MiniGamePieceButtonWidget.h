@@ -25,9 +25,6 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	EGamePieceType ActivePiece = EGamePieceType::Unknown;
 
-	UPROPERTY(BlueprintReadOnly)
-	int PieceCount;
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UTextBlock> PieceCountText;
 
@@ -37,4 +34,7 @@ public:
 protected:
 	void OnHovered() override;
 	void OnUnhovered() override;
+
+private:
+	int PieceCount;
 };
