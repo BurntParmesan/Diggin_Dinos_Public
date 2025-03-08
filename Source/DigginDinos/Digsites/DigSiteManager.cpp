@@ -2,7 +2,7 @@
 //Author: Quinn Stockmann
 //Change log: 
 //	3-3-2025: Added comment block at top -FT
-//	____: Initial creation - QS
+//	2-4-2025: Initial creation - QS
 
 
 
@@ -56,6 +56,7 @@ FVector ADigSiteManager::GetEmptyDigSiteSpawnPoint(EDigSiteType type)
 	int index;
 	while (true)
 	{
+		//gets a random spawn point of the right type
 		switch (type)
 		{
 		case EDigSiteType::Beach:
@@ -85,6 +86,7 @@ FVector ADigSiteManager::GetEmptyDigSiteSpawnPoint(EDigSiteType type)
 
 bool ADigSiteManager::IsDigSiteSpawnPointEmpty(FVector position, EDigSiteType type)
 {
+	//loop through all dig sites of the given type and check if any are in the given location
 	for (int i = 0; i < DigSites[type].Num(); i++)
 	{
 		if (position == DigSites[type][i]->GetActorLocation())
@@ -108,6 +110,7 @@ void ADigSiteManager::MoveDigSite(ADigSite* DigSite)
 
 	FVector newPos = GetEmptyDigSiteSpawnPoint(type);
 
+	//moves the dig site to a new empty spawn point and hides it
 	DigSite->SetActorLocation(newPos);
 	DigSite->ResetDigSite();
 }
@@ -117,6 +120,7 @@ ADigSite* ADigSiteManager::GetNearestValidDigSiteToPlayer(ADinoCharacter* Player
 	ADigSite* NearestSite = nullptr;
 	float DistToNearestSite = GameConstants::DigSiteMinDetectionDistance * 100;
 
+	//loops through all digsites and returns the closest one to the player that is farther than the minimum detection distance
 	for (auto pair : DigSites)
 	{
 		for (int i = 0; i < pair.Value.Num(); i++)
