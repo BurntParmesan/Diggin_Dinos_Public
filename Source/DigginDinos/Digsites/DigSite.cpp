@@ -3,7 +3,7 @@
 //Change log: 
 //	3-5-2025: digsites are now hidden until within interaction range -FT
 //	3-3-2025: Added comment block at top -FT
-//	____: Initial creation - QS
+//	2-4-2025: Initial creation - QS
 
 
 

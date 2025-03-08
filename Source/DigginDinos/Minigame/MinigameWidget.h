@@ -2,8 +2,7 @@
 //Author: Quinn Stockmann
 //Change log: 
 //	3-3-2025: Added comment block at top -FT
-//	____: Initial creation - QS
-
+//	2-7-2025: Initial creation - QS
 
 #pragma once
 
@@ -65,22 +64,58 @@ public:
 	void OnButtonHovered(UButtonUserWidget* hoveredButton);
 	void OnButtonUnhovered(UButtonUserWidget* unhoveredButton);
 
+	/// <summary>
+	/// Updates the minigame's shape rotation amount and generates the new shape
+	/// </summary>
 	void RotateShape();
+
+	/// <summary>
+	/// Selects a random artifact based on the dig site type and places it randomly on the grid.
+	/// Places a random number of coins on the grid.
+	/// Only used to pass in the digsite when a minigame is initialized.
+	/// </summary>
+	/// <param name="digsite">determines the drop table of the artifact</param>
 	void GenerateArtifacts(ADigSite* digsite);
 
 protected:
 
+	/// <summary>
+	/// Places the rotated active piece on the grid at the anchor index and saves the hovered buttons to HoveredGridButtons.
+	/// </summary>
+	/// <param name="anchorIndex"> the grid location to place the shape</param>
 	void FindHoveredGridButtons(int anchorIndex);
+
+	/// <summary>
+	/// confirms that the given indices are valid and not looping horizontally
+	/// </summary>
+	/// <param name="indices"> A TArray of ints containing the indices to be checked. Will be edited if the indices are invalid </param>
+	/// <param name="anchor"> The anchor position of the shape</param>
 	void CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor);
+
+	/// <summary>
+	/// Populates the given array with the pre-rotated relative coordinates of the current active shape
+	/// </summary>
+	/// <param name="relativeCoordinates"> an empty TArray of FVector2Ds to be populated </param>
 	void GenerateRotatedShape(TArray<FVector2D>& relativeCoordinates);
+
+	/// <summary>
+	/// Resets style of hovered buttons and clears the HoveredGridButtons array
+	/// </summary>
 	void ResetHoveredButtons();
+
+	/// <summary>
+	/// Removes the minigame pointer from any ADinoCharacterState that has it and destroys the minigame
+	/// </summary>
 	void EndMinigame();
 
 	UMiniGamePieceButtonWidget* ActivePieceButton = nullptr;
 	TMap<EGamePieceType, UMiniGamePieceButtonWidget*> PieceButtons;
 	TArray<UMiniGameGridButtonWidget*> HoveredGridButtons;
+
+	//an array of buttons on the bottom grid that are checked to see if the artifact is revealed. The artifact image is displayed by the ArtifactGrid
 	TArray<UMiniGameGridButtonWidget*> ArtifactGridButtons;
 	TArray<UMiniGameGridButtonWidget*> CoinGridButtons;
+
 	int RotationSteps = 0;
 	int LastAnchorIndex = -1;
 	int PiecesRemaining = 0;

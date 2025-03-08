@@ -1,4 +1,7 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+// Copyright Sandcastle games - Created for Algonquin college GAM1528_020
+//Author: Quinn Stockmann
+//Change log:
+//	3-5-2025: Initial creation - QS
 
 #pragma once
 
@@ -12,6 +15,7 @@ namespace ArtifactList
 		//TODO add image filepath after assets are done
 	};
 
+	//Artifacts
 	const Artifact Skull{ FString(TEXT("Skull")), TArray<FVector2D>{{-1,1}, {0,1}, {1,1}, {-1,0}, {0,0}, {1,0}, {-1,-1}, {0,-1}, {1,-1}} };
 	const Artifact Shoe{ FString(TEXT("Shoe")), TArray<FVector2D>{{-1,0}, {0,0}, {0,1}} };
 	const Artifact Screw{ FString(TEXT("Screw")), TArray<FVector2D>{{-1,0}, {0,0}} };
