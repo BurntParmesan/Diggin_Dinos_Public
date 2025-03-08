@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>5</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>715</x>
+      <y>350</y>
+      <w>275</w>
+      <h>210</h>
+    </coordinates>
+    <panel_attributes>UMinigameWidget
+--
++GridPanel: UGridPanel*
++BottomGridPanel: UGridPanel*
++ArtifactGridPanel: UGridPanel*
++PieceButtonGridPanel: UUniformGridPanel*
++GridButtonWidgetTemplate: TSubclassOf&lt;UUserWidget&gt;
++BottomGridButtonWidgetTemplate: TSubclassOf&lt;UUserWidget&gt;
++ArtifactGridButtonWidgetTemplate: TSubclassOf&lt;UUserWidget&gt;
++ArtifactDebugDisplay: bool
+-ActivePieceButton: UMiniGamePieceButtonWidget*
+-PieceButtons: TMap&lt;EGamePieceType, UMiniGamePieceButtonWidget*&gt;
+-HoveredGridButtons: TArray&lt;UMiniGameGridButtonWidget*&gt;
+-ArtifactGridButtons: TArray&lt;UMiniGameGridButtonWidget*&gt;
+-CoinGridButtons: TArray&lt;UMiniGameGridButtonWidget*&gt;
+--
++NativeConstruct(): void
++OnButtonPressed(UButtonUserWidget*: pressedButton): void
++OnButtonHovered(UButtonUserWidget*: hoveredButton): void
++OnButtonUnhovered(UButtonUserWidget*: unhoveredButton): void
++RotateShape(): void
++GenerateArtifacts(ADigSite*: digsite): void
+#FindHoveredGridButtons(int: anchorIndex): void
+#CheckIndiciesAreOnGrid(TArray&lt;int&gt;&amp;: indices, int&amp;: anchor): void
+#GenerateRotatedShape(TArray&lt;FVector2D&gt;&amp;: relativeCoordinates): void
+#ResetHoveredButtons(): void
+#EndMinigame(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>615</x>
+      <y>605</y>
+      <w>175</w>
+      <h>75</h>
+    </coordinates>
+    <panel_attributes>UMiniGamePieceButtonWidget
+--
++ActivePiece: EGamePieceType
++PieceCountText: UTextBlock*
+-PieceCount: int
+--
++SetPieceCount(int: count): void
++GetPieceCount(): int
+#OnHovered(): void
+#OnUnhovered(): void
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>820</x>
+      <y>605</y>
+      <w>135</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>UMiniGameGridButtonWidget
+--
++BaseColor: FLinearColor
++HoveredColor: FLinearColor
++PressedColor: FLinearColor
++DefaultStyle: FButtonStyle
++bIsArtifact: bool
+#ParentMiniGame: UMinigameWidget*
+--
++NativeConstruct(): void
+#OnClicked(): void
+#OnHovered(): void
+#OnUnhovered(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>445</x>
+      <y>360</y>
+      <w>185</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>GameConstants
+--
++BeachNumDigSites: constexpr int
++FieldNumDigSites: constexpr int
++MountainNumDigSites: constexpr int
++JungleNumDigSites: constexpr int
++BeachDigSiteLocations: const TArray&lt;FVector&gt;
++FieldDigSiteLocations: const TArray&lt;FVector&gt;
++MountainDigSiteLocations: const TArray&lt;FVector&gt;
++JungleDigSiteLocations: const TArray&lt;FVector&gt;
++DigSiteInteractDistance: constexpr float
++DigSiteMinDetectionDistance: constexpr float
++NumMiniGameRows: constexpr int
++NumMiniGameColumns: constexpr int
++NumInitialMiniGamePieces: constexpr int
++NumMiniGamePieceTypes: constexpr int
++MaxCoinsPerMinigame: constexpr int
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>625</x>
+      <y>365</y>
+      <w>100</w>
+      <h>15</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;180.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>755</x>
+      <y>555</y>
+      <w>20</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=*</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;100.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>985</x>
+      <y>430</y>
+      <w>130</w>
+      <h>15</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>240.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1105</x>
+      <y>425</y>
+      <w>105</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>UUserWidget
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>545</x>
+      <y>260</y>
+      <w>105</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>APlayerState
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>590</x>
+      <y>275</y>
+      <w>15</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>685</x>
+      <y>320</y>
+      <w>85</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>10.0;10.0;140.0;10.0;140.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>785</x>
+      <y>610</y>
+      <w>45</w>
+      <h>15</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>70.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>835</x>
+      <y>555</y>
+      <w>20</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=*</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;100.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1130</x>
+      <y>440</y>
+      <w>15</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;120.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1005</x>
+      <y>320</y>
+      <w>130</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>UGridPanel
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>985</x>
+      <y>335</y>
+      <w>60</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=3</panel_attributes>
+    <additional_attributes>10.0;70.0;90.0;70.0;90.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1115</x>
+      <y>335</y>
+      <w>15</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;180.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1005</x>
+      <y>275</y>
+      <w>130</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>UUniformGridPanel
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>965</x>
+      <y>280</y>
+      <w>50</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>10.0;140.0;10.0;10.0;80.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1130</x>
+      <y>280</y>
+      <w>45</w>
+      <h>155</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>70.0;290.0;70.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>810</x>
+      <y>295</y>
+      <w>15</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;110.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>705</x>
+      <y>205</y>
+      <w>235</w>
+      <h>95</h>
+    </coordinates>
+    <panel_attributes>ADigSiteManager
+--
++DigSiteTemplate: TSubclassOf&lt;class ADigSite&gt;
++MinigameWidgetTemplate: TSubclassOf&lt;UUserWidget&gt;
+-DigSites: TMap&lt;EDigSiteType, TArray&lt;ADigSite*&gt;&gt;
+--
++StartMiniGame(ADigSite*: DigSite, ADinoCharacter*: Player): void
++GetNearestValidDigSiteToPlayer(ADinoCharacter*: Player): ADigSite*
+#GetEmptyDigSiteSpawnPoint(EDigSiteType: type): FVector
+#IsDigSiteSpawnPointEmpty(FVector: position, EDigSiteType: type): bool
+#SpawnDigSite(FVector: position, EDigSiteType: type): void
+#MoveDigSite(ADigSite*: DigSite): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>770</x>
+      <y>150</y>
+      <w>105</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>AActor
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>815</x>
+      <y>165</y>
+      <w>15</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>515</x>
+      <y>305</y>
+      <w>175</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>ADinoCharacterState
+--
+-Minigame : UMinigameWidget* 
+--
++ADinoCharacterState(): void
++ GetMinigame() : UMinigameWidget*
++SetMinigame(UMinigameWidget* minigame) : void
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>950</x>
+      <y>515</y>
+      <w>115</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>210.0;10.0;210.0;200.0;10.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>445</x>
+      <y>505</y>
+      <w>160</w>
+      <h>220</h>
+    </coordinates>
+    <panel_attributes>ArtifactList
+--
++Skull: const Artifact
++Shoe: const Artifact
++Screw: const Artifact
++Flower: const Artifact
++Fern: const Artifact
++Claw1: const Artifact
++Claw2: const Artifact
++Claw3: const Artifact
++Bottle: const Artifact
++Dragonfly: const Artifact
++Acorn: const Artifact
++Coin: const Artifact
++Shell: const Artifact
++Amber: const Artifact
++Meteor: const Artifact
++Emerald: const Artifact
++ArrowHead: const Artifact
++Fish1: const Artifact
++Fish2: const Artifact
++Banana: const Artifact
++TrashTable: const TArray&lt;Artifact&gt;
++FieldTable: const TArray&lt;Artifact&gt;
++JungleTable: const TArray&lt;Artifact&gt;
++MountainTable: const TArray&lt;Artifact&gt;
++BeachTable: const TArray&lt;Artifact&gt;
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>265</x>
+      <y>505</y>
+      <w>145</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>Artifact
+--
++name: FString
++RelativeCoords: TArray&lt;FVector2D&gt;
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1010</x>
+      <y>465</y>
+      <w>105</w>
+      <h>55</h>
+    </coordinates>
+    <panel_attributes>UButtonUserWidget
+--
++Button: TObjectPtr&lt;UButton&gt;
+--
++NativeConstruct(): void
+#OnClicked(): void
+#OnHovered(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1110</x>
+      <y>490</y>
+      <w>35</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes>50.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>600</x>
+      <y>530</y>
+      <w>125</w>
+      <h>15</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;230.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>405</x>
+      <y>520</y>
+      <w>50</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=*</panel_attributes>
+    <additional_attributes>80.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1015</x>
+      <y>170</y>
+      <w>105</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Enumeration&gt;&gt;
+EGamePieceType
+--
+Unknown
+Square
+BigCorner
+SmallCorner
+Line
+L
+T
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+</diagram>
