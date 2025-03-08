@@ -2,7 +2,9 @@
 //Author: Felix Turgeon
 //Change log: 
 //	3-7-2025: Added function comments -FT
-//	3-4-2025: Fixed bug where state was not retained -FT
+//	3-5-2025: changed distance calculation to track from the players feet -FT
+//	3-5-2025: Digsites are now hidden until the player gets within interaction range -FT
+//	3-5-2025: Fixed bug where state was not retained -FT
 //	3-3-2025: Added comment block at top -FT
 //	2-15-2025: Initial creation - FT
 

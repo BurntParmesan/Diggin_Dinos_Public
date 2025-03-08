@@ -2,6 +2,8 @@
 //Author: Felix Turgeon
 //Change log: 
 //	3-5-2025: Added phone model to player model -FT
+//	3-5-2025: Phone widgets are hidden when minigame starts -FT
+//	3-5-2025: Bone meter now stops when minigame starts, no longer restarts -FT
 //	3-4-2025: Replaced bone meter start and stop with Restart in oninteract -FT
 //	3-3-2025: Added function comments -FT
 //	3-3-2025: Added comment block at top -FT

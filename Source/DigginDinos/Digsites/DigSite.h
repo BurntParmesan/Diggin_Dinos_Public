@@ -1,6 +1,8 @@
 // Copyright Sandcastle games - Created for Algonquin college GAM1528_020
 //Author: Quinn Stockmann
 //Change log: 
+//	3-7-2025: Added comments -FT
+//	3-5-2025: digsites are now hidden until within interaction range -FT
 //	3-3-2025: Added comment block at top -FT
 //	____: Initial creation - QS
 
@@ -43,19 +45,30 @@ public:
 
 	EDigSiteType GetDigSiteType();
 
+	/// <summary>
+	/// Resets the digsites state, making it hidden again
+	/// </summary>
 	UFUNCTION()
 	void ResetDigSite();
 
+	/// <summary>
+	/// Reveals the digsite, making it visible and letting the player interact with it.
+	/// </summary>
 	UFUNCTION()
 	void RevealDigSite();
 
+	/// <summary>
+	/// sets the visibility of the digsite. Overridden by OverrideIsVisible if true.
+	/// Does not affect the Revealed bool.
+	/// </summary>
+	/// <param name="isVisible">Wether or not the digsite should be visible or not</param>
 	void SetVisibility(bool isVisible);
 
+	// for debugging purposes, ensures the digsite is always visible in the world
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
 	bool OverrideIsVisible;
 
+	//if the digsite has been revealed by the player or not, must be true for the player to interact
 	bool revealed;
-	//UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Values")
-	//bool IsVisible;
 
 };

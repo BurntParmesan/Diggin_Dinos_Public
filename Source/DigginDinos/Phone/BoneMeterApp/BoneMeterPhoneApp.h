@@ -2,7 +2,7 @@
 //Author: Felix Turgeon
 //Change log: 
 //  3-5-2025: Added function summaries -FT
-//	3-4-2025: Fixed bug where state was not retained -FT
+//	3-5-2025: Fixed bug where state was not retained -FT
 //	3-3-2025: Added comment block at top -FT
 //	2-15-2025: Initial creation - FT
 #pragma once

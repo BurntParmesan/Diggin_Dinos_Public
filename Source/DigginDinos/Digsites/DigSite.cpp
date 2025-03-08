@@ -1,6 +1,7 @@
 // Copyright Sandcastle games - Created for Algonquin college GAM1528_020
 //Author: Quinn Stockmann
 //Change log: 
+//	3-5-2025: digsites are now hidden until within interaction range -FT
 //	3-3-2025: Added comment block at top -FT
 //	____: Initial creation - QS
 
@@ -25,6 +26,7 @@ ADigSite::ADigSite() :
 void ADigSite::BeginPlay()
 {
 	Super::BeginPlay();
+	//hiding the mesh if override is false
 	auto mesh = GetComponentByClass<UStaticMeshComponent>();
 	if (mesh) {
 		mesh->SetVisibility(OverrideIsVisible, true);
@@ -50,12 +52,14 @@ EDigSiteType ADigSite::GetDigSiteType()
 
 void ADigSite::ResetDigSite()
 {
+	//hides the digsite and resets its state
 	SetVisibility(false);
 	revealed = false;
 }
 
 void ADigSite::RevealDigSite()
 {
+	//revealing the digsite if not already revealed
 	if (!revealed) {
 		SetVisibility(true);
 		revealed = true;
@@ -65,8 +69,10 @@ void ADigSite::RevealDigSite()
 
 void ADigSite::SetVisibility(bool isVisible)
 {
+	//getting the mesh
 	auto mesh = GetComponentByClass<UStaticMeshComponent>();
 	if (mesh) {
+		//setting the visiblilty, if overrideIsVisible is set, then it's always made visible
 		if (OverrideIsVisible) {
 			mesh->SetVisibility(true, true);
 		}
