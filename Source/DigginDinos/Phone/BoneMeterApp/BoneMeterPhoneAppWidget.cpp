@@ -16,7 +16,6 @@
 
 void UBoneMeterPhoneAppWidget::Init()
 {
-	//perform setup here
 	SetVisibility(ESlateVisibility::Hidden);
 	state = EPhoneAppState::Inactive;
 	StartBtn->OnClicked.AddDynamic(this, &UBoneMeterPhoneAppWidget::OnStart);
@@ -26,6 +25,7 @@ void UBoneMeterPhoneAppWidget::Init()
 
 void UBoneMeterPhoneAppWidget::OnStart()
 {
+	//starting the bone meter app when the button is pressed
 	UBoneMeterPhoneApp* parent = static_cast<UBoneMeterPhoneApp*>(parentApp);
 	parent->OnStart();
 	StatusText->SetText(runningStatusText);
@@ -33,6 +33,7 @@ void UBoneMeterPhoneAppWidget::OnStart()
 
 void UBoneMeterPhoneAppWidget::OnStop()
 {
+	//stopping the bone meter app when the button is pressed
 	UBoneMeterPhoneApp* parent = static_cast<UBoneMeterPhoneApp*>(parentApp);
 	parent->OnStop();
 	StatusText->SetText(stoppedStatusText);

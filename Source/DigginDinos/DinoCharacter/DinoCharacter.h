@@ -2,6 +2,8 @@
 //Author: Felix Turgeon
 //Change log: 
 //	3-5-2025: Added function comments -FT
+//	3-5-2025: Added phone model to player model -FT
+//	3-4-2025: Replaced PhoneWidget with RootWidget -FT
 //	3-3-2025: Added comment block at top -FT
 //	1-27-2025: Initial creation - FT
 

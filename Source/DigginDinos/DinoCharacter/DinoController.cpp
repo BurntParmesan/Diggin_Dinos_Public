@@ -1,6 +1,9 @@
 // Copyright Sandcastle games - Created for Algonquin college GAM1528_020
 //Author: Felix Turgeon
 //Change log: 
+//	3-5-2025: Added phone model to player model -FT
+//	3-4-2025: Replaced bone meter start and stop with Restart in oninteract -FT
+//	3-3-2025: Added function comments -FT
 //	3-3-2025: Added comment block at top -FT
 //	1-27-2025: Initial creation - FT
 
@@ -63,7 +66,9 @@ void ADinoController::OnUnPossess()
 }
 void ADinoController::OnMouseMove(const struct FInputActionValue& Value)
 {
+	//checking if player is holding down right mouse button to move the camera
 	if (IsLookActive) {
+		//moving the camera based on mouse direction
 		FVector2D Direction = Value.Get<FVector2D>();
 		DinoCharacter->AddControllerYawInput(Direction.X);
 		if (InvertLookY == true)
@@ -74,6 +79,7 @@ void ADinoController::OnMouseMove(const struct FInputActionValue& Value)
 		{
 			DinoCharacter->AddControllerPitchInput(Direction.Y);
 		}
+		//locking the mouse to the center of the screen
 		int winsizeX;
 		int winsizeY;
 	GetViewportSize(winsizeX,winsizeY);
@@ -83,6 +89,7 @@ void ADinoController::OnMouseMove(const struct FInputActionValue& Value)
 
 void ADinoController::StartMinigame()
 {
+	//swapping the input mapping to the minigame controls
 	InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
 	if (InputSubsystem != nullptr)
 	{
@@ -90,23 +97,27 @@ void ADinoController::StartMinigame()
 		InputSubsystem->AddMappingContext(MinigameMappingContext, 0);
 	}
 
+	//hiding the phone and minimap widgets
 	DinoCharacter->rootWidget->SetVisibility(ESlateVisibility::Collapsed);
 }
 
 void ADinoController::EndMinigame()
 {
+	//swapping the input mapping to the dino controls
 	InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
 	if (InputSubsystem != nullptr)
 	{
 		InputSubsystem->RemoveMappingContext(MinigameMappingContext);
 		InputSubsystem->AddMappingContext(InputMappingContext, 0);
 	}
+	//making the phone and minimap visible
 	DinoCharacter->rootWidget->SetVisibility(ESlateVisibility::Visible);
 
 }
 
 void ADinoController::OnXMovement(const FInputActionValue& Value) {
 	
+	//applying left-right movement to the player based on camera position
 	float InputAmt = Value.Get<float>();
 
 	const FRotator Rotation = GetControlRotation();
@@ -118,6 +129,8 @@ void ADinoController::OnXMovement(const FInputActionValue& Value) {
 
 void ADinoController::OnYMovement(const FInputActionValue& Value)
 {
+	//applying forward-backward movement to the player based on camera position
+
 	float InputAmt = Value.Get<float>();
 	//adjusting input based on camera rotation
 	const FRotator Rotation = GetControlRotation();
@@ -149,19 +162,21 @@ void ADinoController::OnSprintReleased(const FInputActionValue& Value)
 
 void ADinoController::OnLook(const FInputActionValue& Value)
 {
-
+	//hiding the mouse cursor, and setting IsLookActive for OnMouseMove() to use
 	bShowMouseCursor = false;
 	IsLookActive = true;
 }
 
 void ADinoController::OnLookReleased(const FInputActionValue& Value)
 {
+	//Revealing the mouse cursor, and setting IsLookActive for OnMouseMove() to use
 	bShowMouseCursor = true;
 	IsLookActive = false;
 }
 
 void ADinoController::OnMouseZoomIn(const FInputActionValue& Value)
 {
+	//moving the camera closer to the player if it's further than the minimum distance
 	if (DinoCharacter->SpringArm->TargetArmLength > DinoConstants::CamMinDistance) {
 		DinoCharacter->SpringArm->TargetArmLength -= DinoConstants::CamAdjustmentRate;
 	}
@@ -169,6 +184,8 @@ void ADinoController::OnMouseZoomIn(const FInputActionValue& Value)
 
 void ADinoController::OnMouseZoomOut(const FInputActionValue& Value)
 {
+	//moving the camera further from the player if it's closer than the maximum distance
+
 	if (DinoCharacter->SpringArm->TargetArmLength < DinoConstants::CamMaxDistance) {
 
 		DinoCharacter->SpringArm->TargetArmLength += DinoConstants::CamAdjustmentRate;
@@ -177,11 +194,14 @@ void ADinoController::OnMouseZoomOut(const FInputActionValue& Value)
 
 void ADinoController::OnInteract(const FInputActionValue& Value)
 {
+	//checking to see if the player is tracking a digsite, and if they're within the interact distance of that digsite
 	 if (DinoCharacter->boneMeterApp->GetNearestDigSite() != nullptr && DinoCharacter->boneMeterApp->GetDistanceToNearestDigSite() <= GameConstants::DigSiteInteractDistance)
 	{
 		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
+		//starting the minigame for the tracked digsite
 		gamemode->GetDigSiteManager()->StartMiniGame(DinoCharacter->boneMeterApp->GetNearestDigSite(), DinoCharacter);
 		StartMinigame();
+		//stopping the bone meter
 		DinoCharacter->boneMeterApp->OnStop();
 	}
 }
@@ -202,27 +222,36 @@ void ADinoController::SetupInputComponent()
 	Super::SetupInputComponent();
 	UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(InputComponent);
 	if (EnhancedInputComponent != nullptr) {
+		//mouse movement input
 		EnhancedInputComponent->BindAction(MouseMoveAction, ETriggerEvent::Triggered, this, &ADinoController::OnMouseMove);
 
+		//player movement input
 		EnhancedInputComponent->BindAction(XMoveInputAction, ETriggerEvent::Triggered, this, &ADinoController::OnXMovement);
 		EnhancedInputComponent->BindAction(YMoveInputAction, ETriggerEvent::Triggered, this, &ADinoController::OnYMovement);
 
+		//jumping input
 		EnhancedInputComponent->BindAction(JumpInputAction, ETriggerEvent::Triggered, this, &ADinoController::OnJump);
 		EnhancedInputComponent->BindAction(JumpInputAction, ETriggerEvent::Completed, this, &ADinoController::OnJumpReleased);
 
+		//sprinting input
 		EnhancedInputComponent->BindAction(SprintInputAction, ETriggerEvent::Triggered, this, &ADinoController::OnSprint);
 		EnhancedInputComponent->BindAction(SprintInputAction, ETriggerEvent::Completed, this, &ADinoController::OnSprintReleased);
 
+		//looking input
 		EnhancedInputComponent->BindAction(LookInputAction, ETriggerEvent::Triggered, this, &ADinoController::OnLook);
 		EnhancedInputComponent->BindAction(LookInputAction, ETriggerEvent::Completed, this, &ADinoController::OnLookReleased);
 
+		//zooming in and zooming out input
 		EnhancedInputComponent->BindAction(MouseZoomInAction, ETriggerEvent::Triggered, this, &ADinoController::OnMouseZoomIn);
 		EnhancedInputComponent->BindAction(MouseZoomOutAction, ETriggerEvent::Triggered, this, &ADinoController::OnMouseZoomOut);
 
+		//digsite interaction input
 		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &ADinoController::OnInteract);
 
+		//phone toggle input
 		EnhancedInputComponent->BindAction(PhoneToggleAction, ETriggerEvent::Started, this, &ADinoController::OnPhoneToggle);
 
+		//minigame controls input
 		EnhancedInputComponent->BindAction(MinigameRotateAction, ETriggerEvent::Triggered, this, &ADinoController::OnMinigameRotate);
 
 	}

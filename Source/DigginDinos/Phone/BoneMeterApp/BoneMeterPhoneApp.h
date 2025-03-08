@@ -2,6 +2,7 @@
 //Author: Felix Turgeon
 //Change log: 
 //  3-5-2025: Added function summaries -FT
+//	3-4-2025: Fixed bug where state was not retained -FT
 //	3-3-2025: Added comment block at top -FT
 //	2-15-2025: Initial creation - FT
 #pragma once
@@ -33,9 +34,11 @@ public:
 	UFUNCTION()
 	EBoneMeterState GetState() { return boneMeterState; }
 
+	//the minimum angle for the meter ui element
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float NeedleMinAngle;
 
+	//the maximum angle for the meter ui element
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float NeedleMaxAngle;
 
@@ -61,9 +64,13 @@ protected:
 	UCollapsedBoneMeterWidget* collapsedMeter;
 	UPROPERTY()
 	EBoneMeterState boneMeterState;
+	//the players distance to a tracked digsite when they first track it
 	float characterStartDistance;
+	//the tracked digsite
 	ADigSite* NearestDigSite;
+	//the players current distance to a digsite
 	float DistanceToNearestSite;
+
 	///<summary>Updates the values relating to the tracked digsite every frame.</summary>
 	virtual void Tick(float delta) override;
 

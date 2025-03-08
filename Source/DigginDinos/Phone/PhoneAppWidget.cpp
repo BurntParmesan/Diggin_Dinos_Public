@@ -28,6 +28,7 @@ void UPhoneAppWidget::ToggleState()
 
 void UPhoneAppWidget::SetState(EPhoneAppState newState)
 {
+	//hides and reveals the app widget based on the new state
 	if (newState != state) {
 		state = newState;
 

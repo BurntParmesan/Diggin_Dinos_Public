@@ -1,6 +1,7 @@
 // Copyright Sandcastle games - Created for Algonquin college GAM1528_020
 //Author: Felix Turgeon
 //Change log: 
+//	3-3-2025: Added gamepad support -FT
 //	3-3-2025: Added comment block at top -FT
 //	2-14-2025: Initial creation - FT
 
@@ -18,6 +19,7 @@
 
 void UPhoneWidget::SetState(EPhoneState newState)
 {
+	//toggles visiblilty based on new state
 	if (newState != state) {
 		state = newState;
 
@@ -27,6 +29,8 @@ void UPhoneWidget::SetState(EPhoneState newState)
 			break;
 		case EPhoneState::Active:
 			SetVisibility(ESlateVisibility::Visible);
+			//if there are any apps, set the first apps button to be focused.
+			//this is done to let gamepad users navigate the phone's ui
 			if (Apps.Num() > 0) {
 				if(Apps[0] != NULL)
 				Apps[0]->AppButton->SetFocus();
@@ -36,6 +40,7 @@ void UPhoneWidget::SetState(EPhoneState newState)
 			break;
 		case EPhoneState::Inactive:
 			SetVisibility(ESlateVisibility::Hidden);
+			//returns gamepad focus to the main game screen, so they can't control the phone while it's closed
 			UWidgetBlueprintLibrary::SetFocusToGameViewport();
 
 			break;

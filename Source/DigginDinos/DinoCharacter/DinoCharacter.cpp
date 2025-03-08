@@ -1,6 +1,9 @@
 // Copyright Sandcastle games - Created for Algonquin college GAM1528_020
 //Author: Felix Turgeon
 //Change log: 
+//	3-7-2025: Added comments to functions -FT
+//	3-5-2025: Added phone model to player model -FT
+//	3-4-2025: Replaced PhoneWidget with RootWidget -FT
 //	3-3-2025: Added comment block at top -FT
 //	1-27-2025: Initial creation - FT
 
@@ -24,25 +27,30 @@ ADinoCharacter::ADinoCharacter() :
 	PrimaryActorTick.bCanEverTick = true;
 	SetRootComponent(GetCapsuleComponent());
 
+	//Setting up the spring arm component
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("Spring Arm");
 	SpringArm->SetupAttachment(GetCapsuleComponent());
 	SpringArm->TargetArmLength = DinoConstants::DefaultCamDistance;
 	SpringArm->bDoCollisionTest = true;
 	SpringArm->bUsePawnControlRotation = true;
 
+	//Setting up the camera and attaching it to the spring arm
 	PlayerCamera = CreateDefaultSubobject<UCameraComponent>("Camera");
 	PlayerCamera->bUsePawnControlRotation = false;
 	PlayerCamera->SetupAttachment(SpringArm);
 
+	//setting up charater movement
 	GetCharacterMovement()->bOrientRotationToMovement = true;
 	bUseControllerRotationPitch = false;
 	bUseControllerRotationYaw = false;
 	bUseControllerRotationRoll = false;
 	GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxWalkSpeed;
 
+	//setting up player model
 	DinoMesh = CreateDefaultSubobject<UStaticMeshComponent>("Dino Mesh");
 	DinoMesh->SetupAttachment(RootComponent);
 
+	//setting up phone model
 	PhoneMesh = CreateDefaultSubobject<UStaticMeshComponent>("Phone Mesh");
 	PhoneMesh->SetupAttachment(DinoMesh, FName("PhoneSocket"));
 }
@@ -52,25 +60,16 @@ void ADinoCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
-	//phoneWidget = GetWorld()->SpawnActor<UPhoneWidget>(phoneWidgetTemplate);
+	//setting up root widget and phone widget
 	rootWidget = CreateWidget<URootUserWidget>(GetWorld(), rootWidgetTemplate);
 	phoneWidget =Cast<UPhoneContainerWidget>( rootWidget->GetWidgetFromName("PhoneContainerWidget"));
 	rootWidget->AddToViewport();
-	//GetWorld()->GetGameViewport()->AddToRoot()
-	//phoneWidget->SetState(EPhoneState::Inactive);
 }
 
 // Called every frame
 void ADinoCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
-	//GEngine->ClearOnScreenDebugMessages();
-	//if (NearestDigSite != nullptr)
-	//{
-	//	DistanceToNearestSite = GetDistanceTo(NearestDigSite);
-	//	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("the distance to the nearest dig site is %f"), DistanceToNearestSite));
-	//}
 
 }
 

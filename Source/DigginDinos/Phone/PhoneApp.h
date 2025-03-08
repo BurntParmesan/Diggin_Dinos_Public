@@ -18,14 +18,21 @@ class DIGGINDINOS_API UPhoneApp :public UObject
 public:	
 	///<summary>Sets default values for this app's properties.</summary>
 	virtual void Init() PURE_VIRTUAL(UPhoneApp::Init);
+	
+	//the blueprint for the widget that shows up on the phone
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
 	TSubclassOf<class UPhoneAppWidget>  AppContentsTemplate;
 
+	//the blueprint for the  widget that opens the app
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
 	TSubclassOf<class UPhoneAppButtonWidget> AppButtonTemplate;
-
+	
+	//the widget that shows up on the phone
 	UPhoneAppWidget* AppContents;
+	//the widget that opens the app
 	UPhoneAppButtonWidget* AppButton;
+	//the character that owns this app
 	class ADinoCharacter* character;
+	//the phone that owns this app
 	class UPhoneWidget* phone;
 };

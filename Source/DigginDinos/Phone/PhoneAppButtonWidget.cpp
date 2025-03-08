@@ -17,6 +17,7 @@ void UPhoneAppButtonWidget::NativeConstruct()
 
 void UPhoneAppButtonWidget::OnClicked()
 {
+	//closes any open apps, and then opens the parent's app
 	phone->CloseAllApps();
 	parentApp->AppContents->ToggleState();
 }
