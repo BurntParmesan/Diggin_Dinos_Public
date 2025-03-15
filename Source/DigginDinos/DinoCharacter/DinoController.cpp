@@ -58,6 +58,12 @@ void ADinoController::BeginPlay()
 void ADinoController::OnPossess(APawn* aPawn)
 {
 	Super::OnPossess(aPawn);
+	//DinoCharacter = Cast<ADinoCharacter>(aPawn);
+}
+
+void ADinoController::AcknowledgePossession(APawn* aPawn)
+{
+	Super::AcknowledgePossession(aPawn);
 	DinoCharacter = Cast<ADinoCharacter>(aPawn);
 }
 
@@ -68,155 +74,185 @@ void ADinoController::OnUnPossess()
 }
 void ADinoController::OnMouseMove(const struct FInputActionValue& Value)
 {
-	//checking if player is holding down right mouse button to move the camera
-	if (IsLookActive) {
-		//moving the camera based on mouse direction
-		FVector2D Direction = Value.Get<FVector2D>();
-		DinoCharacter->AddControllerYawInput(Direction.X);
-		if (InvertLookY == true)
-		{
-			DinoCharacter->AddControllerPitchInput(Direction.Y * -1);
+	if (DinoCharacter) {
+		//checking if player is holding down right mouse button to move the camera
+		if (IsLookActive) {
+			//moving the camera based on mouse direction
+			FVector2D Direction = Value.Get<FVector2D>();
+			DinoCharacter->AddControllerYawInput(Direction.X);
+			if (InvertLookY == true)
+			{
+				DinoCharacter->AddControllerPitchInput(Direction.Y * -1);
+			}
+			else
+			{
+				DinoCharacter->AddControllerPitchInput(Direction.Y);
+			}
+			//locking the mouse to the center of the screen
+			int winsizeX;
+			int winsizeY;
+			GetViewportSize(winsizeX, winsizeY);
+			SetMouseLocation(winsizeX / 2, winsizeY / 2);
 		}
-		else
-		{
-			DinoCharacter->AddControllerPitchInput(Direction.Y);
-		}
-		//locking the mouse to the center of the screen
-		int winsizeX;
-		int winsizeY;
-	GetViewportSize(winsizeX,winsizeY);
-		SetMouseLocation(winsizeX/ 2, winsizeY/2);
 	}
 }
 
 void ADinoController::StartMinigame()
 {
-	//swapping the input mapping to the minigame controls
-	InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
-	if (InputSubsystem != nullptr)
-	{
-		InputSubsystem->RemoveMappingContext(InputMappingContext);
-		InputSubsystem->AddMappingContext(MinigameMappingContext, 0);
-	}
+	if (DinoCharacter) {
+		//swapping the input mapping to the minigame controls
+		InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
+		if (InputSubsystem != nullptr)
+		{
+			InputSubsystem->RemoveMappingContext(InputMappingContext);
+			InputSubsystem->AddMappingContext(MinigameMappingContext, 0);
+		}
 
-	//hiding the phone and minimap widgets
-	DinoCharacter->rootWidget->SetVisibility(ESlateVisibility::Collapsed);
+		//hiding the phone and minimap widgets
+		DinoCharacter->rootWidget->SetVisibility(ESlateVisibility::Collapsed);
+	}
 }
 
 void ADinoController::EndMinigame()
 {
-	//swapping the input mapping to the dino controls
-	InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
-	if (InputSubsystem != nullptr)
-	{
-		InputSubsystem->RemoveMappingContext(MinigameMappingContext);
-		InputSubsystem->AddMappingContext(InputMappingContext, 0);
+	if (DinoCharacter) {
+		//swapping the input mapping to the dino controls
+		InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
+		if (InputSubsystem != nullptr)
+		{
+			InputSubsystem->RemoveMappingContext(MinigameMappingContext);
+			InputSubsystem->AddMappingContext(InputMappingContext, 0);
+		}
+		//making the phone and minimap visible
+		DinoCharacter->rootWidget->SetVisibility(ESlateVisibility::Visible);
 	}
-	//making the phone and minimap visible
-	DinoCharacter->rootWidget->SetVisibility(ESlateVisibility::Visible);
-
 }
 
 void ADinoController::OnXMovement(const FInputActionValue& Value) {
-	
-	//applying left-right movement to the player based on camera position
-	float InputAmt = Value.Get<float>();
+	if (DinoCharacter) {
+		//applying left-right movement to the player based on camera position
+		float InputAmt = Value.Get<float>();
 
-	const FRotator Rotation = GetControlRotation();
-	const FRotator YawRotation(0, Rotation.Yaw, 0);
-	const FVector Direction = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
+		const FRotator Rotation = GetControlRotation();
+		const FRotator YawRotation(0, Rotation.Yaw, 0);
+		const FVector Direction = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
 
-	DinoCharacter->AddMovementInput(Direction, InputAmt);
+		DinoCharacter->AddMovementInput(Direction, InputAmt);
+	}
 }
 
 void ADinoController::OnYMovement(const FInputActionValue& Value)
 {
-	//applying forward-backward movement to the player based on camera position
+	if (DinoCharacter) {
+		//applying forward-backward movement to the player based on camera position
 
-	float InputAmt = Value.Get<float>();
-	//adjusting input based on camera rotation
-	const FRotator Rotation = GetControlRotation();
-	const FRotator YawRotation(0, Rotation.Yaw, 0);
-	const FVector Direction = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
+		float InputAmt = Value.Get<float>();
+		//adjusting input based on camera rotation
+		const FRotator Rotation = GetControlRotation();
+		const FRotator YawRotation(0, Rotation.Yaw, 0);
+		const FVector Direction = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
 
-	DinoCharacter->AddMovementInput(Direction, InputAmt);
+		DinoCharacter->AddMovementInput(Direction, InputAmt);
+	}
 }
 
 void ADinoController::OnJump(const FInputActionValue& Value)
 {
-	DinoCharacter->Jump();
+	if (DinoCharacter) {
+		DinoCharacter->Jump();
+	}
 }
 
 void ADinoController::OnJumpReleased(const FInputActionValue& Value)
 {
-	DinoCharacter->StopJumping();
+	if (DinoCharacter) {
+		DinoCharacter->StopJumping();
+	}
 }
 
 void ADinoController::OnSprint(const FInputActionValue& Value)
 {
-	DinoCharacter->GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxRunSpeed;
+	if (DinoCharacter) {
+		DinoCharacter->GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxRunSpeed;
+	}
 }
 
 void ADinoController::OnSprintReleased(const FInputActionValue& Value)
 {
-	DinoCharacter->GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxWalkSpeed;
+	if (DinoCharacter) {
+		DinoCharacter->GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxWalkSpeed;
+	}
 }
 
 void ADinoController::OnLook(const FInputActionValue& Value)
 {
-	//hiding the mouse cursor, and setting IsLookActive for OnMouseMove() to use
-	bShowMouseCursor = false;
-	IsLookActive = true;
+	if (DinoCharacter) {
+		//hiding the mouse cursor, and setting IsLookActive for OnMouseMove() to use
+		bShowMouseCursor = false;
+		IsLookActive = true;
+	}
 }
 
 void ADinoController::OnLookReleased(const FInputActionValue& Value)
 {
-	//Revealing the mouse cursor, and setting IsLookActive for OnMouseMove() to use
-	bShowMouseCursor = true;
-	IsLookActive = false;
+	if (DinoCharacter) {
+		//Revealing the mouse cursor, and setting IsLookActive for OnMouseMove() to use
+		bShowMouseCursor = true;
+		IsLookActive = false;
+	}
 }
 
 void ADinoController::OnMouseZoomIn(const FInputActionValue& Value)
 {
-	//moving the camera closer to the player if it's further than the minimum distance
-	if (DinoCharacter->SpringArm->TargetArmLength > DinoConstants::CamMinDistance) {
-		DinoCharacter->SpringArm->TargetArmLength -= DinoConstants::CamAdjustmentRate;
+	if (DinoCharacter) {
+		//moving the camera closer to the player if it's further than the minimum distance
+		if (DinoCharacter->SpringArm->TargetArmLength > DinoConstants::CamMinDistance) {
+			DinoCharacter->SpringArm->TargetArmLength -= DinoConstants::CamAdjustmentRate;
+		}
 	}
 }
 
 void ADinoController::OnMouseZoomOut(const FInputActionValue& Value)
 {
-	//moving the camera further from the player if it's closer than the maximum distance
+	if (DinoCharacter) {
+		//moving the camera further from the player if it's closer than the maximum distance
 
-	if (DinoCharacter->SpringArm->TargetArmLength < DinoConstants::CamMaxDistance) {
+		if (DinoCharacter->SpringArm->TargetArmLength < DinoConstants::CamMaxDistance) {
 
-		DinoCharacter->SpringArm->TargetArmLength += DinoConstants::CamAdjustmentRate;
+			DinoCharacter->SpringArm->TargetArmLength += DinoConstants::CamAdjustmentRate;
+		}
 	}
 }
 
 void ADinoController::OnInteract(const FInputActionValue& Value)
 {
-	//checking to see if the player is tracking a digsite, and if they're within the interact distance of that digsite
-	 if (DinoCharacter->boneMeterApp->GetNearestDigSite() != nullptr && DinoCharacter->boneMeterApp->GetDistanceToNearestDigSite() <= GameConstants::DigSiteInteractDistance)
-	{
-		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
-		//starting the minigame for the tracked digsite
-		gamemode->GetDigSiteManager()->StartMiniGame(DinoCharacter->boneMeterApp->GetNearestDigSite(), DinoCharacter);
-		StartMinigame();
-		//stopping the bone meter
-		DinoCharacter->boneMeterApp->OnStop();
+	if (DinoCharacter) {
+		//checking to see if the player is tracking a digsite, and if they're within the interact distance of that digsite
+		if (DinoCharacter->boneMeterApp->GetNearestDigSite() != nullptr && DinoCharacter->boneMeterApp->GetDistanceToNearestDigSite() <= GameConstants::DigSiteInteractDistance)
+		{
+			ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
+			//starting the minigame for the tracked digsite
+			gamemode->GetDigSiteManager()->StartMiniGame(DinoCharacter->boneMeterApp->GetNearestDigSite(), DinoCharacter);
+			StartMinigame();
+			//stopping the bone meter
+			DinoCharacter->boneMeterApp->OnStop();
+		}
 	}
 }
 
 void ADinoController::OnPhoneToggle(const FInputActionValue& Value)
 {
-	DinoCharacter->phoneWidget->ToggleState();
-	DinoCharacter->TogglePhoneMesh();
+	if (DinoCharacter) {
+		DinoCharacter->phoneWidget->ToggleState();
+		DinoCharacter->TogglePhoneMesh();
+	}
 }
 
 void ADinoController::OnMinigameRotate(const FInputActionValue& Value)
 {
-	Cast<ADinoCharacterState>(DinoCharacter->GetPlayerState())->GetMinigame()->RotateShape();
+	if (DinoCharacter) {
+		Cast<ADinoCharacterState>(DinoCharacter->GetPlayerState())->GetMinigame()->RotateShape();
+	}
 }
 
 void ADinoController::SetupInputComponent()
