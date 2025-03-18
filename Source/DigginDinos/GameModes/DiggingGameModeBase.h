@@ -12,6 +12,7 @@
 #include "DiggingGameModeBase.generated.h"
 
 class ADinoCharacter;
+class ADinoController;
 class CDigSiteManager;
 
 UCLASS()
@@ -40,9 +41,16 @@ protected:
 	/// </summary>
 	virtual void BeginPlay() override;
 
+	virtual void PostLogin(APlayerController* NewPlayer) override;
+
 private:
 
 	UPROPERTY() ADinoCharacter* Character;
-
+	UPROPERTY()
+	TArray<ADinoController*> PlayerControllerList;
 	ADigSiteManager* DigSiteManager;
+
+public:
+	UPROPERTY()
+	int32 MaxPlayerNum;
 };

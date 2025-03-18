@@ -7,7 +7,9 @@
 #include "GameConstants.h"
 #include "DinoCharacter.h"
 #include "DigSiteManager.h"
+#include "DinoController.h"
 #include "Math/UnrealMathUtility.h"
+#include <Kismet/GameplayStatics.h>
 
 ADiggingGameModeBase::ADiggingGameModeBase(): 
 	Character(nullptr),
@@ -17,8 +19,22 @@ ADiggingGameModeBase::ADiggingGameModeBase():
 
 void ADiggingGameModeBase::BeginPlay()
 {
+	Super::BeginPlay();
+	MaxPlayerNum = FCString::Atoi(*(UGameplayStatics::ParseOption(OptionsString, "MaxNumPlayers")));
+
 	DigSiteManager = GetWorld()->SpawnActor<ADigSiteManager>(DigSiteManagerTemplate, FVector::Zero(), FRotator());
+
 	
+	
+}
+
+void ADiggingGameModeBase::PostLogin(APlayerController* NewPlayer)
+{
+	Super::PostLogin(NewPlayer);
+	ADinoController* dino = Cast<ADinoController>(NewPlayer);
+	if (dino) {
+		PlayerControllerList.Add(dino);
+	}
 }
 
 ADigSiteManager* ADiggingGameModeBase::GetDigSiteManager()

@@ -22,6 +22,7 @@ class DIGGINDINOS_API ADinoCharacterState : public APlayerState
 
 public:
 	ADinoCharacterState();
+
 	/// <summary>
 	/// Returns the current minigame
 	/// </summary>
@@ -36,4 +37,8 @@ public:
 
 private:
 	UMinigameWidget* Minigame = nullptr;
+
+public:
+	UPROPERTY()
+	FString PlayerName;
 };

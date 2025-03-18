@@ -40,6 +40,8 @@ public:
 
 	class UBoneMeterPhoneApp* boneMeterApp;
 	class UClosetPhoneApp* closetApp;
+	UPROPERTY(EditAnywhere)
+	class UWidgetComponent* NamePlate;
 
 	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UMeshComponent> DinoMesh;
@@ -47,6 +49,12 @@ public:
 	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UMeshComponent> PhoneMesh;
 
+	//this is added as it's cheaper to replicate instead of the entire phone, maybe, idk
+	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"), ReplicatedUsing = OnRep_PhoneVisibilityUpdate)
+	bool IsPhoneOpen;
+
+	UFUNCTION()
+	void OnRep_PhoneVisibilityUpdate();
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
@@ -63,5 +71,17 @@ public:
 	/// </summary>
 	UFUNCTION()
 	void TogglePhoneMesh();
+
+	UFUNCTION(Server, Reliable)
+	void Server_TogglePhoneMesh();
+
+	UFUNCTION()
+	void SetSprintState(bool isSprinting);
+
+	UFUNCTION(Server, Reliable)
+	void Server_SetSprintState(bool isSprinting);
+
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
 
 };

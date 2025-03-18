@@ -109,6 +109,7 @@ protected:
 	/// </summary>
 	/// <param name="Value">FInputActionValue representing the input</param>
 	void OnJumpReleased(const struct FInputActionValue& Value);
+
 	/// <summary>
 	/// triggers when the sprint button is pressed. Makes the player sprint
 	/// </summary>

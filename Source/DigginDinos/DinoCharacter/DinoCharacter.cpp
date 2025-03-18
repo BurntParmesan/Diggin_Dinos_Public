@@ -17,13 +17,16 @@
 #include "DigSite.h"
 #include "PhoneContainerWidget.h"
 #include "RootUserWidget.h"
+#include "Components/WidgetComponent.h"
+#include <Net/UnrealNetwork.h>
 
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
-	SpringArm(nullptr)
+	SpringArm(nullptr),
+	IsPhoneOpen(false)
 {
- 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	SetRootComponent(GetCapsuleComponent());
 
@@ -53,6 +56,18 @@ ADinoCharacter::ADinoCharacter() :
 	//setting up phone model
 	PhoneMesh = CreateDefaultSubobject<UStaticMeshComponent>("Phone Mesh");
 	PhoneMesh->SetupAttachment(DinoMesh, FName("PhoneSocket"));
+
+	NamePlate = CreateDefaultSubobject<UWidgetComponent>("Name Plate");
+	NamePlate->SetupAttachment(RootComponent);
+
+	//I think these are true by default but just to be sure
+	bReplicates = true;
+	SetReplicateMovement(true);
+}
+
+void ADinoCharacter::OnRep_PhoneVisibilityUpdate()
+{
+		PhoneMesh->SetVisibility(IsPhoneOpen);
 }
 
 // Called when the game starts or when spawned
@@ -82,6 +97,37 @@ void ADinoCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 void ADinoCharacter::TogglePhoneMesh()
 {
-	PhoneMesh->ToggleVisibility();
+	Server_TogglePhoneMesh();
+}
+
+void ADinoCharacter::Server_TogglePhoneMesh_Implementation()
+{
+	//PhoneMesh->ToggleVisibility();
+	IsPhoneOpen = !IsPhoneOpen;
+	OnRep_PhoneVisibilityUpdate();
+}
+
+void ADinoCharacter::SetSprintState(bool isSprinting)
+{
+	Server_SetSprintState(isSprinting);
+}
+
+void ADinoCharacter::Server_SetSprintState_Implementation(bool isSprinting)
+{
+	if (isSprinting) {
+		GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxRunSpeed;
+	}
+	else {
+		GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxWalkSpeed;
+	}
+}
+
+void ADinoCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	// Call the Super
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	// Add properties to replicated for the derived class
+	DOREPLIFETIME(ADinoCharacter, IsPhoneOpen);
 }
 

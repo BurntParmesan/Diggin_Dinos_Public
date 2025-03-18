@@ -7,6 +7,8 @@
 
 #include "DinoCharacterState.h"
 #include "MinigameWidget.h"
+#include "Engine/World.h"
+#include "DiggingGameStateBase.h"
 
 ADinoCharacterState::ADinoCharacterState()
 {

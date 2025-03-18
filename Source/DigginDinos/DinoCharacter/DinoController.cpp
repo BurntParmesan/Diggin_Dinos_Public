@@ -44,6 +44,7 @@ ADinoController::ADinoController() :
 	IsLookActive(false),
 	InvertLookY(false)
 {
+	bReplicates = true;
 }
 
 void ADinoController::BeginPlay()
@@ -173,14 +174,14 @@ void ADinoController::OnJumpReleased(const FInputActionValue& Value)
 void ADinoController::OnSprint(const FInputActionValue& Value)
 {
 	if (DinoCharacter) {
-		DinoCharacter->GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxRunSpeed;
+		DinoCharacter->SetSprintState(true);
 	}
 }
 
 void ADinoController::OnSprintReleased(const FInputActionValue& Value)
 {
 	if (DinoCharacter) {
-		DinoCharacter->GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxWalkSpeed;
+		DinoCharacter->SetSprintState(false);
 	}
 }
 
