@@ -12,8 +12,7 @@
 #include <Kismet/GameplayStatics.h>
 
 ADiggingGameModeBase::ADiggingGameModeBase(): 
-	Character(nullptr),
-	DigSiteManager(nullptr)
+	Character(nullptr)
 {
 }
 
@@ -21,11 +20,6 @@ void ADiggingGameModeBase::BeginPlay()
 {
 	Super::BeginPlay();
 	MaxPlayerNum = FCString::Atoi(*(UGameplayStatics::ParseOption(OptionsString, "MaxNumPlayers")));
-
-	DigSiteManager = GetWorld()->SpawnActor<ADigSiteManager>(DigSiteManagerTemplate, FVector::Zero(), FRotator());
-
-	
-	
 }
 
 void ADiggingGameModeBase::PostLogin(APlayerController* NewPlayer)
@@ -37,8 +31,5 @@ void ADiggingGameModeBase::PostLogin(APlayerController* NewPlayer)
 	}
 }
 
-ADigSiteManager* ADiggingGameModeBase::GetDigSiteManager()
-{
-	return DigSiteManager;
-}
+
 

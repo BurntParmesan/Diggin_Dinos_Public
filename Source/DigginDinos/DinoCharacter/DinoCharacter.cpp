@@ -24,6 +24,7 @@
 #include <GameConstants.h>
 #include "MinigameWidget.h"
 #include <DinoCharacterState.h>
+#include <DiggingGameStateBase.h>
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
@@ -137,22 +138,23 @@ void ADinoCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 
 void ADinoCharacter::OnInteract()
 {
-	Server_OnInteract();
+	Server_OnInteract(boneMeterApp->GetDistanceToNearestDigSite());
 }
 
-
-void ADinoCharacter::Server_OnInteract_Implementation()
+void ADinoCharacter::Server_OnInteract_Implementation(const float distanceToDigsite)
 {
-	ADigSite* TrackedSite =  Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite;
+	ADigSite* TrackedSite = Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite;
 	//checking to see if the player is tracking a digsite, and if they're within the interact distance of that digsite
-	if (TrackedSite != nullptr && boneMeterApp->GetDistanceToNearestDigSite() <= GameConstants::DigSiteInteractDistance)
+	if (TrackedSite != nullptr && distanceToDigsite <= GameConstants::DigSiteInteractDistance)
 	{
-		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
+		ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
 		//starting the minigame for the tracked digsite
-		gamemode->GetDigSiteManager()->StartMiniGame(TrackedSite, this);
+		//this is busted, starts game on server side lol
+		gameState->GetDigSiteManager()->StartMiniGame(TrackedSite, this);
 		StartMinigame();
 		//stopping the bone meter
-		boneMeterApp->OnStop();
+		//this doens't work either
+		Client_StopBoneMeter();
 	}
 }
 
@@ -178,21 +180,35 @@ void ADinoCharacter::TrackNearestDigsite()
 }
 void ADinoCharacter::Server_TrackNearestDigsite_Implementation()
 {
-	ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
-	Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite = gamemode->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(this);
+	ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
+	Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite = gameState->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(this);
 }
 void ADinoCharacter::ClearTrackedDigsite()
 {
 	Server_ClearTrackedDigsite();
 }
 
+void ADinoCharacter::RevealTrackedDigsite()
+{
+	Server_RevealTrackedDigsite();
+}
+
+void ADinoCharacter::Server_RevealTrackedDigsite_Implementation()
+{
+	if (Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite) {
+		Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite->Server_RevealDigSite();
+	}
+}
+
 void ADinoCharacter::Server_ClearTrackedDigsite_Implementation()
 {
-	ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
 	Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite = nullptr;
 }
 
-
+void ADinoCharacter::Client_StopBoneMeter_Implementation()
+{
+	boneMeterApp->OnStop();
+}
 
 
 

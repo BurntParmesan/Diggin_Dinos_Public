@@ -86,11 +86,15 @@ public:
 	void OnInteract();
 
 	UFUNCTION(Server, Reliable)
-	void Server_OnInteract();
+	void Server_OnInteract(const float distanceToDigsite);
 
 	void StartMinigame();
 
 	 void TrackNearestDigsite();
+
+	 //I really don't know if these should be here, someone please review.
+	 //idk how else to do networking n stuff
+	 //the digsites are owned by the gamestate, so you need to be on the server side to mess with them i think?
 
 	UFUNCTION(Server, Reliable)
 	void Server_TrackNearestDigsite();
@@ -99,4 +103,15 @@ public:
 
 	UFUNCTION(Server, Reliable)
 	void Server_ClearTrackedDigsite();
+
+	void RevealTrackedDigsite();
+
+	UFUNCTION(Server, Reliable)
+	void Server_RevealTrackedDigsite();
+
+	//the bone meter isn't replicated, so you need to go back to the client side to mess with it.
+	UFUNCTION(Client, Reliable)
+	void Client_StopBoneMeter();
+
+
 };

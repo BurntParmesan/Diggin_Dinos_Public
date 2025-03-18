@@ -43,11 +43,11 @@ public:
 	float NeedleMaxAngle;
 
 	///<summary>Starts the bone meter's search feature.</summary>
-	UFUNCTION()
+	UFUNCTION(Client, Reliable)
 	void OnStart();
 
 	///<summary>Stops the bone meter's search feature.</summary>
-	UFUNCTION()
+	UFUNCTION(Client, Reliable)
 	void OnStop();
 
 	///<summary>Returns the digsite currently tracked by the Bone meter.</summary>

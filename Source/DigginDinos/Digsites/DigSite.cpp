@@ -9,6 +9,7 @@
 
 #include "DigSite.h"
 #include "Components/BoxComponent.h"
+#include <Net/UnrealNetwork.h>
 
 // Sets default values
 ADigSite::ADigSite() :
@@ -54,6 +55,11 @@ EDigSiteType ADigSite::GetDigSiteType()
 
 void ADigSite::ResetDigSite()
 {
+	Server_ResetDigSite();
+}
+
+void ADigSite::Server_ResetDigSite_Implementation()
+{
 	//hides the digsite and resets its state
 	SetVisibility(false);
 	revealed = false;
@@ -61,7 +67,11 @@ void ADigSite::ResetDigSite()
 
 void ADigSite::RevealDigSite()
 {
-	//revealing the digsite if not already revealed
+	Server_RevealDigSite();
+}
+
+void ADigSite::Server_RevealDigSite_Implementation()
+{
 	if (!revealed) {
 		SetVisibility(true);
 		revealed = true;
@@ -82,5 +92,19 @@ void ADigSite::SetVisibility(bool isVisible)
 			mesh->SetVisibility(isVisible, true);
 		}
 	}
+}
+
+void ADigSite::OnRep_SetVisibility()
+{
+	SetVisibility(revealed);
+}
+
+void ADigSite::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	// Call the Super
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	// Add properties to replicated for the derived class
+	DOREPLIFETIME(ADigSite, revealed);
 }
 

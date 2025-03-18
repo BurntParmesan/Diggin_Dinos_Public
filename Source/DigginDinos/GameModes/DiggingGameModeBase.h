@@ -13,7 +13,7 @@
 
 class ADinoCharacter;
 class ADinoController;
-class CDigSiteManager;
+
 
 UCLASS()
 class DIGGINDINOS_API ADiggingGameModeBase : public AGameModeBase
@@ -26,14 +26,9 @@ public:
 	/// </summary>
 	ADiggingGameModeBase();
 
-	UPROPERTY(EditAnyWhere, Category = "Templates")
-	TSubclassOf<ADigSiteManager> DigSiteManagerTemplate;
 
-	/// <summary>
-	/// Returns the digsite manager
-	/// </summary>
-	/// <returns>A reference to the digsite manager</returns>
-	ADigSiteManager* GetDigSiteManager();
+
+
 
 protected:
 	/// <summary>
@@ -48,7 +43,6 @@ private:
 	UPROPERTY() ADinoCharacter* Character;
 	UPROPERTY()
 	TArray<ADinoController*> PlayerControllerList;
-	ADigSiteManager* DigSiteManager;
 
 public:
 	UPROPERTY()
