@@ -20,6 +20,8 @@ ADigSite::ADigSite() :
 	PrimaryActorTick.bCanEverTick = true;
 
 	Tags.Add("DigSite");
+
+	bReplicates = true;
 }
 
 // Called when the game starts or when spawned

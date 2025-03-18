@@ -35,10 +35,15 @@ public:
 	/// <param name="minigame">A UMinigameWidget pointer to store </param>
 	void SetMinigame(UMinigameWidget* minigame);
 
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
 private:
 	UMinigameWidget* Minigame = nullptr;
 
 public:
-	UPROPERTY()
+	UPROPERTY(Replicated)
 	FString PlayerName;
+
+	UPROPERTY(Replicated)
+	class ADigSite* TrackedDigSite;
 };

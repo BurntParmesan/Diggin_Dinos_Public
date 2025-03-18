@@ -9,10 +9,11 @@
 #include "MinigameWidget.h"
 #include "Engine/World.h"
 #include "DiggingGameStateBase.h"
+#include <Net/UnrealNetwork.h>
 
 ADinoCharacterState::ADinoCharacterState()
 {
-
+	bReplicates = true;
 }
 
 UMinigameWidget* ADinoCharacterState::GetMinigame()
@@ -23,4 +24,15 @@ UMinigameWidget* ADinoCharacterState::GetMinigame()
 void ADinoCharacterState::SetMinigame(UMinigameWidget* minigame)
 {
     Minigame = minigame;
+}
+
+void ADinoCharacterState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+
+	// Call the Super
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	// Add properties to replicated for the derived class
+	DOREPLIFETIME(ADinoCharacterState, PlayerName);
+	DOREPLIFETIME(ADinoCharacterState, TrackedDigSite);
 }

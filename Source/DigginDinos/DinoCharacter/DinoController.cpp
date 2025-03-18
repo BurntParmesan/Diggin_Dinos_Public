@@ -98,21 +98,6 @@ void ADinoController::OnMouseMove(const struct FInputActionValue& Value)
 	}
 }
 
-void ADinoController::StartMinigame()
-{
-	if (DinoCharacter) {
-		//swapping the input mapping to the minigame controls
-		InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
-		if (InputSubsystem != nullptr)
-		{
-			InputSubsystem->RemoveMappingContext(InputMappingContext);
-			InputSubsystem->AddMappingContext(MinigameMappingContext, 0);
-		}
-
-		//hiding the phone and minimap widgets
-		DinoCharacter->rootWidget->SetVisibility(ESlateVisibility::Collapsed);
-	}
-}
 
 void ADinoController::EndMinigame()
 {
@@ -228,16 +213,7 @@ void ADinoController::OnMouseZoomOut(const FInputActionValue& Value)
 void ADinoController::OnInteract(const FInputActionValue& Value)
 {
 	if (DinoCharacter) {
-		//checking to see if the player is tracking a digsite, and if they're within the interact distance of that digsite
-		if (DinoCharacter->boneMeterApp->GetNearestDigSite() != nullptr && DinoCharacter->boneMeterApp->GetDistanceToNearestDigSite() <= GameConstants::DigSiteInteractDistance)
-		{
-			ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
-			//starting the minigame for the tracked digsite
-			gamemode->GetDigSiteManager()->StartMiniGame(DinoCharacter->boneMeterApp->GetNearestDigSite(), DinoCharacter);
-			StartMinigame();
-			//stopping the bone meter
-			DinoCharacter->boneMeterApp->OnStop();
-		}
+		DinoCharacter->OnInteract();
 	}
 }
 

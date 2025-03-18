@@ -76,10 +76,10 @@ public:
 	//Options
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Options")
 	bool InvertLookY;
-	/// <summary>
-	/// switches the inputmappingcontext from the dino controls to the minigame controls
-	/// </summary>
-	void StartMinigame();
+	///// <summary>
+	///// switches the inputmappingcontext from the dino controls to the minigame controls
+	///// </summary>
+	//void StartMinigame();
 	/// <summary>
 /// switches the inputmappingcontext from the minigame controls to the dino controls
 /// </summary>

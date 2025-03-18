@@ -83,5 +83,20 @@ public:
 
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
+	void OnInteract();
 
+	UFUNCTION(Server, Reliable)
+	void Server_OnInteract();
+
+	void StartMinigame();
+
+	 void TrackNearestDigsite();
+
+	UFUNCTION(Server, Reliable)
+	void Server_TrackNearestDigsite();
+
+	void ClearTrackedDigsite();
+
+	UFUNCTION(Server, Reliable)
+	void Server_ClearTrackedDigsite();
 };

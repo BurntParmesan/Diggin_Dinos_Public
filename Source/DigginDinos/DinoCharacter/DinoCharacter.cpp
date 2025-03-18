@@ -19,7 +19,11 @@
 #include "RootUserWidget.h"
 #include "Components/WidgetComponent.h"
 #include <Net/UnrealNetwork.h>
-
+#include "BoneMeterPhoneApp.h"
+#include <DiggingGameModeBase.h>
+#include <GameConstants.h>
+#include "MinigameWidget.h"
+#include <DinoCharacterState.h>
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
@@ -130,4 +134,65 @@ void ADinoCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 	// Add properties to replicated for the derived class
 	DOREPLIFETIME(ADinoCharacter, IsPhoneOpen);
 }
+
+void ADinoCharacter::OnInteract()
+{
+	Server_OnInteract();
+}
+
+
+void ADinoCharacter::Server_OnInteract_Implementation()
+{
+	ADigSite* TrackedSite =  Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite;
+	//checking to see if the player is tracking a digsite, and if they're within the interact distance of that digsite
+	if (TrackedSite != nullptr && boneMeterApp->GetDistanceToNearestDigSite() <= GameConstants::DigSiteInteractDistance)
+	{
+		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
+		//starting the minigame for the tracked digsite
+		gamemode->GetDigSiteManager()->StartMiniGame(TrackedSite, this);
+		StartMinigame();
+		//stopping the bone meter
+		boneMeterApp->OnStop();
+	}
+}
+
+void ADinoCharacter::StartMinigame()
+{
+	//not sure how do do the control changing stuff here tbh ngl
+		//swapping the input mapping to the minigame controls
+		//InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
+		//if (InputSubsystem != nullptr)
+		//{
+		//	InputSubsystem->RemoveMappingContext(InputMappingContext);
+		//	InputSubsystem->AddMappingContext(MinigameMappingContext, 0);
+		//}
+
+		//hiding the phone and minimap widgets
+		rootWidget->SetVisibility(ESlateVisibility::Collapsed);
+	
+}
+
+void ADinoCharacter::TrackNearestDigsite()
+{
+	 Server_TrackNearestDigsite();
+}
+void ADinoCharacter::Server_TrackNearestDigsite_Implementation()
+{
+	ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
+	Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite = gamemode->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(this);
+}
+void ADinoCharacter::ClearTrackedDigsite()
+{
+	Server_ClearTrackedDigsite();
+}
+
+void ADinoCharacter::Server_ClearTrackedDigsite_Implementation()
+{
+	ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(GetWorld()->GetAuthGameMode());
+	Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite = nullptr;
+}
+
+
+
+
 
