@@ -228,7 +228,7 @@ void ADinoController::OnPhoneToggle(const FInputActionValue& Value)
 void ADinoController::OnMinigameRotate(const FInputActionValue& Value)
 {
 	if (DinoCharacter) {
-		Cast<ADinoCharacterState>(DinoCharacter->GetPlayerState())->GetMinigame()->RotateShape();
+		//Cast<ADinoCharacterState>(DinoCharacter->GetPlayerState())->GetMinigame()->RotateShape();
 	}
 }
 

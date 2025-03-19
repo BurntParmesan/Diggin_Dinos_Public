@@ -16,12 +16,12 @@ ADinoCharacterState::ADinoCharacterState()
 	bReplicates = true;
 }
 
-UMinigameWidget* ADinoCharacterState::GetMinigame()
+AMinigame* ADinoCharacterState::GetMinigame()
 {
     return Minigame;
 }
 
-void ADinoCharacterState::SetMinigame(UMinigameWidget* minigame)
+void ADinoCharacterState::SetMinigame(AMinigame* minigame)
 {
     Minigame = minigame;
 }
@@ -35,4 +35,5 @@ void ADinoCharacterState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& 
 	// Add properties to replicated for the derived class
 	DOREPLIFETIME(ADinoCharacterState, PlayerName);
 	DOREPLIFETIME(ADinoCharacterState, TrackedDigSite);
+	DOREPLIFETIME(ADinoCharacterState, Minigame);
 }

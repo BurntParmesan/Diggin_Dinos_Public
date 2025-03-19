@@ -10,17 +10,6 @@
 #include "Blueprint/UserWidget.h"
 #include "MinigameWidget.generated.h"
 
-UENUM(BlueprintType)
-enum class EGamePieceType : uint8
-{
-	Unknown			UMETA(DisplayName = "Unknown"),
-	Square			UMETA(DisplayName = "Square"),
-	BigCorner		UMETA(DisplayName = "BigCorner"),
-	SmallCorner		UMETA(DisplayName = "SmallCorner"),
-	Line			UMETA(DisplayName = "Line"),
-	L				UMETA(DisplayName = "L"),
-	T				UMETA(DisplayName = "T")
-};
 
 class UGridPanel;
 class UUniformGridPanel;
@@ -28,14 +17,16 @@ class UButtonUserWidget;
 class UMiniGamePieceButtonWidget;
 class UMiniGameGridButtonWidget;
 class ADigSite;
-
+class AMinigame;
 UCLASS()
 class DIGGINDINOS_API UMinigameWidget : public UUserWidget
 {
 	GENERATED_BODY()
 public:
 	virtual void NativeConstruct() override;
-	
+	UFUNCTION()
+	void Init(AMinigame* minigameData);
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UGridPanel> GridPanel;
 
@@ -118,5 +109,7 @@ protected:
 
 	int RotationSteps = 0;
 	int LastAnchorIndex = -1;
-	int PiecesRemaining = 0;
+	//int PiecesRemaining = 0;
+
+	AMinigame* minigameData;
 };

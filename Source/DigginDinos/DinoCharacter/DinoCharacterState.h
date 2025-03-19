@@ -13,7 +13,7 @@
 
 
 class UMinigameWidget;
-
+class AMinigame;
 UCLASS()
 class DIGGINDINOS_API ADinoCharacterState : public APlayerState
 {
@@ -27,18 +27,19 @@ public:
 	/// Returns the current minigame
 	/// </summary>
 	/// <returns>A UMinigamewidget pointer to the current minigame</returns>
-	UMinigameWidget* GetMinigame();
+	AMinigame* GetMinigame();
 
 	/// <summary>
 	/// sets the current minigame
 	/// </summary>
 	/// <param name="minigame">A UMinigameWidget pointer to store </param>
-	void SetMinigame(UMinigameWidget* minigame);
+	void SetMinigame(AMinigame* minigame);
 
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 private:
-	UMinigameWidget* Minigame = nullptr;
+	UPROPERTY(Replicated)
+	AMinigame* Minigame = nullptr;
 
 public:
 	UPROPERTY(Replicated)

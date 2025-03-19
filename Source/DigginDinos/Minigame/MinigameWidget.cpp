@@ -19,6 +19,7 @@
 #include "DinoController.h"
 #include "ArtifactList.h"
 #include "DigSite.h"
+#include "Minigame.h"
 
 void UMinigameWidget::NativeConstruct()
 {
@@ -63,14 +64,53 @@ void UMinigameWidget::NativeConstruct()
 		button->SetParentMiniGame(this);
 	}
 
-	//Randomize which pieces the player gets for this minigame
-	for (int i = 0; i < GameConstants::NumInitialMiniGamePieces; i++)
+	////Randomize which pieces the player gets for this minigame
+	//for (int i = 0; i < GameConstants::NumInitialMiniGamePieces; i++)
+	//{
+	//	EGamePieceType randPiece = EGamePieceType(FMath::RandRange(1, GameConstants::NumMiniGamePieceTypes));
+	//	PieceButtons[randPiece]->SetPieceCount(PieceButtons[randPiece]->GetPieceCount() + 1);
+	//}
+
+	//PiecesRemaining = GameConstants::NumInitialMiniGamePieces;
+}
+
+void UMinigameWidget::Init(AMinigame* minigameData)
+{
+	//This is the new func for building the ui, will combine nativeConstruct and GenerateArtifacts
+	//this is buns
+	this->minigameData = minigameData;
+
+	//setting piece widgets
+	TArray<UWidget*> pieceButtons = PieceButtonGridPanel->GetAllChildren();
+	for (int i = 0; i < pieceButtons.Num(); i++)
 	{
-		EGamePieceType randPiece = EGamePieceType(FMath::RandRange(1, GameConstants::NumMiniGamePieceTypes));
-		PieceButtons[randPiece]->SetPieceCount(PieceButtons[randPiece]->GetPieceCount() + 1);
+		UMiniGamePieceButtonWidget* button = Cast<UMiniGamePieceButtonWidget>(pieceButtons[i]);
+		button->ActivePiece = minigameData->Pieces[i].Key;
+		button->SetPieceCount(minigameData->Pieces[i].Value);
 	}
 
-	PiecesRemaining = GameConstants::NumInitialMiniGamePieces;
+	//put stuff from GenerateArtifacts here
+
+
+
+	//adding coins
+	for (int i = 0; i < minigameData->CoinIndices.Num(); i++)
+	{
+		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(i));
+		//don't add a coin to a location that already has part of an artifact
+		if (button->Visibility == ESlateVisibility::Hidden)
+		{
+			CoinGridButtons.Add(button);
+			button->SetColorAndOpacity(FLinearColor::White);
+			button->SetVisibility(ESlateVisibility::HitTestInvisible);
+
+			if (ArtifactDebugDisplay == true)
+			{
+				Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(i))->SetColorAndOpacity(FLinearColor::Green);
+				Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(i))->SetColorAndOpacity(FLinearColor::Green);
+			}
+		}
+	}
 }
 
 void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
@@ -123,9 +163,10 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 			ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
 			ActivePieceButton = nullptr;
 
-			PiecesRemaining--;
-			if (PiecesRemaining == 0)
+			minigameData->PiecesRemaining--;
+			if (minigameData->PiecesRemaining == 0)
 			{
+				//this should be moved to the data class
 				EndMinigame();
 			}
 		}
@@ -447,12 +488,12 @@ void UMinigameWidget::EndMinigame()
 	//remove the minigame pointer from any playerstate that contains it
 	for (APlayerState* player : players)
 	{
-		ADinoCharacterState* dinoPlayer = Cast<ADinoCharacterState>(player);
-		if (dinoPlayer->GetMinigame() == this)
-		{
-			Cast<ADinoController>(dinoPlayer->GetPlayerController())->EndMinigame();
-			dinoPlayer->SetMinigame(nullptr);
-		}
+		//ADinoCharacterState* dinoPlayer = Cast<ADinoCharacterState>(player);
+		//if (dinoPlayer->GetMinigame() == this)
+		//{
+		//	Cast<ADinoController>(dinoPlayer->GetPlayerController())->EndMinigame();
+		//	dinoPlayer->SetMinigame(nullptr);
+		//}
 	}
 
 	//destroy minigame

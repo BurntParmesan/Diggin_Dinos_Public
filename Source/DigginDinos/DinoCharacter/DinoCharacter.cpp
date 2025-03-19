@@ -139,6 +139,31 @@ void ADinoCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 void ADinoCharacter::OnInteract()
 {
 	Server_OnInteract(boneMeterApp->GetDistanceToNearestDigSite());
+	
+	//okay so, this is called on the client side,
+	//then it moves to the server side to check how far they are
+	//and then it gets the state to get a minigame widget
+	//that minigame gets set in the player state, and then added to the viewport
+	
+	//this approach sets it up to appear on the servers side
+	//so instead, we should create the minigame on the server, fill it's data
+	//and then pass it back to the client to run 
+	//tbh I'm not a big fan of having the minigame stuff all stored within a widget, if time allows or if it becomes a necessity, we should remove the ui logic from the data
+	//so I think we'll need to
+	//Widgets are not replicated by default, and it's strongly reccomended that you do not replicate them.
+	//so that sucks.
+
+	//new plan I guess
+	//Break the minigameWidget into two classes, one for the interface, and then another for the data.
+	//the player will request a minigame data object from the digsite manage (on server side)
+	//it'll store that minigame data object in its state, which will get replicated
+	//and then back on the client side, it'll create a minigame ui widget, and pass in that data object.
+	//wahooo
+	//yippie
+
+	if (GetPlayerState<ADinoCharacterState>()->GetMinigame()) {
+		StartMinigame();
+	}
 }
 
 void ADinoCharacter::Server_OnInteract_Implementation(const float distanceToDigsite)
@@ -148,13 +173,8 @@ void ADinoCharacter::Server_OnInteract_Implementation(const float distanceToDigs
 	if (TrackedSite != nullptr && distanceToDigsite <= GameConstants::DigSiteInteractDistance)
 	{
 		ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
-		//starting the minigame for the tracked digsite
-		//this is busted, starts game on server side lol
-		gameState->GetDigSiteManager()->StartMiniGame(TrackedSite, this);
-		StartMinigame();
-		//stopping the bone meter
-		//this doens't work either
-		Client_StopBoneMeter();
+		//GetPlayerState<ADinoCharacterState>()->SetMinigame(gameState->GetDigSiteManager()->GetMinigame(TrackedSite, this));
+		//GetPlayerState<ADinoCharacterState>()->GetMinigame()->GenerateArtifacts(TrackedSite);
 	}
 }
 
@@ -169,9 +189,10 @@ void ADinoCharacter::StartMinigame()
 		//	InputSubsystem->AddMappingContext(MinigameMappingContext, 0);
 		//}
 
-		//hiding the phone and minimap widgets
 		rootWidget->SetVisibility(ESlateVisibility::Collapsed);
-	
+		//GetPlayerState<ADinoCharacterState>()->GetMinigame()->AddToViewport();
+		Client_StopBoneMeter();
+
 }
 
 void ADinoCharacter::TrackNearestDigsite()
@@ -195,8 +216,8 @@ void ADinoCharacter::RevealTrackedDigsite()
 
 void ADinoCharacter::Server_RevealTrackedDigsite_Implementation()
 {
-	if (Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite) {
-		Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite->Server_RevealDigSite();
+	if (GetPlayerState<ADinoCharacterState>()->TrackedDigSite) {
+		GetPlayerState<ADinoCharacterState>()->TrackedDigSite->Server_RevealDigSite();
 	}
 }
 
