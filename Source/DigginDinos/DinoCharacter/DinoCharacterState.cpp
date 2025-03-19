@@ -7,6 +7,8 @@
 
 #include "DinoCharacterState.h"
 #include "MinigameWidget.h"
+#include "DinoSaveGame.h"
+#include "Kismet/GameplayStatics.h"
 
 ADinoCharacterState::ADinoCharacterState()
 {
@@ -22,3 +24,22 @@ void ADinoCharacterState::SetMinigame(UMinigameWidget* minigame)
 {
     Minigame = minigame;
 }
+
+void ADinoCharacterState::LoadGame()
+{
+    if (UDinoSaveGame* loadedGame = Cast<UDinoSaveGame>(UGameplayStatics::LoadGameFromSlot("TestSaveSlot", 0)))
+    {
+        SaveGame = loadedGame;
+    }
+    else
+    {
+        SaveGame = Cast<UDinoSaveGame>(UGameplayStatics::CreateSaveGameObject(UDinoSaveGame::StaticClass()));
+    }
+}
+
+void ADinoCharacterState::AsyncSaveGame()
+{
+
+}
+
+

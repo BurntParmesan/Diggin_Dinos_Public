@@ -13,6 +13,7 @@
 
 
 class UMinigameWidget;
+class UDinoSaveGame;
 
 UCLASS()
 class DIGGINDINOS_API ADinoCharacterState : public APlayerState
@@ -34,6 +35,10 @@ public:
 	/// <param name="minigame">A UMinigameWidget pointer to store </param>
 	void SetMinigame(UMinigameWidget* minigame);
 
+	void LoadGame();
+	void AsyncSaveGame();
+
 private:
 	UMinigameWidget* Minigame = nullptr;
+	UDinoSaveGame* SaveGame = nullptr;
 };
