@@ -5,33 +5,33 @@
 
 #pragma once
 
+UENUM(BlueprintType)
+enum class EArtifactType : uint8
+{
+	Skull			UMETA(DisplayName = "Skull"),
+	Shoe			UMETA(DisplayName = "Shoe"),
+	Screw			UMETA(DisplayName = "Screw"),
+	Flower			UMETA(DisplayName = "Flower"),
+	Fern			UMETA(DisplayName = "Fern"),
+	Claw1			UMETA(DisplayName = "Claw1"),
+	Claw2			UMETA(DisplayName = "Claw2"),
+	Claw3			UMETA(DisplayName = "Claw3"),
+	Bottle			UMETA(DisplayName = "Bottle"),
+	Dragonfly		UMETA(DisplayName = "Dragonfly"),
+	Acorn			UMETA(DisplayName = "Acorn"),
+	Coin			UMETA(DisplayName = "Coin"),
+	Shell			UMETA(DisplayName = "Shell"),
+	Amber			UMETA(DisplayName = "Amber"),
+	Meteor			UMETA(DisplayName = "Meteor"),
+	Emerald			UMETA(DisplayName = "Emerald"),
+	ArrowHead		UMETA(DisplayName = "ArrowHead"),
+	Fish1			UMETA(DisplayName = "Fish1"),
+	Fish2			UMETA(DisplayName = "Fish2"),
+	Banana			UMETA(DisplayName = "Banana")
+};
+
 namespace ArtifactList
 {
-	UENUM(BlueprintType)
-		enum class EArtifactType : uint16
-	{
-		Skull			UMETA(DisplayName = "Skull"),
-		Shoe			UMETA(DisplayName = "Shoe"),
-		Screw			UMETA(DisplayName = "Screw"),
-		Flower			UMETA(DisplayName = "Flower"),
-		Fern			UMETA(DisplayName = "Fern"),
-		Claw1			UMETA(DisplayName = "Claw1"),
-		Claw2			UMETA(DisplayName = "Claw2"),
-		Claw3			UMETA(DisplayName = "Claw3"),
-		Bottle			UMETA(DisplayName = "Bottle"),
-		Dragonfly		UMETA(DisplayName = "Dragonfly"),
-		Acorn			UMETA(DisplayName = "Acorn"),
-		Coin			UMETA(DisplayName = "Coin"),
-		Shell			UMETA(DisplayName = "Shell"),
-		Amber			UMETA(DisplayName = "Amber"),
-		Meteor			UMETA(DisplayName = "Meteor"),
-		Emerald			UMETA(DisplayName = "Emerald"),
-		ArrowHead		UMETA(DisplayName = "ArrowHead"),
-		Fish1			UMETA(DisplayName = "Fish1"),
-		Fish2			UMETA(DisplayName = "Fish2"),
-		Banana			UMETA(DisplayName = "Banana")
-	};
-
 	class Artifact
 	{
 	public:

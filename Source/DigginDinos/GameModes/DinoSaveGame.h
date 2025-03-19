@@ -27,8 +27,8 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = Basic)
 	uint32 UserIndex;
 
-	//UPROPERTY(VisibleAnywhere, Category = Basic)
-	//TArray<ArtifactList::EArtifactType> Artifacts;
+	UPROPERTY(VisibleAnywhere, Category = Basic)
+	TArray<EArtifactType> Artifacts;
 
 	UPROPERTY(VisibleAnywhere, Category = Basic)
 	int Money;
