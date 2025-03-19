@@ -66,7 +66,7 @@ public:
 	/// Only used to pass in the digsite when a minigame is initialized.
 	/// </summary>
 	/// <param name="digsite">determines the drop table of the artifact</param>
-	void GenerateArtifacts(ADigSite* digsite);
+	//void GenerateArtifacts(ADigSite* digsite);
 
 protected:
 
@@ -76,12 +76,12 @@ protected:
 	/// <param name="anchorIndex"> the grid location to place the shape</param>
 	void FindHoveredGridButtons(int anchorIndex);
 
-	/// <summary>
-	/// confirms that the given indices are valid and not looping horizontally
-	/// </summary>
-	/// <param name="indices"> A TArray of ints containing the indices to be checked. Will be edited if the indices are invalid </param>
-	/// <param name="anchor"> The anchor position of the shape</param>
-	void CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor);
+	///// <summary>
+	///// confirms that the given indices are valid and not looping horizontally
+	///// </summary>
+	///// <param name="indices"> A TArray of ints containing the indices to be checked. Will be edited if the indices are invalid </param>
+	///// <param name="anchor"> The anchor position of the shape</param>
+	//void CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor);
 
 	/// <summary>
 	/// Populates the given array with the pre-rotated relative coordinates of the current active shape
