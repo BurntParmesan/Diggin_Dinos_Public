@@ -8,21 +8,6 @@
 namespace ArtifactList
 {
 
-	//UCLASS()
-	//	class DIGGINDINOS_API AArtifact : public UObject
-	//{
-	//	GENERATED_BODY()
-	//public:
-	//	//this is a bandaid solution before we merge
-	//	void Init(Artifact in) {
-	//		name = in.name;
-	//		RelativeCoords = in.RelativeCoords;
-	//	};
-	//	FString name;
-	//	TArray<FVector2D> RelativeCoords;
-	//	//TODO add image filepath after assets are done
-	//};
-
 	class Artifact
 	{
 	public:

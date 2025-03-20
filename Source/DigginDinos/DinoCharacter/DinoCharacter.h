@@ -43,7 +43,7 @@ public:
 	UPROPERTY(EditAnywhere)
 	class UWidgetComponent* NamePlate;
 
-	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"),Replicated)
 	TObjectPtr<UMeshComponent> DinoMesh;
 
 	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
@@ -117,5 +117,15 @@ public:
 	UFUNCTION(Client, Reliable)
 	void Client_StopBoneMeter();
 
+	UFUNCTION(Server, Reliable)
+	void Server_SetDinoModel(UStaticMesh* newMesh);
 
+	UFUNCTION(NetMulticast, Reliable)
+	void MC_SetDinoModel(UStaticMesh* newMesh);
+
+	UFUNCTION(Server, Reliable)
+	void Server_SetDinoMesh(UMaterial* newMat);
+
+	UFUNCTION(NetMulticast, Reliable)
+	void MC_SetDinoMesh(UMaterial* newMat);
 };

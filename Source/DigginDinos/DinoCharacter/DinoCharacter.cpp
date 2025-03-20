@@ -134,31 +134,11 @@ void ADinoCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 
 	// Add properties to replicated for the derived class
 	DOREPLIFETIME(ADinoCharacter, IsPhoneOpen);
+	DOREPLIFETIME(ADinoCharacter, DinoMesh);
 }
 
 void ADinoCharacter::OnInteract()
 {
-	//okay so, this is called on the client side,
-	//then it moves to the server side to check how far they are
-	//and then it gets the state to get a minigame widget
-	//that minigame gets set in the player state, and then added to the viewport
-	
-	//this approach sets it up to appear on the servers side
-	//so instead, we should create the minigame on the server, fill it's data
-	//and then pass it back to the client to run 
-	//tbh I'm not a big fan of having the minigame stuff all stored within a widget, if time allows or if it becomes a necessity, we should remove the ui logic from the data
-	//so I think we'll need to
-	//Widgets are not replicated by default, and it's strongly reccomended that you do not replicate them.
-	//so that sucks.
-
-	//new plan I guess
-	//Break the minigameWidget into two classes, one for the interface, and then another for the data.
-	//the player will request a minigame data object from the digsite manager (on server side)
-	//it'll store that minigame data object in its state, which will get replicated
-	//and then back on the client side, it'll create a minigame ui widget, and pass in that data object.
-	//wahooo
-	//yippie
-
 	//go to server side, here you'll get the minigame data and pass to state, which will replicate back here
 	Server_OnInteract(boneMeterApp->GetDistanceToNearestDigSite());
 	//now that you have it, call start minigame to create the widget
@@ -170,9 +150,6 @@ void ADinoCharacter::OnInteract()
 		rootWidget->SetVisibility(ESlateVisibility::Collapsed);
 		//GetPlayerState<ADinoCharacterState>()->GetMinigame()->AddToViewport();
 		Client_StopBoneMeter();
-	}
-	else {
-		UE_LOG(LogTemp, Display, TEXT("MINIGAME IS NULL FUCK"));
 	}
 }
 
@@ -215,6 +192,27 @@ void ADinoCharacter::ClearTrackedDigsite()
 void ADinoCharacter::RevealTrackedDigsite()
 {
 	Server_RevealTrackedDigsite();
+}
+
+void ADinoCharacter::Server_SetDinoMesh_Implementation(UMaterial* newMat)
+{
+	MC_SetDinoMesh(newMat);
+}
+
+void ADinoCharacter::MC_SetDinoMesh_Implementation(UMaterial* newMat)
+{
+	GetComponentByClass<UStaticMeshComponent>()->SetMaterial(0, newMat);
+
+}
+
+void ADinoCharacter::Server_SetDinoModel_Implementation(UStaticMesh* newMesh)
+{
+	MC_SetDinoModel(newMesh);
+}
+
+void ADinoCharacter::MC_SetDinoModel_Implementation(UStaticMesh* newMesh)
+{
+	GetComponentByClass<UStaticMeshComponent>()->SetStaticMesh(newMesh);
 }
 
 void ADinoCharacter::Server_RevealTrackedDigsite_Implementation()
