@@ -39,7 +39,7 @@ public:
 
 private:
 	UPROPERTY(Replicated)
-	AMinigame* Minigame = nullptr;
+	AMinigame* Minigame;
 
 public:
 	UPROPERTY(Replicated)

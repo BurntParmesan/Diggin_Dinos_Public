@@ -3,61 +3,62 @@
 #include "Minigame.h"
 #include "GameConstants.h"
 #include "DigSite.h"
+#include "MinigamePiece.h"
 #include <ArtifactList.h>
+#include "Artifact.h"
+#include <Net/UnrealNetwork.h>
 
-// Sets default values
-AMinigame::AMinigame() :
-    Pieces()
+AMinigame::AMinigame()
 {
-    // Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-    PrimaryActorTick.bCanEverTick = true;
-
+    bReplicates = true;
+    bAlwaysRelevant = true;
 }
 
-AMinigame::AMinigame(ADigSite* digsite)
+void AMinigame::Init(ADigSite* digsite)
 {
-
     //initialize a map for each piece type
-    //i think this adds one called unknown lmao, I'll fix that eventually
+  //i think this adds one called unknown lmao, I'll fix that eventually
     for (EGamePieceType Val : TEnumRange<EGamePieceType>())
     {
-        Pieces.Add(TTuple<EGamePieceType, int>(Val, 0));
+        AMinigamePiece* p =GetWorld()->SpawnActor<AMinigamePiece>(GetActorLocation(), FRotator());
+        p->pieceType = Val;
+        p->Amount = 0;
+        Pieces.Add(p);
     }
 
     //Randomize which pieces the player gets for this minigame
     for (int i = 0; i < GameConstants::NumInitialMiniGamePieces; i++)
     {
-        int randPiece = FMath::RandRange(1, (int)EGamePieceType::Count);
-        Pieces[randPiece].Value += 1;
+        int randPiece = FMath::RandRange(1, (int)EGamePieceType::Count -1);
+        Pieces[randPiece]->Amount += 1;
     }
 
     PiecesRemaining = GameConstants::NumInitialMiniGamePieces;
 
-    //logic from GenerateArtifacts
-
+    Artifact = GetWorld()->SpawnActor<AArtifact>(GetActorLocation(), FRotator());
     //get a random artifact from a drop table based on the digsite type
     switch (digsite->GetDigSiteType())
     {
     case EDigSiteType::Jungle:
-        Artifact = ArtifactList::JungleTable[FMath::RandRange(0, ArtifactList::JungleTable.Num() - 1)];
+        Artifact->Init(ArtifactList::JungleTable[FMath::RandRange(0, ArtifactList::JungleTable.Num() - 1)]);
         break;
     case EDigSiteType::Beach:
-        Artifact = ArtifactList::BeachTable[FMath::RandRange(0, ArtifactList::BeachTable.Num() - 1)];
+        Artifact->Init(ArtifactList::BeachTable[FMath::RandRange(0, ArtifactList::BeachTable.Num() - 1)]);
         break;
     case EDigSiteType::Field:
-        Artifact = ArtifactList::FieldTable[FMath::RandRange(0, ArtifactList::FieldTable.Num() - 1)];
+        Artifact->Init(ArtifactList::FieldTable[FMath::RandRange(0, ArtifactList::FieldTable.Num() - 1)]);
         break;
     case EDigSiteType::Mountain:
-        Artifact = ArtifactList::MountainTable[FMath::RandRange(0, ArtifactList::MountainTable.Num() - 1)];
+        Artifact->Init(ArtifactList::MountainTable[FMath::RandRange(0, ArtifactList::MountainTable.Num() - 1)]);
         break;
     }
 
     //continue here after figuring out artifact structure
     int artifactOffset = FMath::RandRange(0, GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
     //use the relative coordinates from the selected artifact and the random offset to place the artifact on the grid
-    for (int i = 0; i < Artifact.RelativeCoords.Num(); i++)
+    for (int i = 0; i < Artifact->RelativeCoords.Num(); i++)
     {
-        int index = Artifact.RelativeCoords[i].Y * GameConstants::NumMiniGameColumns + Artifact.RelativeCoords[i].X;
+        int index = Artifact->RelativeCoords[i].Y * GameConstants::NumMiniGameColumns + Artifact->RelativeCoords[i].X;
         ArtifactIndices.Add(index + artifactOffset);
     }
 
@@ -80,19 +81,8 @@ AMinigame::AMinigame(ADigSite* digsite)
     }
 }
 
-// Called when the game starts or when spawned
-void AMinigame::BeginPlay()
-{
-    Super::BeginPlay();
 
-}
 
-// Called every frame
-void AMinigame::Tick(float DeltaTime)
-{
-    Super::Tick(DeltaTime);
-
-}
 
 void AMinigame::CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor)
 {
@@ -154,3 +144,18 @@ void AMinigame::CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor)
         }
     }
 }
+
+void AMinigame::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+    // Call the Super
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+    // Add properties to replicated for the derived class
+    DOREPLIFETIME(AMinigame, Pieces);
+    DOREPLIFETIME(AMinigame, PiecesRemaining);
+    DOREPLIFETIME(AMinigame, CoinIndices);
+    DOREPLIFETIME(AMinigame, ArtifactIndices);
+    DOREPLIFETIME(AMinigame, Artifact);
+}
+
+

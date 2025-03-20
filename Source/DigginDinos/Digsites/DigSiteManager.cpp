@@ -137,10 +137,10 @@ ADigSite* ADigSiteManager::GetNearestValidDigSiteToPlayer(ADinoCharacter* Player
 	return NearestSite;
 }
 
-UMinigameWidget* ADigSiteManager::GetMinigame(ADigSite* DigSite, ADinoCharacter* Player)
+AMinigame* ADigSiteManager::GetMinigame(ADigSite* DigSite, ADinoCharacter* Player)
 {
-	UMinigameWidget* minigame = CreateWidget<UMinigameWidget>(GetWorld(), MinigameWidgetTemplate);
-
+	AMinigame* minigame = GetWorld()->SpawnActor<AMinigame>(DigSite->GetActorLocation(), FRotator());
+	minigame->Init(DigSite);
 	//MoveDigSite(DigSite);
 	return minigame;
 

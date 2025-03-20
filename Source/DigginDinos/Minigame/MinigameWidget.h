@@ -8,6 +8,7 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
+#include <Minigame.h>
 #include "MinigameWidget.generated.h"
 
 
@@ -17,7 +18,6 @@ class UButtonUserWidget;
 class UMiniGamePieceButtonWidget;
 class UMiniGameGridButtonWidget;
 class ADigSite;
-class AMinigame;
 UCLASS()
 class DIGGINDINOS_API UMinigameWidget : public UUserWidget
 {

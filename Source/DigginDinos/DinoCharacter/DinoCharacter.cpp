@@ -138,8 +138,6 @@ void ADinoCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 
 void ADinoCharacter::OnInteract()
 {
-	Server_OnInteract(boneMeterApp->GetDistanceToNearestDigSite());
-	
 	//okay so, this is called on the client side,
 	//then it moves to the server side to check how far they are
 	//and then it gets the state to get a minigame widget
@@ -155,43 +153,48 @@ void ADinoCharacter::OnInteract()
 
 	//new plan I guess
 	//Break the minigameWidget into two classes, one for the interface, and then another for the data.
-	//the player will request a minigame data object from the digsite manage (on server side)
+	//the player will request a minigame data object from the digsite manager (on server side)
 	//it'll store that minigame data object in its state, which will get replicated
 	//and then back on the client side, it'll create a minigame ui widget, and pass in that data object.
 	//wahooo
 	//yippie
 
-	if (GetPlayerState<ADinoCharacterState>()->GetMinigame()) {
-		StartMinigame();
+	//go to server side, here you'll get the minigame data and pass to state, which will replicate back here
+	Server_OnInteract(boneMeterApp->GetDistanceToNearestDigSite());
+	//now that you have it, call start minigame to create the widget
+	UMinigameWidget* minigame = CreateWidget<UMinigameWidget>(GetWorld(), MinigameWidgetTemplate);
+	auto* mini = GetPlayerState<ADinoCharacterState>()->GetMinigame();
+	if (mini) {
+		minigame->AddToViewport();
+		minigame->Init(mini);
+		rootWidget->SetVisibility(ESlateVisibility::Collapsed);
+		//GetPlayerState<ADinoCharacterState>()->GetMinigame()->AddToViewport();
+		Client_StopBoneMeter();
+	}
+	else {
+		UE_LOG(LogTemp, Display, TEXT("MINIGAME IS NULL FUCK"));
 	}
 }
 
 void ADinoCharacter::Server_OnInteract_Implementation(const float distanceToDigsite)
 {
 	ADigSite* TrackedSite = Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite;
-	//checking to see if the player is tracking a digsite, and if they're within the interact distance of that digsite
 	if (TrackedSite != nullptr && distanceToDigsite <= GameConstants::DigSiteInteractDistance)
 	{
 		ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
-		//GetPlayerState<ADinoCharacterState>()->SetMinigame(gameState->GetDigSiteManager()->GetMinigame(TrackedSite, this));
-		//GetPlayerState<ADinoCharacterState>()->GetMinigame()->GenerateArtifacts(TrackedSite);
+		AMinigame* minigame = GetWorld()->SpawnActor<AMinigame>(TrackedSite->GetActorLocation(), FRotator());
+		minigame->SetOwner(this);
+		minigame->Init(TrackedSite);
+		//AMinigame* mini = gameState->GetDigSiteManager()->GetMinigame(TrackedSite, this);
+		GetPlayerState<ADinoCharacterState>()->SetMinigame(minigame);
+		if (GetPlayerState<ADinoCharacterState>()->GetMinigame() != nullptr) {
+			//StartMinigame();
+		}
 	}
 }
 
-void ADinoCharacter::StartMinigame()
+void ADinoCharacter::StartMinigame_Implementation()
 {
-	//not sure how do do the control changing stuff here tbh ngl
-		//swapping the input mapping to the minigame controls
-		//InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
-		//if (InputSubsystem != nullptr)
-		//{
-		//	InputSubsystem->RemoveMappingContext(InputMappingContext);
-		//	InputSubsystem->AddMappingContext(MinigameMappingContext, 0);
-		//}
-
-		rootWidget->SetVisibility(ESlateVisibility::Collapsed);
-		//GetPlayerState<ADinoCharacterState>()->GetMinigame()->AddToViewport();
-		Client_StopBoneMeter();
 
 }
 

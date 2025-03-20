@@ -20,6 +20,7 @@
 #include "ArtifactList.h"
 #include "DigSite.h"
 #include "Minigame.h"
+#include "MinigamePiece.h"
 
 void UMinigameWidget::NativeConstruct()
 {
@@ -74,19 +75,18 @@ void UMinigameWidget::NativeConstruct()
 	//PiecesRemaining = GameConstants::NumInitialMiniGamePieces;
 }
 
-void UMinigameWidget::Init(AMinigame* minigameData)
+void UMinigameWidget::Init(AMinigame* pminigameData)
 {
 	//This is the new func for building the ui, will combine nativeConstruct and GenerateArtifacts
 	//this is buns
-	this->minigameData = minigameData;
+	this->minigameData = pminigameData;
 
 	//setting piece widgets
 	TArray<UWidget*> pieceButtons = PieceButtonGridPanel->GetAllChildren();
 	for (int i = 0; i < pieceButtons.Num(); i++)
 	{
 		UMiniGamePieceButtonWidget* button = Cast<UMiniGamePieceButtonWidget>(pieceButtons[i]);
-		button->ActivePiece = minigameData->Pieces[i].Key;
-		button->SetPieceCount(minigameData->Pieces[i].Value);
+		button->SetPieceData(minigameData->Pieces[i]);
 	}
 
 	//adding artifacts
@@ -111,7 +111,6 @@ void UMinigameWidget::Init(AMinigame* minigameData)
 	for (int i = 0; i < minigameData->CoinIndices.Num(); i++)
 	{
 		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(i));
-		//don't add a coin to a location that already has part of an artifact
 		if (button->Visibility == ESlateVisibility::Hidden)
 		{
 			CoinGridButtons.Add(button);

@@ -10,6 +10,7 @@
 #include "Engine/World.h"
 #include "DiggingGameStateBase.h"
 #include <Net/UnrealNetwork.h>
+#include "Minigame.h"
 
 ADinoCharacterState::ADinoCharacterState()
 {
@@ -23,7 +24,9 @@ AMinigame* ADinoCharacterState::GetMinigame()
 
 void ADinoCharacterState::SetMinigame(AMinigame* minigame)
 {
+	
     Minigame = minigame;
+
 }
 
 void ADinoCharacterState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
