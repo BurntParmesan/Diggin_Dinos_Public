@@ -52,9 +52,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Templates")
 	TSubclassOf<UUserWidget> MinigameWidgetTemplate;
 
-	//this is added as it's cheaper to replicate instead of the entire phone, maybe, idk
-	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"), ReplicatedUsing = OnRep_PhoneVisibilityUpdate)
-	bool IsPhoneOpen;
+	////this is added as it's cheaper to replicate instead of the entire phone, maybe, idk
+	//UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"), ReplicatedUsing = OnRep_PhoneVisibilityUpdate)
+	//bool IsPhoneOpen;
 
 	UFUNCTION()
 	void OnRep_PhoneVisibilityUpdate();
@@ -92,7 +92,7 @@ public:
 	void Server_OnInteract(const float distanceToDigsite);
 
 	UFUNCTION(Client, Reliable)
-	void StartMinigame();
+	void EndMinigame();
 
 	 void TrackNearestDigsite();
 

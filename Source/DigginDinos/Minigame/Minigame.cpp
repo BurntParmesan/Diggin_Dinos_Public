@@ -73,8 +73,7 @@ void AMinigame::Init(ADigSite* digsite)
             int index = 0;
             do {
                 index = FMath::RandRange(0, GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
-
-            } while (!CoinIndices.Find(index));
+            } while (CoinIndices.Find(index) != INDEX_NONE || ArtifactIndices.Find(index) != INDEX_NONE);
 
             CoinIndices.Add(index);
         }

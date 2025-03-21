@@ -21,6 +21,7 @@
 #include "DigSite.h"
 #include "Minigame.h"
 #include "MinigamePiece.h"
+#include <DinoCharacter.h>
 
 void UMinigameWidget::NativeConstruct()
 {
@@ -110,7 +111,7 @@ void UMinigameWidget::Init(AMinigame* pminigameData)
 	//adding coins
 	for (int i = 0; i < minigameData->CoinIndices.Num(); i++)
 	{
-		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(i));
+		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(minigameData->CoinIndices[i]));
 		if (button->Visibility == ESlateVisibility::Hidden)
 		{
 			CoinGridButtons.Add(button);
@@ -119,8 +120,8 @@ void UMinigameWidget::Init(AMinigame* pminigameData)
 
 			if (ArtifactDebugDisplay == true)
 			{
-				Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(i))->SetColorAndOpacity(FLinearColor::Green);
-				Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(i))->SetColorAndOpacity(FLinearColor::Green);
+				Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(minigameData->CoinIndices[i]))->SetColorAndOpacity(FLinearColor::Green);
+				Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(minigameData->CoinIndices[i]))->SetColorAndOpacity(FLinearColor::Green);
 			}
 		}
 	}
@@ -503,12 +504,11 @@ void UMinigameWidget::EndMinigame()
 	//remove the minigame pointer from any playerstate that contains it
 	for (APlayerState* player : players)
 	{
-		//ADinoCharacterState* dinoPlayer = Cast<ADinoCharacterState>(player);
-		//if (dinoPlayer->GetMinigame() == this)
-		//{
-		//	Cast<ADinoController>(dinoPlayer->GetPlayerController())->EndMinigame();
-		//	dinoPlayer->SetMinigame(nullptr);
-		//}
+		ADinoCharacterState* dinoPlayer = Cast<ADinoCharacterState>(player);
+		if (dinoPlayer->MinigameWidget == this)
+		{
+			Cast<ADinoCharacter>(dinoPlayer->GetOwningController()->GetCharacter())->EndMinigame();
+		}
 	}
 
 	//destroy minigame

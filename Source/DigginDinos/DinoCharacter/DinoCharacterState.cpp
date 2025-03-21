@@ -15,6 +15,7 @@
 ADinoCharacterState::ADinoCharacterState()
 {
 	bReplicates = true;
+	IsPhoneOpen = false;
 }
 
 AMinigame* ADinoCharacterState::GetMinigame()
@@ -39,4 +40,5 @@ void ADinoCharacterState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& 
 	DOREPLIFETIME(ADinoCharacterState, PlayerName);
 	DOREPLIFETIME(ADinoCharacterState, TrackedDigSite);
 	DOREPLIFETIME(ADinoCharacterState, Minigame);
+	DOREPLIFETIME(ADinoCharacterState, IsPhoneOpen);
 }

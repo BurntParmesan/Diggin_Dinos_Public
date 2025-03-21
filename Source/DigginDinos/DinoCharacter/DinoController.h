@@ -79,7 +79,7 @@ public:
 	///// <summary>
 	///// switches the inputmappingcontext from the dino controls to the minigame controls
 	///// </summary>
-	//void StartMinigame();
+	void StartMinigame();
 	/// <summary>
 /// switches the inputmappingcontext from the minigame controls to the dino controls
 /// </summary>

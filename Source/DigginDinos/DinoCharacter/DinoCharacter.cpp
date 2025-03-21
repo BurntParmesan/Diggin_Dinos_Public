@@ -25,11 +25,12 @@
 #include "MinigameWidget.h"
 #include <DinoCharacterState.h>
 #include <DiggingGameStateBase.h>
+#include "DinoController.h"
+
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
-	SpringArm(nullptr),
-	IsPhoneOpen(false)
+	SpringArm(nullptr)
 {
 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
@@ -72,7 +73,7 @@ ADinoCharacter::ADinoCharacter() :
 
 void ADinoCharacter::OnRep_PhoneVisibilityUpdate()
 {
-		PhoneMesh->SetVisibility(IsPhoneOpen);
+		PhoneMesh->SetVisibility(GetPlayerState<ADinoCharacterState>()->IsPhoneOpen);
 }
 
 // Called when the game starts or when spawned
@@ -107,9 +108,9 @@ void ADinoCharacter::TogglePhoneMesh()
 
 void ADinoCharacter::Server_TogglePhoneMesh_Implementation()
 {
-	//PhoneMesh->ToggleVisibility();
-	IsPhoneOpen = !IsPhoneOpen;
-	OnRep_PhoneVisibilityUpdate();
+	GetPlayerState<ADinoCharacterState>()->IsPhoneOpen = !GetPlayerState<ADinoCharacterState>()->IsPhoneOpen;
+	PhoneMesh->SetVisibility(GetPlayerState<ADinoCharacterState>()->IsPhoneOpen);
+
 }
 
 void ADinoCharacter::SetSprintState(bool isSprinting)
@@ -133,7 +134,6 @@ void ADinoCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 
 	// Add properties to replicated for the derived class
-	DOREPLIFETIME(ADinoCharacter, IsPhoneOpen);
 	DOREPLIFETIME(ADinoCharacter, DinoMesh);
 }
 
@@ -147,9 +147,11 @@ void ADinoCharacter::OnInteract()
 	if (mini) {
 		minigame->AddToViewport();
 		minigame->Init(mini);
+		GetPlayerState<ADinoCharacterState>()->MinigameWidget = minigame;
 		rootWidget->SetVisibility(ESlateVisibility::Collapsed);
 		//GetPlayerState<ADinoCharacterState>()->GetMinigame()->AddToViewport();
 		Client_StopBoneMeter();
+		GetController<ADinoController>()->StartMinigame();
 	}
 }
 
@@ -170,9 +172,10 @@ void ADinoCharacter::Server_OnInteract_Implementation(const float distanceToDigs
 	}
 }
 
-void ADinoCharacter::StartMinigame_Implementation()
-{
 
+void ADinoCharacter::EndMinigame_Implementation()
+{
+	GetController<ADinoController>()->EndMinigame();
 }
 
 void ADinoCharacter::TrackNearestDigsite()

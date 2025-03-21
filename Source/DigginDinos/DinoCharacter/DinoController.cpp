@@ -98,6 +98,18 @@ void ADinoController::OnMouseMove(const struct FInputActionValue& Value)
 	}
 }
 
+void ADinoController::StartMinigame()
+{
+	//swapping the input mapping to the minigame controls
+	InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
+	if (InputSubsystem != nullptr)
+	{
+		InputSubsystem->RemoveMappingContext(InputMappingContext);
+		InputSubsystem->AddMappingContext(MinigameMappingContext, 0);
+	}
+	bShowMouseCursor = true;
+
+}
 
 void ADinoController::EndMinigame()
 {
@@ -112,6 +124,7 @@ void ADinoController::EndMinigame()
 		//making the phone and minimap visible
 		DinoCharacter->rootWidget->SetVisibility(ESlateVisibility::Visible);
 	}
+
 }
 
 void ADinoController::OnXMovement(const FInputActionValue& Value) {
@@ -220,6 +233,7 @@ void ADinoController::OnInteract(const FInputActionValue& Value)
 void ADinoController::OnPhoneToggle(const FInputActionValue& Value)
 {
 	if (DinoCharacter) {
+
 		DinoCharacter->phoneWidget->ToggleState();
 		DinoCharacter->TogglePhoneMesh();
 	}
@@ -229,6 +243,9 @@ void ADinoController::OnMinigameRotate(const FInputActionValue& Value)
 {
 	if (DinoCharacter) {
 		//Cast<ADinoCharacterState>(DinoCharacter->GetPlayerState())->GetMinigame()->RotateShape();
+		if (DinoCharacter->GetPlayerState<ADinoCharacterState>()->MinigameWidget) {
+			DinoCharacter->GetPlayerState<ADinoCharacterState>()->MinigameWidget->RotateShape();
+		}
 	}
 }
 

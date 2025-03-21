@@ -47,4 +47,10 @@ public:
 
 	UPROPERTY(Replicated)
 	class ADigSite* TrackedDigSite;
+
+	UPROPERTY(Replicated)
+	bool IsPhoneOpen;
+
+	UMinigameWidget* MinigameWidget;
+
 };

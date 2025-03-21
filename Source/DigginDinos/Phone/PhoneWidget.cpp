@@ -32,16 +32,17 @@ void UPhoneWidget::SetState(EPhoneState newState)
 			//if there are any apps, set the first apps button to be focused.
 			//this is done to let gamepad users navigate the phone's ui
 			if (Apps.Num() > 0) {
-				if(Apps[0] != NULL)
-				Apps[0]->AppButton->SetFocus();
-				Apps[0]->AppButton->SetKeyboardFocus();
+				if (Apps[0] != NULL) {
+					Apps[0]->AppButton->SetFocus();
+					Apps[0]->AppButton->SetKeyboardFocus();
+				}
 			}
-			//SetKeyboardFocus();
+			SetKeyboardFocus();
 			break;
 		case EPhoneState::Inactive:
 			SetVisibility(ESlateVisibility::Hidden);
 			//returns gamepad focus to the main game screen, so they can't control the phone while it's closed
-			UWidgetBlueprintLibrary::SetFocusToGameViewport();
+			//UWidgetBlueprintLibrary::SetFocusToGameViewport();
 
 			break;
 		default:
