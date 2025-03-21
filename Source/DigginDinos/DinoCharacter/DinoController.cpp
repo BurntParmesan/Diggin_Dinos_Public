@@ -112,7 +112,7 @@ void ADinoController::StartMinigame()
 }
 
 void ADinoController::EndMinigame()
-{
+{ 
 	if (DinoCharacter) {
 		//swapping the input mapping to the dino controls
 		InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());

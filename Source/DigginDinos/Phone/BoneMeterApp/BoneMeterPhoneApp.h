@@ -64,8 +64,10 @@ protected:
 	UPROPERTY()
 	EBoneMeterState boneMeterState;
 	//the players distance to a tracked digsite when they first track it
+	UPROPERTY()
 	FVector characterStartPosition;
 	//the players current distance to a digsite
+	UPROPERTY()
 	float DistanceToNearestSite;
 
 	///<summary>Updates the values relating to the tracked digsite every frame.</summary>
