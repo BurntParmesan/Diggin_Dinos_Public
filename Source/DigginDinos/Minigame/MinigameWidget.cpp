@@ -102,6 +102,15 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 			for (int i = 0; i < HoveredGridButtons.Num(); i++)
 			{
 				HoveredGridButtons[i]->SetVisibility(ESlateVisibility::Hidden);
+
+				//check if we found a coin
+				for (int j = 0; j < CoinGridButtons.Num(); j++)
+				{
+					if (HoveredGridButtons[i] == CoinGridButtons[j])
+					{
+						NumCoinsRevealed++;
+					}
+				}
 			}
 
 			//If the entire artifact is revealed end the minigame
@@ -113,7 +122,7 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 				}
 				else if (i == ArtifactGridButtons.Num() - 1)
 				{
-					EndMinigame();
+					EndMinigame(true);
 				}
 			}
 
@@ -126,7 +135,7 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 			PiecesRemaining--;
 			if (PiecesRemaining == 0)
 			{
-				EndMinigame();
+				EndMinigame(false);
 			}
 		}
 	}
@@ -327,6 +336,8 @@ void UMinigameWidget::GenerateArtifacts(ADigSite* digsite)
 		artifact = ArtifactList::MountainTable[FMath::RandRange(0, ArtifactList::MountainTable.Num() - 1)];
 		break;
 	}
+	
+	ArtifactType = artifact.Type;
 
 	int artifactOffset = FMath::RandRange(0, GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
 	TArray<int> indices;
@@ -367,7 +378,7 @@ void UMinigameWidget::GenerateArtifacts(ADigSite* digsite)
 		//don't add a coin to a location that already has part of an artifact
 		if (button->Visibility == ESlateVisibility::Hidden)
 		{
-			CoinGridButtons.Add(button);
+			CoinGridButtons.Add(Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(index)));
 			button->SetColorAndOpacity(FLinearColor::White);
 			button->SetVisibility(ESlateVisibility::HitTestInvisible);
 
@@ -440,7 +451,7 @@ void UMinigameWidget::ResetHoveredButtons()
 	HoveredGridButtons.Empty();
 }
 
-void UMinigameWidget::EndMinigame()
+void UMinigameWidget::EndMinigame(bool foundArtifact)
 {
 	TArray<APlayerState*> players = GetWorld()->GetGameState()->PlayerArray;
 
@@ -450,6 +461,16 @@ void UMinigameWidget::EndMinigame()
 		ADinoCharacterState* dinoPlayer = Cast<ADinoCharacterState>(player);
 		if (dinoPlayer->GetMinigame() == this)
 		{
+			if (foundArtifact)
+			{
+				dinoPlayer->SaveArtifact(ArtifactType, NumCoinsRevealed);
+			}
+			else if (NumCoinsRevealed > 0)
+			{
+				dinoPlayer->AddMoney(NumCoinsRevealed);
+				dinoPlayer->AsyncSaveGame();
+			}
+
 			Cast<ADinoController>(dinoPlayer->GetPlayerController())->EndMinigame();
 			dinoPlayer->SetMinigame(nullptr);
 		}

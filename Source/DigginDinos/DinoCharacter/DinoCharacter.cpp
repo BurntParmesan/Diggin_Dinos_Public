@@ -17,6 +17,7 @@
 #include "DigSite.h"
 #include "PhoneContainerWidget.h"
 #include "RootUserWidget.h"
+#include "DinoCharacterState.h"
 
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
@@ -64,6 +65,9 @@ void ADinoCharacter::BeginPlay()
 	rootWidget = CreateWidget<URootUserWidget>(GetWorld(), rootWidgetTemplate);
 	phoneWidget =Cast<UPhoneContainerWidget>( rootWidget->GetWidgetFromName("PhoneContainerWidget"));
 	rootWidget->AddToViewport();
+
+	//TODO move loading to start menu
+	Cast<ADinoCharacterState>(GetPlayerState())->LoadGame();
 }
 
 // Called every frame

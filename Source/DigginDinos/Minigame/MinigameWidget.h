@@ -8,6 +8,7 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
+#include "ArtifactList.h"
 #include "MinigameWidget.generated.h"
 
 UENUM(BlueprintType)
@@ -106,7 +107,7 @@ protected:
 	/// <summary>
 	/// Removes the minigame pointer from any ADinoCharacterState that has it and destroys the minigame
 	/// </summary>
-	void EndMinigame();
+	void EndMinigame(bool foundArtifact);
 
 	UMiniGamePieceButtonWidget* ActivePieceButton = nullptr;
 	TMap<EGamePieceType, UMiniGamePieceButtonWidget*> PieceButtons;
@@ -119,4 +120,7 @@ protected:
 	int RotationSteps = 0;
 	int LastAnchorIndex = -1;
 	int PiecesRemaining = 0;
+
+	EArtifactType ArtifactType;
+	int NumCoinsRevealed = 0;
 };

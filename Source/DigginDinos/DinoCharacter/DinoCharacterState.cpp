@@ -8,11 +8,13 @@
 #include "DinoCharacterState.h"
 #include "MinigameWidget.h"
 #include "DinoSaveGame.h"
+#include "Components/Image.h"
+#include "DinoCharacter.h"
+#include "RootUserWidget.h"
 #include "Kismet/GameplayStatics.h"
 
 ADinoCharacterState::ADinoCharacterState()
 {
-
 }
 
 UMinigameWidget* ADinoCharacterState::GetMinigame()
@@ -23,6 +25,41 @@ UMinigameWidget* ADinoCharacterState::GetMinigame()
 void ADinoCharacterState::SetMinigame(UMinigameWidget* minigame)
 {
     Minigame = minigame;
+}
+
+void ADinoCharacterState::SaveArtifact(EArtifactType artifact, int numCoins)
+{
+    if (SaveGame->Artifacts.Contains(artifact) != true)
+    {
+        SaveGame->Artifacts.Add(artifact);
+    }
+    else
+    {
+        AddMoney(ArtifactList::ArtifactList[artifact].CoinValue);
+    }
+
+    AddMoney(numCoins);
+
+    AsyncSaveGame();
+}
+
+void ADinoCharacterState::AddMoney(int money)
+{
+    if (money > 0)
+    {
+        SaveGame->Money += money;
+    }
+}
+
+bool ADinoCharacterState::SubtractMoney(int money)
+{
+    if (SaveGame->Money >= money && money > 0)
+    {
+        SaveGame->Money -= money;
+        return true;
+    }
+
+    return false;
 }
 
 void ADinoCharacterState::LoadGame()
@@ -39,7 +76,23 @@ void ADinoCharacterState::LoadGame()
 
 void ADinoCharacterState::AsyncSaveGame()
 {
+    Cast<ADinoCharacter>(GetOwningController()->GetCharacter())->rootWidget->AutoSaveIcon->SetVisibility(ESlateVisibility::Visible);
 
+    FAsyncSaveGameToSlotDelegate saveDelegate;
+    saveDelegate.BindUObject(this, &ADinoCharacterState::SaveDelegateFunction);
+
+    UGameplayStatics::AsyncSaveGameToSlot(SaveGame, "TestSaveSlot", 0, saveDelegate);
+}
+
+void ADinoCharacterState::SaveDelegateFunction(const FString& SlotName, const int32 UserIndex, bool bSuccess)
+{
+    FTimerHandle timer;
+    GetWorldTimerManager().SetTimer(timer, this, &ADinoCharacterState::HideAutoSaveIcon, 2.0f, false);
+}
+
+void ADinoCharacterState::HideAutoSaveIcon()
+{
+    Cast<ADinoCharacter>(GetOwningController()->GetCharacter())->rootWidget->AutoSaveIcon->SetVisibility(ESlateVisibility::Hidden);
 }
 
 

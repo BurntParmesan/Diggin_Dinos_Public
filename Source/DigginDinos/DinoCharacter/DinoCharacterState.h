@@ -9,6 +9,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerState.h"
+#include "ArtifactList.h"
 #include "DinoCharacterState.generated.h"
 
 
@@ -35,10 +36,20 @@ public:
 	/// <param name="minigame">A UMinigameWidget pointer to store </param>
 	void SetMinigame(UMinigameWidget* minigame);
 
+	void SaveArtifact(EArtifactType artifact, int numCoins = 0);
+
+	void AddMoney(int money);
+	bool SubtractMoney(int money);
+
 	void LoadGame();
 	void AsyncSaveGame();
 
 private:
+	void SaveDelegateFunction(const FString& SlotName, const int32 UserIndex, bool bSuccess);
+	void HideAutoSaveIcon();
+
 	UMinigameWidget* Minigame = nullptr;
+
+	UPROPERTY()
 	UDinoSaveGame* SaveGame = nullptr;
 };
