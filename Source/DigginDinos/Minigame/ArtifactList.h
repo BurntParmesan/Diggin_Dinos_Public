@@ -32,6 +32,7 @@ enum class EArtifactType : uint8
 
 namespace ArtifactList
 {
+
 	class Artifact
 	{
 	public:

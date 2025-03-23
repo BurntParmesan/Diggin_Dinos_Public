@@ -12,7 +12,8 @@
 #include "DiggingGameModeBase.generated.h"
 
 class ADinoCharacter;
-class CDigSiteManager;
+class ADinoController;
+
 
 UCLASS()
 class DIGGINDINOS_API ADiggingGameModeBase : public AGameModeBase
@@ -25,14 +26,9 @@ public:
 	/// </summary>
 	ADiggingGameModeBase();
 
-	UPROPERTY(EditAnyWhere, Category = "Templates")
-	TSubclassOf<ADigSiteManager> DigSiteManagerTemplate;
 
-	/// <summary>
-	/// Returns the digsite manager
-	/// </summary>
-	/// <returns>A reference to the digsite manager</returns>
-	ADigSiteManager* GetDigSiteManager();
+
+
 
 protected:
 	/// <summary>
@@ -40,9 +36,15 @@ protected:
 	/// </summary>
 	virtual void BeginPlay() override;
 
+	virtual void PostLogin(APlayerController* NewPlayer) override;
+
 private:
 
 	UPROPERTY() ADinoCharacter* Character;
+	UPROPERTY()
+	TArray<ADinoController*> PlayerControllerList;
 
-	ADigSiteManager* DigSiteManager;
+public:
+	UPROPERTY()
+	int32 MaxPlayerNum;
 };

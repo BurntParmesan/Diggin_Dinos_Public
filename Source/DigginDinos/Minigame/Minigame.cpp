@@ -1,0 +1,160 @@
+// Copyright Sandcastle games - Created for Algonquin college GAM1528_020
+
+#include "Minigame.h"
+#include "GameConstants.h"
+#include "DigSite.h"
+#include "MinigamePiece.h"
+#include <ArtifactList.h>
+#include "Artifact.h"
+#include <Net/UnrealNetwork.h>
+
+AMinigame::AMinigame()
+{
+    bReplicates = true;
+    bAlwaysRelevant = true;
+}
+
+void AMinigame::Init(ADigSite* digsite)
+{
+    //initialize a map for each piece type
+  //i think this adds one called unknown lmao, I'll fix that eventually
+    for (EGamePieceType Val : TEnumRange<EGamePieceType>())
+    {
+        AMinigamePiece* p =GetWorld()->SpawnActor<AMinigamePiece>(GetActorLocation(), FRotator());
+        p->pieceType = Val;
+        p->Amount = 0;
+        Pieces.Add(p);
+    }
+
+    //Randomize which pieces the player gets for this minigame
+    for (int i = 0; i < GameConstants::NumInitialMiniGamePieces; i++)
+    {
+        int randPiece = FMath::RandRange(1, (int)EGamePieceType::Count -1);
+        Pieces[randPiece]->Amount += 1;
+    }
+
+    PiecesRemaining = GameConstants::NumInitialMiniGamePieces;
+
+    Artifact = GetWorld()->SpawnActor<AArtifact>(GetActorLocation(), FRotator());
+    //get a random artifact from a drop table based on the digsite type
+    switch (digsite->GetDigSiteType())
+    {
+    case EDigSiteType::Jungle:
+        Artifact->Init(ArtifactList::JungleTable[FMath::RandRange(0, ArtifactList::JungleTable.Num() - 1)]);
+        break;
+    case EDigSiteType::Beach:
+        Artifact->Init(ArtifactList::BeachTable[FMath::RandRange(0, ArtifactList::BeachTable.Num() - 1)]);
+        break;
+    case EDigSiteType::Field:
+        Artifact->Init(ArtifactList::FieldTable[FMath::RandRange(0, ArtifactList::FieldTable.Num() - 1)]);
+        break;
+    case EDigSiteType::Mountain:
+        Artifact->Init(ArtifactList::MountainTable[FMath::RandRange(0, ArtifactList::MountainTable.Num() - 1)]);
+        break;
+    }
+
+    //continue here after figuring out artifact structure
+    int artifactOffset = FMath::RandRange(0, GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
+    //use the relative coordinates from the selected artifact and the random offset to place the artifact on the grid
+    for (int i = 0; i < Artifact->RelativeCoords.Num(); i++)
+    {
+        int index = Artifact->RelativeCoords[i].Y * GameConstants::NumMiniGameColumns + Artifact->RelativeCoords[i].X;
+        ArtifactIndices.Add(index + artifactOffset);
+    }
+
+    CheckIndiciesAreOnGrid(ArtifactIndices, artifactOffset);
+
+    //add a random number of coins to the grid
+    //needs to account for artifacts
+    int numCoins = FMath::RandRange(0, GameConstants::MaxCoinsPerMinigame);
+    {
+        for (int i = 0; i < numCoins; i++)
+        {
+            int index = 0;
+            do {
+                index = FMath::RandRange(0, GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
+            } while (CoinIndices.Find(index) != INDEX_NONE || ArtifactIndices.Find(index) != INDEX_NONE);
+
+            CoinIndices.Add(index);
+        }
+    }
+}
+
+
+
+
+void AMinigame::CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor)
+{
+    indices.Sort();
+
+    //Check if shape loops horizontally
+    for (int i = 0; i < indices.Num() - 1; i++)
+    {
+        //Get x coordinate of a pair of indicies
+        int x1 = indices[i] % GameConstants::NumMiniGameColumns;
+        int x2 = indices[i + 1] % GameConstants::NumMiniGameColumns;
+
+        //Flip x values if negative
+        if (x1 < 0)
+            x1 += GameConstants::NumMiniGameColumns - 1;
+
+        if (x2 < 0)
+            x2 += GameConstants::NumMiniGameColumns - 1;
+
+        //if the x coordinates are too far apart they must be looping around the edge of the grid so we move them back onto the grid
+        if (abs(x1 - x2) > 2)
+        {
+            //use the anchor's x position to determine which way to move the shape 
+            int mouseX = anchor % GameConstants::NumMiniGameColumns;
+            if (mouseX > GameConstants::NumMiniGameColumns / 2)
+            {
+                for (int j = 0; j < indices.Num(); j++)
+                {
+                    indices[j]--;
+                }
+            }
+            else
+            {
+                for (int j = 0; j < indices.Num(); j++)
+                {
+                    indices[j]++;
+                }
+            }
+            i = -1;
+        }
+    }
+
+    //Check if indicies are too high or low
+    //if the indicies are outside the range of the array move them 
+    //only works because we sorted the array at the top of the function
+    while (indices[0] < 0)
+    {
+        for (int i = 0; i < indices.Num(); i++)
+        {
+            indices[i] += GameConstants::NumMiniGameColumns;
+        }
+    }
+
+    while (indices[indices.Num() - 1] > GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows - 1)
+    {
+        for (int i = 0; i < indices.Num(); i++)
+        {
+            indices[i] -= GameConstants::NumMiniGameColumns;
+        }
+    }
+}
+
+void AMinigame::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+    // Call the Super
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+    // Add properties to replicated for the derived class
+    DOREPLIFETIME(AMinigame, Pieces);
+    DOREPLIFETIME(AMinigame, PiecesRemaining);
+    DOREPLIFETIME(AMinigame, CoinIndices);
+    DOREPLIFETIME(AMinigame, ArtifactIndices);
+    DOREPLIFETIME(AMinigame, Artifact);
+}
+
+

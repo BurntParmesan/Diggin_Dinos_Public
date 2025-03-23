@@ -47,15 +47,19 @@ public:
 
 	/// <summary>
 	/// Resets the digsites state, making it hidden again
+	/// MUST be called from server side.
 	/// </summary>
-	UFUNCTION()
 	void ResetDigSite();
-
+	UFUNCTION(Server, Reliable)
+	void Server_ResetDigSite();
 	/// <summary>
-	/// Reveals the digsite, making it visible and letting the player interact with it.
+	/// Reveals the digsite, making it visible and letting the player interact with it. 
+	/// MUST be called from server side.
 	/// </summary>
-	UFUNCTION()
 	void RevealDigSite();
+
+	UFUNCTION(Server, Reliable)
+	void Server_RevealDigSite();
 
 	/// <summary>
 	/// sets the visibility of the digsite. Overridden by OverrideIsVisible if true.
@@ -63,12 +67,15 @@ public:
 	/// </summary>
 	/// <param name="isVisible">Wether or not the digsite should be visible or not</param>
 	void SetVisibility(bool isVisible);
-
+	UFUNCTION()
+	void OnRep_SetVisibility();
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 	// for debugging purposes, ensures the digsite is always visible in the world
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
 	bool OverrideIsVisible;
 
 	//if the digsite has been revealed by the player or not, must be true for the player to interact
+	UPROPERTY(ReplicatedUsing = OnRep_SetVisibility)
 	bool revealed;
 
 };

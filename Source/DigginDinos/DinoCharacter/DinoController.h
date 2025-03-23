@@ -24,6 +24,7 @@ public:
 protected:
 	virtual void BeginPlay() override;
 	virtual void OnPossess(APawn* aPawn) override;
+	virtual void AcknowledgePossession(APawn* aPawn) override;
 	virtual void OnUnPossess() override;
 	virtual void SetupInputComponent() override;
 
@@ -75,9 +76,9 @@ public:
 	//Options
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Options")
 	bool InvertLookY;
-	/// <summary>
-	/// switches the inputmappingcontext from the dino controls to the minigame controls
-	/// </summary>
+	///// <summary>
+	///// switches the inputmappingcontext from the dino controls to the minigame controls
+	///// </summary>
 	void StartMinigame();
 	/// <summary>
 /// switches the inputmappingcontext from the minigame controls to the dino controls
@@ -108,6 +109,7 @@ protected:
 	/// </summary>
 	/// <param name="Value">FInputActionValue representing the input</param>
 	void OnJumpReleased(const struct FInputActionValue& Value);
+
 	/// <summary>
 	/// triggers when the sprint button is pressed. Makes the player sprint
 	/// </summary>

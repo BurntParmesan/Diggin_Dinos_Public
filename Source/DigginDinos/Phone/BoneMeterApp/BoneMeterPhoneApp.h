@@ -43,32 +43,31 @@ public:
 	float NeedleMaxAngle;
 
 	///<summary>Starts the bone meter's search feature.</summary>
-	UFUNCTION()
+	UFUNCTION(Client, Reliable)
 	void OnStart();
 
 	///<summary>Stops the bone meter's search feature.</summary>
-	UFUNCTION()
+	UFUNCTION(Client, Reliable)
 	void OnStop();
 
 	///<summary>Returns the digsite currently tracked by the Bone meter.</summary>
-	///<returns>returns a ADigSite* of the nearest DigSite</returns>
-	UFUNCTION()
-	ADigSite* GetNearestDigSite() { return NearestDigSite; };
-
 	///<summary>Returns the player's distance to the digsite currently tracked by the Bone meter.</summary>
 	///<returns>returns a float representing the players distance to the tracked digsite</returns>
 	UFUNCTION()
 	float GetDistanceToNearestDigSite() { return DistanceToNearestSite; };
+	
+	UFUNCTION()
+	class ADigSite* GetTrackedDigSite();
 protected:
 	UPROPERTY()
 	UCollapsedBoneMeterWidget* collapsedMeter;
 	UPROPERTY()
 	EBoneMeterState boneMeterState;
 	//the players distance to a tracked digsite when they first track it
-	float characterStartDistance;
-	//the tracked digsite
-	ADigSite* NearestDigSite;
+	UPROPERTY()
+	FVector characterStartPosition;
 	//the players current distance to a digsite
+	UPROPERTY()
 	float DistanceToNearestSite;
 
 	///<summary>Updates the values relating to the tracked digsite every frame.</summary>

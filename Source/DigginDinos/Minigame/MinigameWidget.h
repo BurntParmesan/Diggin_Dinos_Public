@@ -9,19 +9,9 @@
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "ArtifactList.h"
+#include <Minigame.h>
 #include "MinigameWidget.generated.h"
 
-UENUM(BlueprintType)
-enum class EGamePieceType : uint8
-{
-	Unknown			UMETA(DisplayName = "Unknown"),
-	Square			UMETA(DisplayName = "Square"),
-	BigCorner		UMETA(DisplayName = "BigCorner"),
-	SmallCorner		UMETA(DisplayName = "SmallCorner"),
-	Line			UMETA(DisplayName = "Line"),
-	L				UMETA(DisplayName = "L"),
-	T				UMETA(DisplayName = "T")
-};
 
 class UGridPanel;
 class UUniformGridPanel;
@@ -29,14 +19,15 @@ class UButtonUserWidget;
 class UMiniGamePieceButtonWidget;
 class UMiniGameGridButtonWidget;
 class ADigSite;
-
 UCLASS()
 class DIGGINDINOS_API UMinigameWidget : public UUserWidget
 {
 	GENERATED_BODY()
 public:
 	virtual void NativeConstruct() override;
-	
+	UFUNCTION()
+	void Init(AMinigame* minigameData);
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UGridPanel> GridPanel;
 
@@ -76,7 +67,7 @@ public:
 	/// Only used to pass in the digsite when a minigame is initialized.
 	/// </summary>
 	/// <param name="digsite">determines the drop table of the artifact</param>
-	void GenerateArtifacts(ADigSite* digsite);
+	//void GenerateArtifacts(ADigSite* digsite);
 
 protected:
 
@@ -86,12 +77,12 @@ protected:
 	/// <param name="anchorIndex"> the grid location to place the shape</param>
 	void FindHoveredGridButtons(int anchorIndex);
 
-	/// <summary>
-	/// confirms that the given indices are valid and not looping horizontally
-	/// </summary>
-	/// <param name="indices"> A TArray of ints containing the indices to be checked. Will be edited if the indices are invalid </param>
-	/// <param name="anchor"> The anchor position of the shape</param>
-	void CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor);
+	///// <summary>
+	///// confirms that the given indices are valid and not looping horizontally
+	///// </summary>
+	///// <param name="indices"> A TArray of ints containing the indices to be checked. Will be edited if the indices are invalid </param>
+	///// <param name="anchor"> The anchor position of the shape</param>
+	//void CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor);
 
 	/// <summary>
 	/// Populates the given array with the pre-rotated relative coordinates of the current active shape
@@ -119,7 +110,9 @@ protected:
 
 	int RotationSteps = 0;
 	int LastAnchorIndex = -1;
-	int PiecesRemaining = 0;
+	//int PiecesRemaining = 0;
+
+	AMinigame* minigameData;
 
 	EArtifactType ArtifactType;
 	int NumCoinsRevealed = 0;

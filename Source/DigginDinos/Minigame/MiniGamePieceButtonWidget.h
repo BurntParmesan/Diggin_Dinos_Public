@@ -8,6 +8,7 @@
 
 #include "CoreMinimal.h"
 #include "MiniGameGridButtonWidget.h"
+#include <Minigame.h>
 #include "MinigameWidget.h"
 #include "MiniGamePieceButtonWidget.generated.h"
 
@@ -15,7 +16,7 @@
  * 
  */
 class UTextBlock;
-
+class AMinigamePiece;
 UCLASS()
 class DIGGINDINOS_API UMiniGamePieceButtonWidget : public UMiniGameGridButtonWidget
 {
@@ -27,7 +28,7 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UTextBlock> PieceCountText;
-
+	void SetPieceData(AMinigamePiece* data);
 	void SetPieceCount(int count);
 	int GetPieceCount();
 
@@ -36,5 +37,5 @@ protected:
 	void OnUnhovered() override;
 
 private:
-	int PieceCount;
+	 AMinigamePiece* PieceData;
 };

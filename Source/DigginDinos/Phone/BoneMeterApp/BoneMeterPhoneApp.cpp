@@ -20,6 +20,7 @@
 #include "PhoneContainerWidget.h"
 #include "GameConstants.h"
 #include "Components/CapsuleComponent.h"
+#include <DinoCharacterState.h>
 
 void UBoneMeterPhoneApp::Init()
 {
@@ -31,28 +32,28 @@ void UBoneMeterPhoneApp::Init()
 
 }
 
-void UBoneMeterPhoneApp::OnStart()
+void UBoneMeterPhoneApp::OnStart_Implementation()
 {
 	if (boneMeterState != EBoneMeterState::Active) {
 		boneMeterState = EBoneMeterState::Active;
-		//getting the nearest digsite
-		ADiggingGameModeBase* gamemode = Cast<ADiggingGameModeBase>(character->GetWorld()->GetAuthGameMode());
-			NearestDigSite = gamemode->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(character);
+		//telling the character to track a new digsite
+		character->TrackNearestDigsite();
 			//calculating the distance to that digsite
-			characterStartDistance = character->GetDistanceTo(NearestDigSite);
+			characterStartPosition = character->GetActorLocation();
+			characterStartPosition.Z -= character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 			//making the collapsed meter visible
 			collapsedMeter->SetVisibility(ESlateVisibility::Visible);
-			
 	}
 }
 
-void UBoneMeterPhoneApp::OnStop()
+void UBoneMeterPhoneApp::OnStop_Implementation()
 {
 	if (boneMeterState != EBoneMeterState::Inactive) {
 		boneMeterState = EBoneMeterState::Inactive;
 		//clearing tracked digsite and related values
-		NearestDigSite = nullptr;
-		characterStartDistance = 0.0f;
+		//NearestDigSite = nullptr;
+		character->ClearTrackedDigsite();
+		characterStartPosition = FVector::Zero();
 		//resetting the ui
 		UBoneMeterPhoneAppWidget* contents = Cast<UBoneMeterPhoneAppWidget>(AppContents);
 		contents->SetNeedle(NeedleMinAngle);
@@ -62,21 +63,28 @@ void UBoneMeterPhoneApp::OnStop()
 	}
 }
 
+ADigSite* UBoneMeterPhoneApp::GetTrackedDigSite()
+{
+	return character->GetPlayerState<ADinoCharacterState>()->TrackedDigSite;
+}
+
 void UBoneMeterPhoneApp::Tick(float delta)
 {
 	//if the meter is active and there is a digsite to track
-	if (boneMeterState == EBoneMeterState::Active && NearestDigSite != nullptr) {
+	if (boneMeterState == EBoneMeterState::Active && GetTrackedDigSite() != nullptr) {
 		//tracking the location of the digsite based on the players distance
 		//the location used for the player is moved to the ground, since the digsites are in the ground.
 		FVector characterFootPosition = character->GetActorLocation();
 		characterFootPosition.Z -= character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-		DistanceToNearestSite = FVector::Distance(characterFootPosition,NearestDigSite->GetActorLocation());
+		DistanceToNearestSite = FVector::Distance(characterFootPosition, GetTrackedDigSite()->GetActorLocation());
 		//if the player is within the interact distance, reveal the digsite
-		if (DistanceToNearestSite <= GameConstants::DigSiteInteractDistance && !NearestDigSite->revealed) {
-			NearestDigSite->RevealDigSite();
+		if (DistanceToNearestSite <= GameConstants::DigSiteInteractDistance && !GetTrackedDigSite()->revealed) {
+			character->RevealTrackedDigsite();
 		}
 		//update the needle on both meters
-		float distPerc = DistanceToNearestSite / characterStartDistance;
+		float distPerc = DistanceToNearestSite / FVector::Distance(characterStartPosition, GetTrackedDigSite()->GetActorLocation());
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("distance to site: %f characterstart %f DISTPERC %f"), DistanceToNearestSite, characterStartPosition, distPerc));
+
 		float needleAngle = UKismetMathLibrary::Clamp(UKismetMathLibrary::Lerp(NeedleMaxAngle, NeedleMinAngle, distPerc), NeedleMinAngle, NeedleMaxAngle);
 		UBoneMeterPhoneAppWidget* contents = Cast<UBoneMeterPhoneAppWidget>(AppContents);
 		contents->SetNeedle(needleAngle);

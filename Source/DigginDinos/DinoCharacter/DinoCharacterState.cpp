@@ -7,6 +7,11 @@
 
 #include "DinoCharacterState.h"
 #include "MinigameWidget.h"
+
+#include "Engine/World.h"
+#include "DiggingGameStateBase.h"
+#include <Net/UnrealNetwork.h>
+#include "Minigame.h"
 #include "DinoSaveGame.h"
 #include "Components/Image.h"
 #include "DinoCharacter.h"
@@ -15,16 +20,20 @@
 
 ADinoCharacterState::ADinoCharacterState()
 {
+	bReplicates = true;
+	IsPhoneOpen = false;
 }
 
-UMinigameWidget* ADinoCharacterState::GetMinigame()
+AMinigame* ADinoCharacterState::GetMinigame()
 {
     return Minigame;
 }
 
-void ADinoCharacterState::SetMinigame(UMinigameWidget* minigame)
+void ADinoCharacterState::SetMinigame(AMinigame* minigame)
 {
+	
     Minigame = minigame;
+
 }
 
 void ADinoCharacterState::SaveArtifact(EArtifactType artifact, int numCoins)
@@ -96,3 +105,16 @@ void ADinoCharacterState::HideAutoSaveIcon()
 }
 
 
+
+void ADinoCharacterState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+
+	// Call the Super
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	// Add properties to replicated for the derived class
+	DOREPLIFETIME(ADinoCharacterState, PlayerName);
+	DOREPLIFETIME(ADinoCharacterState, TrackedDigSite);
+	DOREPLIFETIME(ADinoCharacterState, Minigame);
+	DOREPLIFETIME(ADinoCharacterState, IsPhoneOpen);
+}

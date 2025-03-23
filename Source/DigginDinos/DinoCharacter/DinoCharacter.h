@@ -40,13 +40,24 @@ public:
 
 	class UBoneMeterPhoneApp* boneMeterApp;
 	class UClosetPhoneApp* closetApp;
+	UPROPERTY(EditAnywhere)
+	class UWidgetComponent* NamePlate;
 
-	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"),Replicated)
 	TObjectPtr<UMeshComponent> DinoMesh;
 
 	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UMeshComponent> PhoneMesh;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Templates")
+	TSubclassOf<UUserWidget> MinigameWidgetTemplate;
+
+	////this is added as it's cheaper to replicate instead of the entire phone, maybe, idk
+	//UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"), ReplicatedUsing = OnRep_PhoneVisibilityUpdate)
+	//bool IsPhoneOpen;
+
+	UFUNCTION()
+	void OnRep_PhoneVisibilityUpdate();
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
@@ -64,4 +75,57 @@ public:
 	UFUNCTION()
 	void TogglePhoneMesh();
 
+	UFUNCTION(Server, Reliable)
+	void Server_TogglePhoneMesh();
+
+	UFUNCTION()
+	void SetSprintState(bool isSprinting);
+
+	UFUNCTION(Server, Reliable)
+	void Server_SetSprintState(bool isSprinting);
+
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+	void OnInteract();
+
+	UFUNCTION(Server, Reliable)
+	void Server_OnInteract(const float distanceToDigsite);
+
+	UFUNCTION(Client, Reliable)
+	void EndMinigame();
+
+	 void TrackNearestDigsite();
+
+	 //I really don't know if these should be here, someone please review.
+	 //idk how else to do networking n stuff
+	 //the digsites are owned by the gamestate, so you need to be on the server side to mess with them i think?
+
+	UFUNCTION(Server, Reliable)
+	void Server_TrackNearestDigsite();
+
+	void ClearTrackedDigsite();
+
+	UFUNCTION(Server, Reliable)
+	void Server_ClearTrackedDigsite();
+
+	void RevealTrackedDigsite();
+
+	UFUNCTION(Server, Reliable)
+	void Server_RevealTrackedDigsite();
+
+	//the bone meter isn't replicated, so you need to go back to the client side to mess with it.
+	UFUNCTION(Client, Reliable)
+	void Client_StopBoneMeter();
+
+	UFUNCTION(Server, Reliable)
+	void Server_SetDinoModel(UStaticMesh* newMesh);
+
+	UFUNCTION(NetMulticast, Reliable)
+	void MC_SetDinoModel(UStaticMesh* newMesh);
+
+	UFUNCTION(Server, Reliable)
+	void Server_SetDinoMesh(UMaterial* newMat);
+
+	UFUNCTION(NetMulticast, Reliable)
+	void MC_SetDinoMesh(UMaterial* newMat);
 };

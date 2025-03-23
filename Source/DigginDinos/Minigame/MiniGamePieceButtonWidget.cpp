@@ -8,18 +8,25 @@
 #include "MiniGamePieceButtonWidget.h"
 #include "GameConstants.h"
 #include "Components/TextBlock.h"
+#include "MinigamePiece.h"
 
 
+void UMiniGamePieceButtonWidget::SetPieceData(AMinigamePiece* data)
+{
+    PieceData = data;
+    ActivePiece = PieceData->pieceType;
+    SetPieceCount(PieceData->Amount);
+}
 
 void UMiniGamePieceButtonWidget::SetPieceCount(int count)
 {
-    PieceCount = count;
-    PieceCountText->SetText(FText::FromString(FString::FromInt(PieceCount)));
+    PieceData->Amount = count;
+    PieceCountText->SetText(FText::FromString(FString::FromInt(PieceData->Amount)));
 }
 
 int UMiniGamePieceButtonWidget::GetPieceCount()
 {
-    return PieceCount;
+    return PieceData->Amount;
 }
 
 void UMiniGamePieceButtonWidget::OnHovered()

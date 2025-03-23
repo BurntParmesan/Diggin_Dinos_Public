@@ -27,7 +27,7 @@ void UPhoneContainerWidget::ToggleState()
 	if (PhoneWidget->GetVisibility() == ESlateVisibility::Visible) {
 		CollapsedBoneMeterOverlay->SetVisibility(ESlateVisibility::Hidden);
 		PhoneToggleButton->SetVisibility(ESlateVisibility::Hidden);
-		SetKeyboardFocus();
+		//SetKeyboardFocus();
 	}
 	else {
 		CollapsedBoneMeterOverlay->SetVisibility(ESlateVisibility::Visible);

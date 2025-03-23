@@ -16,6 +16,7 @@
 class UMinigameWidget;
 class UDinoSaveGame;
 
+class AMinigame;
 UCLASS()
 class DIGGINDINOS_API ADinoCharacterState : public APlayerState
 {
@@ -24,18 +25,18 @@ class DIGGINDINOS_API ADinoCharacterState : public APlayerState
 
 public:
 	ADinoCharacterState();
+
 	/// <summary>
 	/// Returns the current minigame
 	/// </summary>
 	/// <returns>A UMinigamewidget pointer to the current minigame</returns>
-	UMinigameWidget* GetMinigame();
+	AMinigame* GetMinigame();
 
 	/// <summary>
 	/// sets the current minigame
 	/// </summary>
 	/// <param name="minigame">A UMinigameWidget pointer to store </param>
-	void SetMinigame(UMinigameWidget* minigame);
-
+	void SetMinigame(AMinigame* minigame);
 	void SaveArtifact(EArtifactType artifact, int numCoins = 0);
 
 	void AddMoney(int money);
@@ -44,12 +45,32 @@ public:
 	void LoadGame();
 	void AsyncSaveGame();
 
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
 private:
 	void SaveDelegateFunction(const FString& SlotName, const int32 UserIndex, bool bSuccess);
 	void HideAutoSaveIcon();
 
 	UMinigameWidget* Minigame = nullptr;
 
+	UPROPERTY(Replicated)
+	AMinigame* Minigame;
+
 	UPROPERTY()
 	UDinoSaveGame* SaveGame = nullptr;
+
+public:
+	UPROPERTY(Replicated)
+	FString PlayerName;
+
+	UPROPERTY(Replicated)
+	class ADigSite* TrackedDigSite;
+
+	UPROPERTY(Replicated)
+	bool IsPhoneOpen;
+
+	UMinigameWidget* MinigameWidget;
+
+
+
 };

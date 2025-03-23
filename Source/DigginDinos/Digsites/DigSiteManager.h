@@ -25,7 +25,7 @@ public:
 	/// </summary>
 	/// <param name="DigSite"> The digsite that was interacted with to start the minigame</param>
 	/// <param name="Player"> The player that started the minigame</param>
-	void StartMiniGame(ADigSite* DigSite, ADinoCharacter* Player);
+	class AMinigame* GetMinigame(ADigSite* DigSite, ADinoCharacter* Player);
 
 	/// <param name="Player"></param>
 	/// <returns>The nearest digsite to the player that is farther than GameConstants::DigSiteMinDetectionDistance</returns>

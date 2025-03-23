@@ -17,14 +17,22 @@
 #include "DigSite.h"
 #include "PhoneContainerWidget.h"
 #include "RootUserWidget.h"
-#include "DinoCharacterState.h"
+#include "Components/WidgetComponent.h"
+#include <Net/UnrealNetwork.h>
+#include "BoneMeterPhoneApp.h"
+#include <DiggingGameModeBase.h>
+#include <GameConstants.h>
+#include "MinigameWidget.h"
+#include <DinoCharacterState.h>
+#include <DiggingGameStateBase.h>
+#include "DinoController.h"
 
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
 	SpringArm(nullptr)
 {
- 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	SetRootComponent(GetCapsuleComponent());
 
@@ -54,6 +62,18 @@ ADinoCharacter::ADinoCharacter() :
 	//setting up phone model
 	PhoneMesh = CreateDefaultSubobject<UStaticMeshComponent>("Phone Mesh");
 	PhoneMesh->SetupAttachment(DinoMesh, FName("PhoneSocket"));
+
+	NamePlate = CreateDefaultSubobject<UWidgetComponent>("Name Plate");
+	NamePlate->SetupAttachment(RootComponent);
+
+	//I think these are true by default but just to be sure
+	bReplicates = true;
+	SetReplicateMovement(true);
+}
+
+void ADinoCharacter::OnRep_PhoneVisibilityUpdate()
+{
+		PhoneMesh->SetVisibility(GetPlayerState<ADinoCharacterState>()->IsPhoneOpen);
 }
 
 // Called when the game starts or when spawned
@@ -86,6 +106,137 @@ void ADinoCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 void ADinoCharacter::TogglePhoneMesh()
 {
-	PhoneMesh->ToggleVisibility();
+	Server_TogglePhoneMesh();
 }
+
+void ADinoCharacter::Server_TogglePhoneMesh_Implementation()
+{
+	GetPlayerState<ADinoCharacterState>()->IsPhoneOpen = !GetPlayerState<ADinoCharacterState>()->IsPhoneOpen;
+	PhoneMesh->SetVisibility(GetPlayerState<ADinoCharacterState>()->IsPhoneOpen);
+
+}
+
+void ADinoCharacter::SetSprintState(bool isSprinting)
+{
+	Server_SetSprintState(isSprinting);
+}
+
+void ADinoCharacter::Server_SetSprintState_Implementation(bool isSprinting)
+{
+	if (isSprinting) {
+		GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxRunSpeed;
+	}
+	else {
+		GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxWalkSpeed;
+	}
+}
+
+void ADinoCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	// Call the Super
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	// Add properties to replicated for the derived class
+	DOREPLIFETIME(ADinoCharacter, DinoMesh);
+}
+
+void ADinoCharacter::OnInteract()
+{
+	//go to server side, here you'll get the minigame data and pass to state, which will replicate back here
+	Server_OnInteract(boneMeterApp->GetDistanceToNearestDigSite());
+	//now that you have it, call start minigame to create the widget
+	UMinigameWidget* minigame = CreateWidget<UMinigameWidget>(GetWorld(), MinigameWidgetTemplate);
+	auto* mini = GetPlayerState<ADinoCharacterState>()->GetMinigame();
+	if (mini) {
+		minigame->AddToViewport();
+		minigame->Init(mini);
+		GetPlayerState<ADinoCharacterState>()->MinigameWidget = minigame;
+		rootWidget->SetVisibility(ESlateVisibility::Collapsed);
+		//GetPlayerState<ADinoCharacterState>()->GetMinigame()->AddToViewport();
+		Client_StopBoneMeter();
+		GetController<ADinoController>()->StartMinigame();
+	}
+}
+
+void ADinoCharacter::Server_OnInteract_Implementation(const float distanceToDigsite)
+{
+	ADigSite* TrackedSite = Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite;
+	if (TrackedSite != nullptr && distanceToDigsite <= GameConstants::DigSiteInteractDistance)
+	{
+		ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
+		AMinigame* minigame = GetWorld()->SpawnActor<AMinigame>(TrackedSite->GetActorLocation(), FRotator());
+		minigame->SetOwner(this);
+		minigame->Init(TrackedSite);
+		//AMinigame* mini = gameState->GetDigSiteManager()->GetMinigame(TrackedSite, this);
+		GetPlayerState<ADinoCharacterState>()->SetMinigame(minigame);
+		if (GetPlayerState<ADinoCharacterState>()->GetMinigame() != nullptr) {
+			//StartMinigame();
+		}
+	}
+}
+
+
+void ADinoCharacter::EndMinigame_Implementation()
+{
+	GetController<ADinoController>()->EndMinigame();
+}
+
+void ADinoCharacter::TrackNearestDigsite()
+{
+	 Server_TrackNearestDigsite();
+}
+void ADinoCharacter::Server_TrackNearestDigsite_Implementation()
+{
+	ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
+	Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite = gameState->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(this);
+}
+void ADinoCharacter::ClearTrackedDigsite()
+{
+	Server_ClearTrackedDigsite();
+}
+
+void ADinoCharacter::RevealTrackedDigsite()
+{
+	Server_RevealTrackedDigsite();
+}
+
+void ADinoCharacter::Server_SetDinoMesh_Implementation(UMaterial* newMat)
+{
+	MC_SetDinoMesh(newMat);
+}
+
+void ADinoCharacter::MC_SetDinoMesh_Implementation(UMaterial* newMat)
+{
+	GetComponentByClass<UStaticMeshComponent>()->SetMaterial(0, newMat);
+
+}
+
+void ADinoCharacter::Server_SetDinoModel_Implementation(UStaticMesh* newMesh)
+{
+	MC_SetDinoModel(newMesh);
+}
+
+void ADinoCharacter::MC_SetDinoModel_Implementation(UStaticMesh* newMesh)
+{
+	GetComponentByClass<UStaticMeshComponent>()->SetStaticMesh(newMesh);
+}
+
+void ADinoCharacter::Server_RevealTrackedDigsite_Implementation()
+{
+	if (GetPlayerState<ADinoCharacterState>()->TrackedDigSite) {
+		GetPlayerState<ADinoCharacterState>()->TrackedDigSite->Server_RevealDigSite();
+	}
+}
+
+void ADinoCharacter::Server_ClearTrackedDigsite_Implementation()
+{
+	Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite = nullptr;
+}
+
+void ADinoCharacter::Client_StopBoneMeter_Implementation()
+{
+	boneMeterApp->OnStop();
+}
+
+
 
