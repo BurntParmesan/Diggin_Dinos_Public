@@ -34,11 +34,14 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Phone")
 	TSubclassOf<class URootUserWidget> rootWidgetTemplate;
-
+	UPROPERTY()
 	class URootUserWidget* rootWidget;
+	UPROPERTY()
 	class UPhoneContainerWidget* phoneWidget;
 
+	UPROPERTY()
 	class UBoneMeterPhoneApp* boneMeterApp;
+	UPROPERTY()
 	class UClosetPhoneApp* closetApp;
 	UPROPERTY(EditAnywhere)
 	class UWidgetComponent* NamePlate;
@@ -85,6 +88,7 @@ public:
 	void Server_SetSprintState(bool isSprinting);
 
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+	UFUNCTION(Client, Reliable)
 
 	void OnInteract();
 
@@ -128,4 +132,7 @@ public:
 
 	UFUNCTION(NetMulticast, Reliable)
 	void MC_SetDinoMesh(UMaterial* newMat);
+
+	UFUNCTION(NetMulticast, Reliable)
+	void MC_SetNameplateText(const FString& newName);
 };

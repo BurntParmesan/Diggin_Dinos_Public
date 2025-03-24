@@ -11,6 +11,7 @@
 #include "DiggingGameStateBase.h"
 #include <Net/UnrealNetwork.h>
 #include "Minigame.h"
+#include "DinoCharacter.h"
 
 ADinoCharacterState::ADinoCharacterState()
 {
@@ -28,6 +29,11 @@ void ADinoCharacterState::SetMinigame(AMinigame* minigame)
 	
     Minigame = minigame;
 
+}
+
+void ADinoCharacterState::OnRepSetPlayerName()
+{
+	Cast<ADinoCharacter>(GetPlayerController()->GetCharacter())->MC_SetNameplateText(PlayerName);
 }
 
 void ADinoCharacterState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const

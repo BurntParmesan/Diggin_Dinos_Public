@@ -11,7 +11,6 @@
 #include "GameFramework/PlayerState.h"
 #include "DinoCharacterState.generated.h"
 
-
 class UMinigameWidget;
 class AMinigame;
 UCLASS()
@@ -34,6 +33,8 @@ public:
 	/// </summary>
 	/// <param name="minigame">A UMinigameWidget pointer to store </param>
 	void SetMinigame(AMinigame* minigame);
+	UFUNCTION()
+	void OnRepSetPlayerName();
 
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
@@ -42,8 +43,8 @@ private:
 	AMinigame* Minigame;
 
 public:
-	UPROPERTY(Replicated)
-	FString PlayerName;
+	UPROPERTY(ReplicatedUsing = OnRepSetPlayerName)
+	FString PlayerName = "TEST";
 
 	UPROPERTY(Replicated)
 	class ADigSite* TrackedDigSite;

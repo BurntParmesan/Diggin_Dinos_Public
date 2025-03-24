@@ -20,12 +20,12 @@ public:
 	/// constructor for the Dino Controller.
 	/// </summary>
 	ADinoController();
-
-protected:
-	virtual void BeginPlay() override;
 	virtual void OnPossess(APawn* aPawn) override;
 	virtual void AcknowledgePossession(APawn* aPawn) override;
 	virtual void OnUnPossess() override;
+protected:
+	virtual void BeginPlay() override;
+
 	virtual void SetupInputComponent() override;
 
 public:

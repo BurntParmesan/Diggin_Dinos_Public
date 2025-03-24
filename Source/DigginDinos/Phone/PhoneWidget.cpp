@@ -14,8 +14,7 @@
 #include "DinoCharacter.h"
 #include "Components/Button.h"
 #include <Blueprint/WidgetBlueprintLibrary.h>
-
-
+#include "Engine/GameInstance.h"
 
 void UPhoneWidget::SetState(EPhoneState newState)
 {
@@ -75,7 +74,7 @@ void UPhoneWidget::Init()
 		//creating the app
 		auto app = NewObject<UPhoneApp>(this, AppTemplates[i]);
 		app->phone = this;
-		app->character = Cast<ADinoCharacter>(GetPlayerContext().GetPlayerController()->GetCharacter());
+		app->character = Cast<ADinoCharacter>(GetGameInstance()->GetFirstLocalPlayerController()->GetCharacter());
 		Apps.Push(app);
 		//creating the app button
 		app->AppButton = CreateWidget<UPhoneAppButtonWidget>(this, app->AppButtonTemplate);

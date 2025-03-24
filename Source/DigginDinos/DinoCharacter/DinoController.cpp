@@ -58,18 +58,23 @@ void ADinoController::BeginPlay()
 
 void ADinoController::OnPossess(APawn* aPawn)
 {
+	UE_LOG(LogTemp, Warning, TEXT("Dino posessed"));
 	Super::OnPossess(aPawn);
 	//DinoCharacter = Cast<ADinoCharacter>(aPawn);
 }
 
 void ADinoController::AcknowledgePossession(APawn* aPawn)
 {
+	UE_LOG(LogTemp, Warning, TEXT("Dino AcknowledgePossession"));
+
 	Super::AcknowledgePossession(aPawn);
 	DinoCharacter = Cast<ADinoCharacter>(aPawn);
 }
 
 void ADinoController::OnUnPossess()
 {
+	UE_LOG(LogTemp, Warning, TEXT("Dino OnUnPossess"));
+
 	Super::OnUnPossess();
 	DinoCharacter = nullptr;
 }
