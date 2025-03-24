@@ -17,7 +17,7 @@ class DIGGINDINOS_API UDiggingGameInstance : public UGameInstance
 public:
 	void Init();
 	void HostGame();
-	void FindGames(class UserverSelectionWidget* UserWidget);
+	void FindGames(class UServerSelectionWidget* UserWidget);
 	void JoinGame(int32 SessionIndex);
 	void OnCreateSessionComplete(FName SessionName, bool bWasSuccessful);
 	void LeaveSession();
@@ -37,7 +37,7 @@ private:
 	void Shutdown();
 
 
-	UserverSelectionWidget* serverSelectionWidget;
+	UServerSelectionWidget* serverSelectionWidget;
 
 	FString PlayerName;
 

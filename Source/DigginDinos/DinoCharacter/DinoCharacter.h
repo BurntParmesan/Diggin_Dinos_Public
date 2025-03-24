@@ -78,8 +78,8 @@ public:
 	UFUNCTION()
 	void TogglePhoneMesh();
 
-	UFUNCTION(Server, Reliable)
-	void Server_TogglePhoneMesh();
+	UFUNCTION(NetMulticast, Reliable)
+	void MC_TogglePhoneMesh();
 
 	UFUNCTION()
 	void SetSprintState(bool isSprinting);

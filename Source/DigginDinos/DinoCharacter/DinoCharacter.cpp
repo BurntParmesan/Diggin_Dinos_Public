@@ -89,8 +89,6 @@ void ADinoCharacter::BeginPlay()
 		phoneWidget =Cast<UPhoneContainerWidget>( rootWidget->GetWidgetFromName("PhoneContainerWidget"));
 		rootWidget->AddToViewport();
 	}
-
-
 }
 
 // Called every frame
@@ -109,10 +107,10 @@ void ADinoCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 void ADinoCharacter::TogglePhoneMesh()
 {
-	Server_TogglePhoneMesh();
+	MC_TogglePhoneMesh();
 }
 
-void ADinoCharacter::Server_TogglePhoneMesh_Implementation()
+void ADinoCharacter::MC_TogglePhoneMesh_Implementation()
 {
 	GetPlayerState<ADinoCharacterState>()->IsPhoneOpen = !GetPlayerState<ADinoCharacterState>()->IsPhoneOpen;
 	PhoneMesh->SetVisibility(GetPlayerState<ADinoCharacterState>()->IsPhoneOpen);

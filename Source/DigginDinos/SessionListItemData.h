@@ -14,6 +14,13 @@ class DIGGINDINOS_API USessionListItemData : public UObject
 {
 	GENERATED_BODY()
 public:
+	//This is most likely the player's name
 	UPROPERTY(BlueprintReadWrite)
 	FString SessionName;
+
+	UPROPERTY(BlueprintReadWrite)
+	int32 PlayerCount;
+
+	UPROPERTY(BlueprintReadWrite)
+	int32 MaxPlayers;
 };

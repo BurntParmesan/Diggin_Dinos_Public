@@ -8,30 +8,34 @@
 #include "Kismet/GameplayStatics.h"
 #include "USessionListItemUserWidget.h"
 #include "SessionListItemData.h"
-
-void UserverSelectionWidget::NativeConstruct()
+#include "MainMenuContainerWidget.h"
+void UServerSelectionWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
 
 	if (HostButton)
 	{
-		HostButton->OnClicked.AddDynamic(this, &UserverSelectionWidget::HostButtonClicked);
+		HostButton->OnClicked.AddDynamic(this, &UServerSelectionWidget::HostButtonClicked);
 	}
 	if (JoinButton)
 	{
-		JoinButton->OnClicked.AddDynamic(this, &UserverSelectionWidget::JoinButtonClicked);
+		JoinButton->OnClicked.AddDynamic(this, &UServerSelectionWidget::JoinButtonClicked);
 	}
 	if (RefreshButton)
 	{
-		RefreshButton->OnClicked.AddDynamic(this, &UserverSelectionWidget::RefreshButtonClicked);
+		RefreshButton->OnClicked.AddDynamic(this, &UServerSelectionWidget::RefreshButtonClicked);
 	}
 	if (SessionListView)
 	{
-		SessionListView->OnItemClicked().AddUObject(this, &UserverSelectionWidget::OnItemClicked);
+		SessionListView->OnItemClicked().AddUObject(this, &UServerSelectionWidget::OnItemClicked);
+	}
+	if (BackButton)
+	{
+		BackButton->OnClicked.AddDynamic(this, &UServerSelectionWidget::BackButtonClicked);
 	}
 }
 
-void UserverSelectionWidget::SearchForSessions()
+void UServerSelectionWidget::SearchForSessions()
 {
 	UDiggingGameInstance* GameInstance = Cast<UDiggingGameInstance>(GetGameInstance());
 	if (GameInstance)
@@ -52,12 +56,13 @@ void UserverSelectionWidget::SearchForSessions()
 
 }
 
-void UserverSelectionWidget::BackButtonClicked()
+void UServerSelectionWidget::BackButtonClicked()
 {
 	//go back to main menu
+	ParentMenu->ShowMainMenu();
 }
 
-void UserverSelectionWidget::RefreshButtonClicked()
+void UServerSelectionWidget::RefreshButtonClicked()
 {
 	JoinButton->SetIsEnabled(false);
 	RefreshButton->SetIsEnabled(false);
@@ -65,7 +70,7 @@ void UserverSelectionWidget::RefreshButtonClicked()
 
 }
 
-void UserverSelectionWidget::JoinButtonClicked()
+void UServerSelectionWidget::JoinButtonClicked()
 {
 	if (LastSelectedItem && SessionListView)
 	{
@@ -78,7 +83,7 @@ void UserverSelectionWidget::JoinButtonClicked()
 		}
 	}
 }
-void UserverSelectionWidget::HostButtonClicked()
+void UServerSelectionWidget::HostButtonClicked()
 {
 	UDiggingGameInstance* GameInstance = Cast<UDiggingGameInstance>(GetGameInstance());
 	if (GameInstance)
@@ -95,7 +100,7 @@ void UserverSelectionWidget::HostButtonClicked()
 	}
 }
 
-void UserverSelectionWidget::OnItemClicked(UObject* ClickedItem)
+void UServerSelectionWidget::OnItemClicked(UObject* ClickedItem)
 {
 	if (SessionListView == nullptr || ClickedItem == nullptr)
 	{
@@ -119,12 +124,14 @@ void UserverSelectionWidget::OnItemClicked(UObject* ClickedItem)
 }
 
 
-void UserverSelectionWidget::OnFindSessionsComplete(FString Str)
+void UServerSelectionWidget::OnFindSessionsComplete(FString Str, int32 Pc, int32 Mc)
 {
 	USessionListItemData* NewSessionItem = NewObject<USessionListItemData>();
 	if (NewSessionItem)
 	{
 		NewSessionItem->SessionName = Str;
+		NewSessionItem->PlayerCount = Pc;
+		NewSessionItem->MaxPlayers = Mc;
 	}
 
 	if (SessionListView)
@@ -133,4 +140,9 @@ void UserverSelectionWidget::OnFindSessionsComplete(FString Str)
 	}
 
 	RefreshButton->SetIsEnabled(true);
+}
+
+void UServerSelectionWidget::SetParent(UMainMenuContainerWidget* InParentMenu)
+{
+	ParentMenu = InParentMenu;
 }

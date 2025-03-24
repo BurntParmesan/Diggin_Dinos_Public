@@ -21,5 +21,11 @@ public:
 
 	UPROPERTY(meta = (BindWidget))
 	class UTextBlock* SessionNameText;
+
+	UPROPERTY(meta = (BindWidget))
+	class UTextBlock* PlayerCountText;
+
+	UPROPERTY(meta = (BindWidget))
+	class UTextBlock* MaxPlayersText;
 	void SetItemSelected(bool IsSelected);
 };

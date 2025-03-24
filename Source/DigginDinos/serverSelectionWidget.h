@@ -10,7 +10,7 @@
  * 
  */
 UCLASS()
-class DIGGINDINOS_API UserverSelectionWidget : public UUserWidget
+class DIGGINDINOS_API UServerSelectionWidget : public UUserWidget
 {
 	GENERATED_BODY()
 	
@@ -57,13 +57,13 @@ protected:
 	UObject* LastSelectedItem = nullptr;
 
 	UPROPERTY()
-	class UMainMenuWidget* ParentMenu;
+	class UMainMenuContainerWidget* ParentMenu;
 public:
-	void OnFindSessionsComplete(FString Str);
+	void OnFindSessionsComplete(FString Str, int32 Pc, int32 Mc);
 
 	void EnableRefresh();
 
-	void SetParentMenu(class UMainMenuWidget* InParentMenu);
+	void SetParent(class UMainMenuContainerWidget* InParentMenu);
 
 	void RefreshMenu();
 

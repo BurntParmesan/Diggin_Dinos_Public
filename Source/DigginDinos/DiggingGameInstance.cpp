@@ -52,7 +52,7 @@ void UDiggingGameInstance::OnCreateSessionComplete(FName SessionName, bool bWasS
     }
 }
 
-void UDiggingGameInstance::FindGames(UserverSelectionWidget* UserWidget)
+void UDiggingGameInstance::FindGames(UServerSelectionWidget* UserWidget)
 {
     if (TSharedPtr<IOnlineSession> Session = SessionInterface.Pin())
     {
@@ -80,7 +80,7 @@ void UDiggingGameInstance::OnFindSessionsComplete(bool bWasSuccessful)
                     : TEXT("Unknown Map");
                 int32 MaxPlayers = SearchResult.Session.SessionSettings.NumPublicConnections;
                 int32 CurrentPlayers = MaxPlayers - SearchResult.Session.NumOpenPublicConnections;
-                serverSelectionWidget->OnFindSessionsComplete(MapName + " " + FString::FromInt(CurrentPlayers) + " / " + FString::FromInt(MaxPlayers));
+                serverSelectionWidget->OnFindSessionsComplete(MapName,CurrentPlayers,MaxPlayers);
             }
         }
     }
