@@ -28,6 +28,7 @@ public:
 
 	void LoadGame();
 
+	UPROPERTY()
 	UDinoSaveGame* SaveGame = nullptr;
 
 private:
