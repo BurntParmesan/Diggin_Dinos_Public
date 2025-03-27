@@ -51,5 +51,5 @@ public:
 	TArray<int> ArtifactIndices;
 
 	UPROPERTY(Replicated)
-	class AArtifact* Artifact;
+	EArtifactType Artifact;
 };

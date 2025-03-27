@@ -7,6 +7,6 @@
 
 UDinoSaveGame::UDinoSaveGame()
 {
-	SaveSlotName = TEXT("TestSaveSlot");
+	SaveSlotName = TEXT("DinoSave");
 	UserIndex = 0;
 }

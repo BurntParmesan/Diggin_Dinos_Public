@@ -51,8 +51,6 @@ private:
 	void SaveDelegateFunction(const FString& SlotName, const int32 UserIndex, bool bSuccess);
 	void HideAutoSaveIcon();
 
-	UMinigameWidget* Minigame = nullptr;
-
 	UPROPERTY(Replicated)
 	AMinigame* Minigame;
 

@@ -8,6 +8,8 @@
 #include "Artifact.h"
 #include <Net/UnrealNetwork.h>
 
+#define ActiveArtifact ArtifactList::ArtifactList[Artifact]
+
 AMinigame::AMinigame()
 {
     bReplicates = true;
@@ -35,30 +37,30 @@ void AMinigame::Init(ADigSite* digsite)
 
     PiecesRemaining = GameConstants::NumInitialMiniGamePieces;
 
-    Artifact = GetWorld()->SpawnActor<AArtifact>(GetActorLocation(), FRotator());
+    Artifact = EArtifactType::Skull;
     //get a random artifact from a drop table based on the digsite type
     switch (digsite->GetDigSiteType())
     {
     case EDigSiteType::Jungle:
-        Artifact->Init(ArtifactList::JungleTable[FMath::RandRange(0, ArtifactList::JungleTable.Num() - 1)]);
+        Artifact = ArtifactList::JungleTable[FMath::RandRange(0, ArtifactList::JungleTable.Num() - 1)].Type;
         break;
     case EDigSiteType::Beach:
-        Artifact->Init(ArtifactList::BeachTable[FMath::RandRange(0, ArtifactList::BeachTable.Num() - 1)]);
+        Artifact = ArtifactList::BeachTable[FMath::RandRange(0, ArtifactList::BeachTable.Num() - 1)].Type;
         break;
     case EDigSiteType::Field:
-        Artifact->Init(ArtifactList::FieldTable[FMath::RandRange(0, ArtifactList::FieldTable.Num() - 1)]);
+        Artifact = ArtifactList::FieldTable[FMath::RandRange(0, ArtifactList::FieldTable.Num() - 1)].Type;
         break;
     case EDigSiteType::Mountain:
-        Artifact->Init(ArtifactList::MountainTable[FMath::RandRange(0, ArtifactList::MountainTable.Num() - 1)]);
+        Artifact = ArtifactList::MountainTable[FMath::RandRange(0, ArtifactList::MountainTable.Num() - 1)].Type;
         break;
     }
 
     //continue here after figuring out artifact structure
     int artifactOffset = FMath::RandRange(0, GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
     //use the relative coordinates from the selected artifact and the random offset to place the artifact on the grid
-    for (int i = 0; i < Artifact->RelativeCoords.Num(); i++)
+    for (int i = 0; i < ActiveArtifact.RelativeCoords.Num(); i++)
     {
-        int index = Artifact->RelativeCoords[i].Y * GameConstants::NumMiniGameColumns + Artifact->RelativeCoords[i].X;
+        int index = ActiveArtifact.RelativeCoords[i].Y * GameConstants::NumMiniGameColumns + ActiveArtifact.RelativeCoords[i].X;
         ArtifactIndices.Add(index + artifactOffset);
     }
 
@@ -79,9 +81,6 @@ void AMinigame::Init(ADigSite* digsite)
         }
     }
 }
-
-
-
 
 void AMinigame::CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor)
 {

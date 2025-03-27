@@ -114,7 +114,7 @@ void UMinigameWidget::Init(AMinigame* pminigameData)
 		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(minigameData->CoinIndices[i]));
 		if (button->Visibility == ESlateVisibility::Hidden)
 		{
-			CoinGridButtons.Add(button);
+			CoinGridButtons.Add(Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(minigameData->CoinIndices[i])));
 			button->SetColorAndOpacity(FLinearColor::White);
 			button->SetVisibility(ESlateVisibility::HitTestInvisible);
 
@@ -125,6 +125,8 @@ void UMinigameWidget::Init(AMinigame* pminigameData)
 			}
 		}
 	}
+
+	ArtifactType = minigameData->Artifact;
 }
 
 void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
@@ -190,7 +192,7 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 			if (minigameData->PiecesRemaining == 0)
 			{
 				//this should be moved to the data class
-				EndMinigame();
+				EndMinigame(false);
 			}
 		}
 	}

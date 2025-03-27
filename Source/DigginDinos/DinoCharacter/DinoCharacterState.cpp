@@ -73,7 +73,7 @@ bool ADinoCharacterState::SubtractMoney(int money)
 
 void ADinoCharacterState::LoadGame()
 {
-    if (UDinoSaveGame* loadedGame = Cast<UDinoSaveGame>(UGameplayStatics::LoadGameFromSlot("TestSaveSlot", 0)))
+    if (UDinoSaveGame* loadedGame = Cast<UDinoSaveGame>(UGameplayStatics::LoadGameFromSlot("DinoSave", 0)))
     {
         SaveGame = loadedGame;
     }
@@ -90,7 +90,7 @@ void ADinoCharacterState::AsyncSaveGame()
     FAsyncSaveGameToSlotDelegate saveDelegate;
     saveDelegate.BindUObject(this, &ADinoCharacterState::SaveDelegateFunction);
 
-    UGameplayStatics::AsyncSaveGameToSlot(SaveGame, "TestSaveSlot", 0, saveDelegate);
+    UGameplayStatics::AsyncSaveGameToSlot(SaveGame, "DinoSave", 0, saveDelegate);
 }
 
 void ADinoCharacterState::SaveDelegateFunction(const FString& SlotName, const int32 UserIndex, bool bSuccess)
