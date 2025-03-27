@@ -26,7 +26,8 @@
 #include <DinoCharacterState.h>
 #include <DiggingGameStateBase.h>
 #include "DinoController.h"
-
+#include "Engine/GameEngine.h"
+#include <DigginDinos/NameplateWidget.h>
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
@@ -67,8 +68,9 @@ ADinoCharacter::ADinoCharacter() :
 	NamePlate->SetupAttachment(RootComponent);
 
 	//I think these are true by default but just to be sure
-	bReplicates = true;
+	SetReplicates(true);
 	SetReplicateMovement(true);
+	bAlwaysRelevant = true;
 }
 
 void ADinoCharacter::OnRep_PhoneVisibilityUpdate()
@@ -80,11 +82,12 @@ void ADinoCharacter::OnRep_PhoneVisibilityUpdate()
 void ADinoCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-
-	//setting up root widget and phone widget
-	rootWidget = CreateWidget<URootUserWidget>(GetWorld(), rootWidgetTemplate);
-	phoneWidget =Cast<UPhoneContainerWidget>( rootWidget->GetWidgetFromName("PhoneContainerWidget"));
-	rootWidget->AddToViewport();
+	if (IsLocallyControlled()) {
+		//setting up root widget and phone widget
+		rootWidget = CreateWidget<URootUserWidget>(GetWorld(), rootWidgetTemplate);
+		phoneWidget =Cast<UPhoneContainerWidget>( rootWidget->GetWidgetFromName("PhoneContainerWidget"));
+		rootWidget->AddToViewport();
+	}
 
 	//TODO move loading to start menu
 	Cast<ADinoCharacterState>(GetPlayerState())->LoadGame();
@@ -106,10 +109,10 @@ void ADinoCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 void ADinoCharacter::TogglePhoneMesh()
 {
-	Server_TogglePhoneMesh();
+	MC_TogglePhoneMesh();
 }
 
-void ADinoCharacter::Server_TogglePhoneMesh_Implementation()
+void ADinoCharacter::MC_TogglePhoneMesh_Implementation()
 {
 	GetPlayerState<ADinoCharacterState>()->IsPhoneOpen = !GetPlayerState<ADinoCharacterState>()->IsPhoneOpen;
 	PhoneMesh->SetVisibility(GetPlayerState<ADinoCharacterState>()->IsPhoneOpen);
@@ -140,10 +143,12 @@ void ADinoCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 	DOREPLIFETIME(ADinoCharacter, DinoMesh);
 }
 
-void ADinoCharacter::OnInteract()
+void ADinoCharacter::OnInteract_Implementation()
 {
+
 	//go to server side, here you'll get the minigame data and pass to state, which will replicate back here
-	Server_OnInteract(boneMeterApp->GetDistanceToNearestDigSite());
+	float dist = boneMeterApp->GetDistanceToNearestDigSite();
+	Server_OnInteract(dist);
 	//now that you have it, call start minigame to create the widget
 	UMinigameWidget* minigame = CreateWidget<UMinigameWidget>(GetWorld(), MinigameWidgetTemplate);
 	auto* mini = GetPlayerState<ADinoCharacterState>()->GetMinigame();
@@ -237,6 +242,7 @@ void ADinoCharacter::Client_StopBoneMeter_Implementation()
 {
 	boneMeterApp->OnStop();
 }
-
-
-
+void ADinoCharacter::MC_SetNameplateText_Implementation(const FString& newName)
+{
+	Cast<UNameplateWidget>(NamePlate->GetWidget())->SetNameText(FText::FromString(newName));
+}

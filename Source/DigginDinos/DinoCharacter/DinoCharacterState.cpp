@@ -17,6 +17,7 @@
 #include "DinoCharacter.h"
 #include "RootUserWidget.h"
 #include "Kismet/GameplayStatics.h"
+#include "DinoCharacter.h"
 
 ADinoCharacterState::ADinoCharacterState()
 {
@@ -105,6 +106,11 @@ void ADinoCharacterState::HideAutoSaveIcon()
 }
 
 
+
+void ADinoCharacterState::OnRepSetPlayerName()
+{
+	Cast<ADinoCharacter>(GetPlayerController()->GetCharacter())->MC_SetNameplateText(PlayerName);
+}
 
 void ADinoCharacterState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
