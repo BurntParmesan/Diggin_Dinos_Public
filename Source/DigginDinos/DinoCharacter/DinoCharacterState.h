@@ -43,10 +43,13 @@ public:
 	void AddMoney(int money);
 	bool SubtractMoney(int money);
 
-	void LoadGame();
 	void AsyncSaveGame();
 
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+protected:
+	// Called when the game starts or when spawned
+	virtual void BeginPlay() override;
 
 private:
 	void SaveDelegateFunction(const FString& SlotName, const int32 UserIndex, bool bSuccess);

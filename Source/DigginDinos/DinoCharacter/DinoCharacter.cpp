@@ -88,9 +88,6 @@ void ADinoCharacter::BeginPlay()
 		phoneWidget =Cast<UPhoneContainerWidget>( rootWidget->GetWidgetFromName("PhoneContainerWidget"));
 		rootWidget->AddToViewport();
 	}
-
-	//TODO move loading to start menu
-	Cast<ADinoCharacterState>(GetPlayerState())->LoadGame();
 }
 
 // Called every frame

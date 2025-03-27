@@ -10,6 +10,8 @@
 #include "OnlineSessionSettings.h"
 #include "serverSelectionWidget.h"
 #include "Components/Button.h"
+#include "Kismet/GameplayStatics.h"
+#include "DinoSaveGame.h"
 
 void UDiggingGameInstance::Init()
 {
@@ -20,6 +22,8 @@ void UDiggingGameInstance::Init()
     {
         SessionInterface = OnlineSubsystem;
     }
+
+    LoadGame();
 }
 
 void UDiggingGameInstance::HostGame()
@@ -110,6 +114,18 @@ void UDiggingGameInstance::SetPlayerName(const FString& NewName)
 FString UDiggingGameInstance::GetPlayerName()
 {
     return PlayerName;
+}
+
+void UDiggingGameInstance::LoadGame()
+{
+    if (UDinoSaveGame* loadedGame = Cast<UDinoSaveGame>(UGameplayStatics::LoadGameFromSlot("DinoSave", 0)))
+    {
+        SaveGame = loadedGame;
+    }
+    else
+    {
+        SaveGame = Cast<UDinoSaveGame>(UGameplayStatics::CreateSaveGameObject(UDinoSaveGame::StaticClass()));
+    }
 }
 
 void UDiggingGameInstance::OnDestroySessionComplete(FName SessionName, bool bWasSuccessful)

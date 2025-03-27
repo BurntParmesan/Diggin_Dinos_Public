@@ -18,11 +18,17 @@
 #include "RootUserWidget.h"
 #include "Kismet/GameplayStatics.h"
 #include "DinoCharacter.h"
+#include "../DiggingGameInstance.h"
 
 ADinoCharacterState::ADinoCharacterState()
 {
 	bReplicates = true;
 	IsPhoneOpen = false;
+}
+
+void ADinoCharacterState::BeginPlay()
+{
+    SaveGame = Cast<UDiggingGameInstance>(GetGameInstance())->SaveGame;
 }
 
 AMinigame* ADinoCharacterState::GetMinigame()
@@ -72,18 +78,6 @@ bool ADinoCharacterState::SubtractMoney(int money)
     return false;
 }
 
-void ADinoCharacterState::LoadGame()
-{
-    if (UDinoSaveGame* loadedGame = Cast<UDinoSaveGame>(UGameplayStatics::LoadGameFromSlot("DinoSave", 0)))
-    {
-        SaveGame = loadedGame;
-    }
-    else
-    {
-        SaveGame = Cast<UDinoSaveGame>(UGameplayStatics::CreateSaveGameObject(UDinoSaveGame::StaticClass()));
-    }
-}
-
 void ADinoCharacterState::AsyncSaveGame()
 {
     Cast<ADinoCharacter>(GetOwningController()->GetCharacter())->rootWidget->AutoSaveIcon->SetVisibility(ESlateVisibility::Visible);
@@ -104,8 +98,6 @@ void ADinoCharacterState::HideAutoSaveIcon()
 {
     Cast<ADinoCharacter>(GetOwningController()->GetCharacter())->rootWidget->AutoSaveIcon->SetVisibility(ESlateVisibility::Hidden);
 }
-
-
 
 void ADinoCharacterState::OnRepSetPlayerName()
 {

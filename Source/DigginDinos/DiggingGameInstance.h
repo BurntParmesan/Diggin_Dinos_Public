@@ -10,6 +10,9 @@
 /**
  * 
  */
+
+class UDinoSaveGame;
+
 UCLASS()
 class DIGGINDINOS_API UDiggingGameInstance : public UGameInstance
 {
@@ -22,6 +25,10 @@ public:
 	void OnCreateSessionComplete(FName SessionName, bool bWasSuccessful);
 	void LeaveSession();
 	FString GetPlayerName();
+
+	void LoadGame();
+
+	UDinoSaveGame* SaveGame = nullptr;
 
 private:
 	TWeakPtr<IOnlineSession> SessionInterface;
