@@ -11,14 +11,13 @@
 UENUM(BlueprintType)
 enum class EGamePieceType : uint8
 {
-	Unknown			UMETA(DisplayName = "Unknown"),
 	Square			UMETA(DisplayName = "Square"),
 	BigCorner		UMETA(DisplayName = "BigCorner"),
 	SmallCorner		UMETA(DisplayName = "SmallCorner"),
 	Line			UMETA(DisplayName = "Line"),
 	L				UMETA(DisplayName = "L"),
 	T				UMETA(DisplayName = "T"),
-	Count	UMETA(Hidden)
+	Count			UMETA(Hidden)
 };
 ENUM_RANGE_BY_COUNT(EGamePieceType, EGamePieceType::Count);
 
@@ -38,8 +37,9 @@ public:
 public:	
 	void CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor);
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
 	UPROPERTY(Replicated)
-	TArray<AMinigamePiece*> Pieces;
+	TArray<int> Pieces;
 
 	UPROPERTY(Replicated)
 	int PiecesRemaining;

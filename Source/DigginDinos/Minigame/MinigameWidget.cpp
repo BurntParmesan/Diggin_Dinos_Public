@@ -87,7 +87,7 @@ void UMinigameWidget::Init(AMinigame* pminigameData)
 	for (int i = 0; i < pieceButtons.Num(); i++)
 	{
 		UMiniGamePieceButtonWidget* button = Cast<UMiniGamePieceButtonWidget>(pieceButtons[i]);
-		button->SetPieceData(minigameData->Pieces[i]);
+		button->SetPieceData((EGamePieceType)i, minigameData->Pieces[i]);
 	}
 
 	//adding artifacts

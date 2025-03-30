@@ -24,11 +24,11 @@ class DIGGINDINOS_API UMiniGamePieceButtonWidget : public UMiniGameGridButtonWid
 	
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
-	EGamePieceType ActivePiece = EGamePieceType::Unknown;
+	EGamePieceType ActivePiece = EGamePieceType::Square;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UTextBlock> PieceCountText;
-	void SetPieceData(AMinigamePiece* data);
+	void SetPieceData(EGamePieceType type, int count);
 	void SetPieceCount(int count);
 	int GetPieceCount();
 
@@ -37,5 +37,5 @@ protected:
 	void OnUnhovered() override;
 
 private:
-	 AMinigamePiece* PieceData;
+	int Count;
 };

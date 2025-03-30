@@ -19,21 +19,19 @@ AMinigame::AMinigame()
 void AMinigame::Init(ADigSite* digsite)
 {
     //initialize a map for each piece type
-  //i think this adds one called unknown lmao, I'll fix that eventually
     for (EGamePieceType Val : TEnumRange<EGamePieceType>())
     {
-        AMinigamePiece* p =GetWorld()->SpawnActor<AMinigamePiece>(GetActorLocation(), FRotator());
-        p->pieceType = Val;
-        p->Amount = 0;
-        Pieces.Add(p);
+        Pieces.Add(0);
     }
 
     //Randomize which pieces the player gets for this minigame
     for (int i = 0; i < GameConstants::NumInitialMiniGamePieces; i++)
     {
-        int randPiece = FMath::RandRange(1, (int)EGamePieceType::Count -1);
-        Pieces[randPiece]->Amount += 1;
+        int randPiece = FMath::RandRange(0, (int)EGamePieceType::Count -1);
+        Pieces[randPiece] += 1;
     }
+
+    //Pieces[(int)EGamePieceType::Square] += 1;
 
     PiecesRemaining = GameConstants::NumInitialMiniGamePieces;
 

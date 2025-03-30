@@ -11,22 +11,21 @@
 #include "MinigamePiece.h"
 
 
-void UMiniGamePieceButtonWidget::SetPieceData(AMinigamePiece* data)
+void UMiniGamePieceButtonWidget::SetPieceData(EGamePieceType type, int count)
 {
-    PieceData = data;
-    ActivePiece = PieceData->pieceType;
-    SetPieceCount(PieceData->Amount);
+    ActivePiece = type;
+    SetPieceCount(count);
 }
 
 void UMiniGamePieceButtonWidget::SetPieceCount(int count)
 {
-    PieceData->Amount = count;
-    PieceCountText->SetText(FText::FromString(FString::FromInt(PieceData->Amount)));
+    Count = count;
+    PieceCountText->SetText(FText::FromString(FString::FromInt(Count)));
 }
 
 int UMiniGamePieceButtonWidget::GetPieceCount()
 {
-    return PieceData->Amount;
+    return Count;
 }
 
 void UMiniGamePieceButtonWidget::OnHovered()
