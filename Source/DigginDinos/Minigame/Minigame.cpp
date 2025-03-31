@@ -3,9 +3,7 @@
 #include "Minigame.h"
 #include "GameConstants.h"
 #include "DigSite.h"
-#include "MinigamePiece.h"
 #include <ArtifactList.h>
-#include "Artifact.h"
 #include <Net/UnrealNetwork.h>
 
 #define ActiveArtifact ArtifactList::ArtifactList[Artifact]

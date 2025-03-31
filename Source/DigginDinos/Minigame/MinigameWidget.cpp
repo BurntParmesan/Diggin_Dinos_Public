@@ -20,7 +20,6 @@
 #include "ArtifactList.h"
 #include "DigSite.h"
 #include "Minigame.h"
-#include "MinigamePiece.h"
 #include <DinoCharacter.h>
 
 void UMinigameWidget::NativeConstruct()

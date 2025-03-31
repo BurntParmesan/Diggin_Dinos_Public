@@ -8,8 +8,6 @@
 #include "MiniGamePieceButtonWidget.h"
 #include "GameConstants.h"
 #include "Components/TextBlock.h"
-#include "MinigamePiece.h"
-
 
 void UMiniGamePieceButtonWidget::SetPieceData(EGamePieceType type, int count)
 {
