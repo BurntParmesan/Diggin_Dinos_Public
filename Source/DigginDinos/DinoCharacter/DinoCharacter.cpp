@@ -87,6 +87,7 @@ void ADinoCharacter::BeginPlay()
 		rootWidget = CreateWidget<URootUserWidget>(GetWorld(), rootWidgetTemplate);
 		phoneWidget =Cast<UPhoneContainerWidget>( rootWidget->GetWidgetFromName("PhoneContainerWidget"));
 		rootWidget->AddToViewport();
+		NamePlate->SetVisibility(false);
 	}
 }
 

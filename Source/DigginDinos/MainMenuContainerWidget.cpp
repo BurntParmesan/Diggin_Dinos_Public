@@ -4,6 +4,7 @@
 #include "MainMenuContainerWidget.h"
 #include "MainMenuWidget.h"
 #include "ServerSelectionWidget.h"
+#include "HostServerWidget.h"
 #include "Components/WidgetSwitcher.h"
 void UMainMenuContainerWidget::NativeConstruct()
 {
@@ -13,14 +14,17 @@ void UMainMenuContainerWidget::NativeConstruct()
     {
         MainMenuWidget = CreateWidget<UMainMenuWidget>(GetWorld(), MainMenuWidgetTemplate);
         ServerSelectionWidget = CreateWidget<UServerSelectionWidget>(GetWorld(), ServerSelectionWidgetTemplate);
+        HostServerWidget = CreateWidget<UHostServerWidget>(GetWorld(), HostServerWidgetTemplate);
 
-        if (MainMenuWidget && ServerSelectionWidget)
+        if (MainMenuWidget && ServerSelectionWidget && HostServerWidget)
         {
             WidgetSwitcher->AddChild(MainMenuWidget);
             WidgetSwitcher->AddChild(ServerSelectionWidget);
+            WidgetSwitcher->AddChild(HostServerWidget);
 
             MainMenuWidget->SetParent(this);
             ServerSelectionWidget->SetParent(this);
+            HostServerWidget->SetParent(this);
             ShowMainMenu();
         }
     }
@@ -35,6 +39,14 @@ void UMainMenuContainerWidget::ShowMainMenu()
 void UMainMenuContainerWidget::ShowServerSelector()
 {
     WidgetSwitcher->SetActiveWidget(ServerSelectionWidget);
+    ServerSelectionWidget->OnShow();
+
+}
+
+void UMainMenuContainerWidget::ShowHostServer()
+{
+    WidgetSwitcher->SetActiveWidget(HostServerWidget);
+
 }
 
 

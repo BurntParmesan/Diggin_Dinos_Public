@@ -26,9 +26,6 @@ public:
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
 	class UButton* JoinButton = nullptr;
 
-	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
-	class UButton* HostButton = nullptr;
-
 	//UPROPERTY(meta = (BindWidget))
 	//class UTextBlock* SearchProgress;
 
@@ -43,9 +40,6 @@ protected:
 	void JoinButtonClicked();
 	UFUNCTION()
 	void SearchForSessions();
-
-	UFUNCTION()
-	void HostButtonClicked();
 
 	UFUNCTION()
 	void OnItemClicked(UObject* ClickedItem);
@@ -64,6 +58,9 @@ public:
 	void EnableRefresh();
 
 	void SetParent(class UMainMenuContainerWidget* InParentMenu);
+
+	UFUNCTION()
+	void OnShow();
 
 	void RefreshMenu();
 

@@ -13,10 +13,6 @@ void UServerSelectionWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
 
-	if (HostButton)
-	{
-		HostButton->OnClicked.AddDynamic(this, &UServerSelectionWidget::HostButtonClicked);
-	}
 	if (JoinButton)
 	{
 		JoinButton->OnClicked.AddDynamic(this, &UServerSelectionWidget::JoinButtonClicked);
@@ -83,22 +79,6 @@ void UServerSelectionWidget::JoinButtonClicked()
 		}
 	}
 }
-void UServerSelectionWidget::HostButtonClicked()
-{
-	UDiggingGameInstance* GameInstance = Cast<UDiggingGameInstance>(GetGameInstance());
-	if (GameInstance)
-	{
-		if (HostButton)
-		{
-			JoinButton->SetIsEnabled(false);
-			//if (NameTextBox)
-			//{
-			//	GameInstance->SetPlayerName(NameTextBox->GetText().ToString());
-			//}
-			GameInstance->HostGame();
-		}
-	}
-}
 
 void UServerSelectionWidget::OnItemClicked(UObject* ClickedItem)
 {
@@ -145,4 +125,10 @@ void UServerSelectionWidget::OnFindSessionsComplete(FString Str, int32 Pc, int32
 void UServerSelectionWidget::SetParent(UMainMenuContainerWidget* InParentMenu)
 {
 	ParentMenu = InParentMenu;
+}
+void UServerSelectionWidget::OnShow()
+{
+	JoinButton->SetIsEnabled(false);
+	RefreshButton->SetIsEnabled(false);
+	SearchForSessions();
 }

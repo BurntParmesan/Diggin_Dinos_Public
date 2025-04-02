@@ -34,7 +34,7 @@ void UMainMenuWidget::OnShow()
 }
 void UMainMenuWidget::NewButtonClicked()
 {
-	ParentMenu->ShowServerSelector();
+	ParentMenu->ShowHostServer();
 }
 
 void UMainMenuWidget::LoadButtonClicked()

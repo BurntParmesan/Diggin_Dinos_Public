@@ -23,15 +23,22 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "UI")
 	TSubclassOf<UUserWidget> ServerSelectionWidgetTemplate;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "UI")
+	TSubclassOf<UUserWidget> HostServerWidgetTemplate;
+
 	UFUNCTION(BlueprintCallable)
 	void ShowMainMenu();
 
 	UFUNCTION(BlueprintCallable)
 	void ShowServerSelector();
 
+	UFUNCTION(BlueprintCallable)
+	void ShowHostServer();
+
 
 protected:
 	virtual void NativeConstruct() override;
 	class UMainMenuWidget* MainMenuWidget;
 	class UServerSelectionWidget* ServerSelectionWidget;
+	class UHostServerWidget* HostServerWidget;
 };

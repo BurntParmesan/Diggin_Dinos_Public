@@ -26,7 +26,7 @@ void UDiggingGameInstance::Init()
     LoadGame();
 }
 
-void UDiggingGameInstance::HostGame()
+void UDiggingGameInstance::HostGame(FString Servername)
 {
     if (TSharedPtr<IOnlineSession> Session = SessionInterface.Pin())
     {
@@ -41,7 +41,7 @@ void UDiggingGameInstance::HostGame()
         SessionSettings.bShouldAdvertise = true;
         SessionSettings.bUsesPresence = true;
         SessionSettings.NumPublicConnections = 8;
-        SessionSettings.Set(SETTING_MAPNAME, FString(TEXT("TEST")), EOnlineDataAdvertisementType::ViaOnlineService);
+        SessionSettings.Set(SETTING_MAPNAME, Servername, EOnlineDataAdvertisementType::ViaOnlineService);
         Session->OnCreateSessionCompleteDelegates.AddUObject(this, &UDiggingGameInstance::OnCreateSessionComplete);
         Session->CreateSession(0, NAME_GameSession, SessionSettings);
     }

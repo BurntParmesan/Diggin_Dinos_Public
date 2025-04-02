@@ -78,7 +78,6 @@ void UMinigameWidget::NativeConstruct()
 void UMinigameWidget::Init(AMinigame* pminigameData)
 {
 	//This is the new func for building the ui, will combine nativeConstruct and GenerateArtifacts
-	//this is buns
 	this->minigameData = pminigameData;
 
 	//setting piece widgets

@@ -19,7 +19,7 @@ class DIGGINDINOS_API UDiggingGameInstance : public UGameInstance
 	GENERATED_BODY()
 public:
 	void Init();
-	void HostGame();
+	void HostGame(FString Servername);
 	void FindGames(class UServerSelectionWidget* UserWidget);
 	void JoinGame(int32 SessionIndex);
 	void OnCreateSessionComplete(FName SessionName, bool bWasSuccessful);
