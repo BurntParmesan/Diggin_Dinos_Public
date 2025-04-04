@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameStateBase.h"
+#include <DigginDinos/ChatManager.h>
 #include "DigSiteManager.h"
 #include "DiggingGameStateBase.generated.h"
 
@@ -22,6 +23,11 @@ class DIGGINDINOS_API ADiggingGameStateBase : public AGameStateBase
 /// <returns>A reference to the digsite manager</returns>
 	ADigSiteManager* GetDigSiteManager();
 
+	/// <summary>
+/// Returns the chat manager
+/// </summary>
+/// <returns>A reference to the chat manager</returns>
+	AChatManager* GetChatManager() { return ChatManager; }
 protected:
 	/// <summary>
 	/// Instanciates digsite manager
@@ -31,6 +37,11 @@ protected:
 public:
 	UPROPERTY(EditAnyWhere, Category = "Templates")
 	TSubclassOf<ADigSiteManager> DigSiteManagerTemplate;
+
+	UPROPERTY(EditAnyWhere, Category = "Templates")
+	TSubclassOf<AChatManager> ChatManagerTemplate;
 private:
 	ADigSiteManager* DigSiteManager;
+
+	AChatManager* ChatManager;
 };

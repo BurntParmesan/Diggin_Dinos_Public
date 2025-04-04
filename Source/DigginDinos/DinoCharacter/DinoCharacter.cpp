@@ -28,6 +28,7 @@
 #include "DinoController.h"
 #include "Engine/GameEngine.h"
 #include <DigginDinos/NameplateWidget.h>
+#include "DigginDinos/ChatWidget.h"
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
@@ -66,7 +67,6 @@ ADinoCharacter::ADinoCharacter() :
 
 	NamePlate = CreateDefaultSubobject<UWidgetComponent>("Name Plate");
 	NamePlate->SetupAttachment(RootComponent);
-
 	//I think these are true by default but just to be sure
 	SetReplicates(true);
 	SetReplicateMovement(true);
@@ -82,12 +82,16 @@ void ADinoCharacter::OnRep_PhoneVisibilityUpdate()
 void ADinoCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+
 	if (IsLocallyControlled()) {
 		//setting up root widget and phone widget
 		rootWidget = CreateWidget<URootUserWidget>(GetWorld(), rootWidgetTemplate);
 		phoneWidget =Cast<UPhoneContainerWidget>( rootWidget->GetWidgetFromName("PhoneContainerWidget"));
 		rootWidget->AddToViewport();
 		NamePlate->SetVisibility(false);
+
+		ChatWidget = CreateWidget<UChatWidget>(GetWorld(), ChatWidgetTemplate);
+		ChatWidget->AddToViewport();
 	}
 }
 
@@ -243,4 +247,16 @@ void ADinoCharacter::Client_StopBoneMeter_Implementation()
 void ADinoCharacter::MC_SetNameplateText_Implementation(const FString& newName)
 {
 	Cast<UNameplateWidget>(NamePlate->GetWidget())->SetNameText(FText::FromString(newName));
+}
+
+void ADinoCharacter::Server_SendMessage_Implementation(const FString& message)
+{
+	MC_SendMessage(message);
+}
+
+void ADinoCharacter::MC_SendMessage_Implementation(const FString& message)
+{
+	ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
+	AChatManager* chatMan = gameState->GetChatManager();
+	chatMan->SendMessageToAllPlayers(GetPlayerState<ADinoCharacterState>()->GetPlayerName(), message);
 }

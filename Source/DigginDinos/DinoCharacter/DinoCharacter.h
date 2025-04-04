@@ -45,6 +45,8 @@ public:
 	class UClosetPhoneApp* closetApp;
 	UPROPERTY(EditAnywhere)
 	class UWidgetComponent* NamePlate;
+	UPROPERTY(EditAnywhere)
+	class UChatWidget* ChatWidget;
 
 	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"),Replicated)
 	TObjectPtr<UMeshComponent> DinoMesh;
@@ -55,9 +57,8 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Templates")
 	TSubclassOf<UUserWidget> MinigameWidgetTemplate;
 
-	////this is added as it's cheaper to replicate instead of the entire phone, maybe, idk
-	//UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"), ReplicatedUsing = OnRep_PhoneVisibilityUpdate)
-	//bool IsPhoneOpen;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Templates")
+	TSubclassOf<UChatWidget> ChatWidgetTemplate;
 
 	UFUNCTION()
 	void OnRep_PhoneVisibilityUpdate();
@@ -135,4 +136,10 @@ public:
 
 	UFUNCTION(NetMulticast, Reliable)
 	void MC_SetNameplateText(const FString& newName);
+
+	UFUNCTION(Server, Reliable)
+	void Server_SendMessage(const FString& message);
+
+	UFUNCTION(NetMulticast, Reliable)
+	void MC_SendMessage(const FString& message);
 };
