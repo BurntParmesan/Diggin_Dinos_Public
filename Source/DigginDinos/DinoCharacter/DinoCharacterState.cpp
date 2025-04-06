@@ -18,7 +18,7 @@
 #include "RootUserWidget.h"
 #include "Kismet/GameplayStatics.h"
 #include "DinoCharacter.h"
-#include "../DiggingGameInstance.h"
+#include "DiggingGameInstance.h"
 
 ADinoCharacterState::ADinoCharacterState()
 {

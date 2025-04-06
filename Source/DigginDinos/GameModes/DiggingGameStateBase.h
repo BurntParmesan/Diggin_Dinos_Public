@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameStateBase.h"
-#include <DigginDinos/ChatManager.h>
+#include "ChatManager.h"
 #include "DigSiteManager.h"
 #include "DiggingGameStateBase.generated.h"
 

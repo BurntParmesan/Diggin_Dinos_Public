@@ -28,7 +28,7 @@
 #include "DinoCharacterState.h"
 #include "MinigameWidget.h"
 #include "RootUserWidget.h"
-#include "DigginDinos/ChatWidget.h"
+#include "ChatWidget.h"
 
 ADinoController::ADinoController() :
 	InputMappingContext(nullptr),
@@ -45,7 +45,7 @@ ADinoController::ADinoController() :
 	IsLookActive(false),
 	InvertLookY(false)
 {
-	bReplicates = true;
+
 }
 
 void ADinoController::BeginPlay()

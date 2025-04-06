@@ -27,7 +27,7 @@
 #include <DiggingGameStateBase.h>
 #include "DinoController.h"
 #include "Engine/GameEngine.h"
-#include <DigginDinos/NameplateWidget.h>
+#include "NameplateWidget.h"
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
