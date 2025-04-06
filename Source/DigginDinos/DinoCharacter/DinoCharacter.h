@@ -57,6 +57,8 @@ public:
 
 	UFUNCTION()
 	void OnRep_PhoneVisibilityUpdate();
+
+	virtual void OnPlayerStateChanged(APlayerState* NewPlayerState, APlayerState* OldPlayerState) override;
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

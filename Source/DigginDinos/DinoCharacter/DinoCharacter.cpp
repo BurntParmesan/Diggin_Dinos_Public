@@ -65,7 +65,6 @@ ADinoCharacter::ADinoCharacter() :
 	PhoneMesh->SetupAttachment(DinoMesh, FName("PhoneSocket"));
 
 	NamePlate = CreateDefaultSubobject<UWidgetComponent>("Name Plate");
-	NamePlate->InitWidget();
 	NamePlate->SetupAttachment(RootComponent);
 	//I think these are true by default but just to be sure
 	SetReplicates(true);
@@ -78,10 +77,19 @@ void ADinoCharacter::OnRep_PhoneVisibilityUpdate()
 		PhoneMesh->SetVisibility(GetPlayerState<ADinoCharacterState>()->IsPhoneOpen);
 }
 
+void ADinoCharacter::OnPlayerStateChanged(APlayerState* NewPlayerState, APlayerState* OldPlayerState)
+{
+	if (NewPlayerState) {
+		MC_SetNameplateText(NewPlayerState->GetPlayerName());
+	}
+
+}
+
 // Called when the game starts or when spawned
 void ADinoCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+	
 
 	if (IsLocallyControlled()) {
 		//setting up root widget and phone widget
@@ -247,6 +255,7 @@ void ADinoCharacter::Client_StopBoneMeter_Implementation()
 }
 void ADinoCharacter::MC_SetNameplateText_Implementation(const FString& newName)
 {
+	NamePlate->InitWidget();
 	Cast<UNameplateWidget>(NamePlate->GetWidget())->SetNameText(FText::FromString(newName));
 }
 

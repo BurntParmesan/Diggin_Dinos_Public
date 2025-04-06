@@ -37,8 +37,6 @@ public:
 	/// <param name="minigame">A UMinigameWidget pointer to store </param>
 	void SetMinigame(AMinigame* minigame);
 	void SaveArtifact(EArtifactType artifact, int numCoins = 0);
-	UFUNCTION()
-	void OnRepSetPlayerName();
 
 	void AddMoney(int money);
 	bool SubtractMoney(int money);
@@ -62,8 +60,6 @@ private:
 	UDinoSaveGame* SaveGame = nullptr;
 
 public:
-	UPROPERTY(ReplicatedUsing = OnRepSetPlayerName)
-	FString PlayerName = "TEST";
 
 	UPROPERTY(Replicated)
 	class ADigSite* TrackedDigSite;

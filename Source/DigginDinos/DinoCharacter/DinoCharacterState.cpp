@@ -99,10 +99,6 @@ void ADinoCharacterState::HideAutoSaveIcon()
     Cast<ADinoCharacter>(GetOwningController()->GetCharacter())->rootWidget->AutoSaveIcon->SetVisibility(ESlateVisibility::Hidden);
 }
 
-void ADinoCharacterState::OnRepSetPlayerName()
-{
-	Cast<ADinoCharacter>(GetPlayerController()->GetCharacter())->MC_SetNameplateText(PlayerName);
-}
 
 void ADinoCharacterState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
@@ -110,8 +106,6 @@ void ADinoCharacterState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& 
 	// Call the Super
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 
-	// Add properties to replicated for the derived class
-	DOREPLIFETIME(ADinoCharacterState, PlayerName);
 	DOREPLIFETIME(ADinoCharacterState, TrackedDigSite);
 	DOREPLIFETIME(ADinoCharacterState, Minigame);
 	DOREPLIFETIME(ADinoCharacterState, IsPhoneOpen);
