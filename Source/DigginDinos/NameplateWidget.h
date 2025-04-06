@@ -15,9 +15,15 @@ class DIGGINDINOS_API UNameplateWidget : public UUserWidget
 {
 	GENERATED_BODY()
 public:
+
+	 void Init();
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UTextBlock> PlayerNameTextBox;
 
 	UFUNCTION()
 	void SetNameText(FText newName);
+
+	UPROPERTY()
+	class ADinoCharacter* character;
 };

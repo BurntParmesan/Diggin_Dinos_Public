@@ -12,7 +12,7 @@
 #include "Components/Button.h"
 #include "Kismet/GameplayStatics.h"
 #include "DinoSaveGame.h"
-
+#include "GameConstants.h"
 void UDiggingGameInstance::Init()
 {
     Super::Init();
@@ -37,10 +37,23 @@ void UDiggingGameInstance::HostGame(FString Servername)
         }
 
         FOnlineSessionSettings SessionSettings;
-        SessionSettings.bIsLANMatch = true;
-        SessionSettings.bShouldAdvertise = true;
-        SessionSettings.bUsesPresence = true;
-        SessionSettings.NumPublicConnections = 8;
+        if (GameConstants::UseSteam) {
+            SessionSettings.bIsLANMatch = false;
+            SessionSettings.bShouldAdvertise = true;
+            SessionSettings.bUsesPresence = true;
+            SessionSettings.bAllowInvites = true;
+            SessionSettings.bUseLobbiesIfAvailable = true;
+            SessionSettings.bAllowJoinViaPresence = true;
+            SessionSettings.bAllowJoinInProgress = true;
+            SessionSettings.NumPublicConnections = 8;
+        }
+        else {
+            SessionSettings.bIsLANMatch = true;
+            SessionSettings.bShouldAdvertise = true;
+            SessionSettings.bUsesPresence = true;
+            SessionSettings.NumPublicConnections = 8;
+        }
+     
         SessionSettings.Set(SETTING_MAPNAME, Servername, EOnlineDataAdvertisementType::ViaOnlineService);
         Session->OnCreateSessionCompleteDelegates.AddUObject(this, &UDiggingGameInstance::OnCreateSessionComplete);
         Session->CreateSession(0, NAME_GameSession, SessionSettings);
@@ -61,7 +74,14 @@ void UDiggingGameInstance::FindGames(UServerSelectionWidget* UserWidget)
     if (TSharedPtr<IOnlineSession> Session = SessionInterface.Pin())
     {
         SessionSearch = MakeShareable(new FOnlineSessionSearch());
-        SessionSearch->bIsLanQuery = true;
+        if (GameConstants::UseSteam) {
+            SessionSearch->bIsLanQuery = false;
+
+        }
+        else {
+            SessionSearch->bIsLanQuery = true;
+
+        }
         SessionSearch->MaxSearchResults = 10;
         SessionSearch->QuerySettings.Set(SEARCH_PRESENCE, true, EOnlineComparisonOp::Equals);
         Session->OnFindSessionsCompleteDelegates.RemoveAll(this);

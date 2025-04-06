@@ -10,6 +10,8 @@
 #include "DinoController.h"
 #include "Math/UnrealMathUtility.h"
 #include <Kismet/GameplayStatics.h>
+#include <DinoCharacterState.h>
+#include "DinoCharacter.h"
 
 ADiggingGameModeBase::ADiggingGameModeBase(): 
 	Character(nullptr)
@@ -28,6 +30,7 @@ void ADiggingGameModeBase::PostLogin(APlayerController* NewPlayer)
 	ADinoController* dino = Cast<ADinoController>(NewPlayer);
 	if (dino) {
 		PlayerControllerList.Add(dino);
+		//Cast<ADinoCharacter>(dino->GetCharacter())->MC_SetNameplateText(dino->GetPlayerState<ADinoCharacterState>()->GetPlayerName());
 	}
 }
 

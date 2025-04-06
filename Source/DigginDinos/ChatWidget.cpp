@@ -21,6 +21,7 @@ void UChatWidget::SendButtonClicked()
 	ADinoCharacter* character = Cast<ADinoCharacter>(GetGameInstance()->GetFirstLocalPlayerController()->GetCharacter());
 
 	character->Server_SendMessage(MessageTextBox->GetText().ToString());
+	MessageTextBox->SetText(FText::GetEmpty());
 }
 
 void UChatWidget::AddMessage(UMessageListItemData* message)

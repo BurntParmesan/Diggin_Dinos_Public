@@ -14,7 +14,7 @@
 class UPhoneContainerWidget;
 class UMiniMapWidget;
 class UImage;
-
+class UChatWidget;
 UCLASS()
 class DIGGINDINOS_API URootUserWidget : public UUserWidget
 {
@@ -26,6 +26,8 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UMiniMapWidget> MiniMapWidget;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	UChatWidget* ChatWidget;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UImage> AutoSaveIcon;

@@ -5,6 +5,7 @@
 #include <DinoCharacter.h>
 #include "ChatWidget.h"
 #include "MessageListItemData.h"
+#include "RootUserWidget.h"
 // Sets default values
 AChatManager::AChatManager()
 {
@@ -37,6 +38,6 @@ void AChatManager::SendMessageToAllPlayers(const FString& sender, const FString&
 	messageObj->PlayerName = sender;
 	messageObj->Message = message;
 	if (character) {
-		character->ChatWidget->AddMessage(messageObj);
+		character->rootWidget->ChatWidget->AddMessage(messageObj);
 	}
 }

@@ -3,7 +3,12 @@
 
 #include "NameplateWidget.h"
 #include "Components/TextBlock.h"
+
+void UNameplateWidget::Init()
+{
+}
+
 void UNameplateWidget::SetNameText(FText newName)
 {
-	PlayerNameTextBox->Text = newName;
+	PlayerNameTextBox->SetText(newName);
 }

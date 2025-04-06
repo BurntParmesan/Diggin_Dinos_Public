@@ -16,6 +16,6 @@ void UMessageListItemWidget::NativeOnListItemObjectSet(UObject* ListItemObject)
     UMessageListItemData* MessageData = Cast<UMessageListItemData>(ListItemObject);
     if (MessageData)
     {
-        MessageText->SetText(FText::FromString(MessageData->PlayerName + ": " +MessageData->Message));
+        MessageText->SetText(FText::FromString( "<Name>" +MessageData->PlayerName + "</>: " + MessageData->Message));
     }
 }

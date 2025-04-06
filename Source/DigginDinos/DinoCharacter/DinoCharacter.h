@@ -45,8 +45,6 @@ public:
 	class UClosetPhoneApp* closetApp;
 	UPROPERTY(EditAnywhere)
 	class UWidgetComponent* NamePlate;
-	UPROPERTY(EditAnywhere)
-	class UChatWidget* ChatWidget;
 
 	UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"),Replicated)
 	TObjectPtr<UMeshComponent> DinoMesh;
@@ -57,9 +55,6 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Templates")
 	TSubclassOf<UUserWidget> MinigameWidgetTemplate;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Templates")
-	TSubclassOf<UChatWidget> ChatWidgetTemplate;
-
 	UFUNCTION()
 	void OnRep_PhoneVisibilityUpdate();
 protected:
@@ -67,6 +62,7 @@ protected:
 	virtual void BeginPlay() override;
 
 public:	
+
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 

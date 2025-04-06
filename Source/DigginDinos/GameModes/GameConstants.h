@@ -52,4 +52,7 @@ namespace GameConstants
 	constexpr int NumInitialMiniGamePieces = 10;
 	constexpr int NumMiniGamePieceTypes = 6;
 	constexpr int MaxCoinsPerMinigame = 5;
+
+	//GameMode Constants
+	constexpr bool UseSteam = true;
 }

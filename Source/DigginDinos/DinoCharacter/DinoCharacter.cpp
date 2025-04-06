@@ -28,7 +28,6 @@
 #include "DinoController.h"
 #include "Engine/GameEngine.h"
 #include <DigginDinos/NameplateWidget.h>
-#include "DigginDinos/ChatWidget.h"
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
@@ -66,6 +65,7 @@ ADinoCharacter::ADinoCharacter() :
 	PhoneMesh->SetupAttachment(DinoMesh, FName("PhoneSocket"));
 
 	NamePlate = CreateDefaultSubobject<UWidgetComponent>("Name Plate");
+	NamePlate->InitWidget();
 	NamePlate->SetupAttachment(RootComponent);
 	//I think these are true by default but just to be sure
 	SetReplicates(true);
@@ -89,10 +89,11 @@ void ADinoCharacter::BeginPlay()
 		phoneWidget =Cast<UPhoneContainerWidget>( rootWidget->GetWidgetFromName("PhoneContainerWidget"));
 		rootWidget->AddToViewport();
 		NamePlate->SetVisibility(false);
-
-		ChatWidget = CreateWidget<UChatWidget>(GetWorld(), ChatWidgetTemplate);
-		ChatWidget->AddToViewport();
 	}
+	//else if (HasAuthority()) {
+	//	MC_SetNameplateText(GetPlayerState<ADinoCharacterState>()->GetPlayerName());
+	//}
+
 }
 
 // Called every frame
