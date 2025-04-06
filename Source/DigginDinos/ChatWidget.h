@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
+#include "Components/EditableText.h"
 #include "ChatWidget.generated.h"
 
 /**
@@ -21,12 +22,16 @@ public:
 	class UButton* SendMessageBtn = nullptr;
 
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
-	class UMultiLineEditableTextBox* MessageTextBox = nullptr;
+	UEditableText* MessageTextBox = nullptr;
 	UPROPERTY(meta = (BindWidget))
 
 	class UListView* MessageListView;
 	UFUNCTION()
 	void SendButtonClicked();
+
+	UFUNCTION()
+	void MessageCommited(const FText& InText, ETextCommit::Type InCommitType);
+
 
 	UFUNCTION()
 	void AddMessage(class UMessageListItemData* message);

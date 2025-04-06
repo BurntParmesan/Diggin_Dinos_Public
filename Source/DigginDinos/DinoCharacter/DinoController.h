@@ -73,6 +73,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
 	class UInputAction* MinigameRotateAction;
 
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	class UInputAction* OpenChatAction;
+
 	//Options
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Options")
 	bool InvertLookY;
@@ -173,6 +177,12 @@ protected:
 /// </summary>
 /// <param name="Value">FInputActionValue representing the input</param>
 	void OnMinigameRotate(const struct FInputActionValue& Value);
+
+	/// <summary>
+/// triggers when the open chat button is pressed. Opens the chat
+/// </summary>
+/// <param name="Value">FInputActionValue representing the input</param>
+	void OnOpenChat(const struct FInputActionValue& Value);
 
 private:
 	class ADinoCharacter* DinoCharacter;

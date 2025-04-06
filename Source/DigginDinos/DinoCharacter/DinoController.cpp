@@ -28,6 +28,7 @@
 #include "DinoCharacterState.h"
 #include "MinigameWidget.h"
 #include "RootUserWidget.h"
+#include "DigginDinos/ChatWidget.h"
 
 ADinoController::ADinoController() :
 	InputMappingContext(nullptr),
@@ -254,6 +255,14 @@ void ADinoController::OnMinigameRotate(const FInputActionValue& Value)
 	}
 }
 
+void ADinoController::OnOpenChat(const FInputActionValue& Value)
+{
+	if (DinoCharacter) {
+		
+		DinoCharacter->rootWidget->ChatWidget->MessageTextBox->SetFocus();
+	}
+}
+
 void ADinoController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
@@ -290,6 +299,9 @@ void ADinoController::SetupInputComponent()
 
 		//minigame controls input
 		EnhancedInputComponent->BindAction(MinigameRotateAction, ETriggerEvent::Triggered, this, &ADinoController::OnMinigameRotate);
+
+		//Chat input
+		EnhancedInputComponent->BindAction(OpenChatAction, ETriggerEvent::Triggered, this, &ADinoController::OnOpenChat);
 
 	}
 
