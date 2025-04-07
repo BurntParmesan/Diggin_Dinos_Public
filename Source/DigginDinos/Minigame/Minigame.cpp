@@ -154,9 +154,30 @@ void AMinigame::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetim
     DOREPLIFETIME(AMinigame, NumPlayers);
 }
 
+void AMinigame::Server_UpdateHoveredButtons_Implementation(const TArray<int>& indices)
+{
+    MC_UpdateHoveredButtons(indices);
+}
+
+void AMinigame::Server_UpdatePressedButtons_Implementation()
+{
+    MC_UpdatePressedButtons();
+}
+
+void AMinigame::MC_UpdatePressedButtons_Implementation()
+{
+    if (widget)
+    {
+        widget->SetPressedButtonsFromServer();
+    }
+}
+
 void AMinigame::MC_UpdateHoveredButtons_Implementation(const TArray<int>& indices)
 {
-    widget->SetHoveredButtonsFromServer(indices);
+    if (widget)
+    {
+        widget->SetHoveredButtonsFromServer(indices);
+    }
 }
 
 

@@ -142,7 +142,6 @@ void ADinoCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 
 void ADinoCharacter::OnInteract_Implementation()
 {
-
 	//go to server side, here you'll get the minigame data and pass to state, which will replicate back here
 	float dist = boneMeterApp->GetDistanceToNearestDigSite();
 	Server_OnInteract(dist);
@@ -156,27 +155,35 @@ void ADinoCharacter::Server_OnInteract_Implementation(const float distanceToDigs
 		TrackedSite->SetNumPlayers(1);
 		ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
 		AMinigame* minigame = GetWorld()->SpawnActor<AMinigame>(TrackedSite->GetActorLocation(), FRotator());
-		minigame->SetOwner(this);
+		//minigame->SetOwner(this);
 		minigame->Init(TrackedSite);
-		//GetPlayerState<ADinoCharacterState>()->SetMinigame(minigame);
+		GetPlayerState<ADinoCharacterState>()->SetMinigame(minigame);
 		TrackedSite->SetMinigame(minigame);
-		MC_InitMinigame(minigame);
+		
+		if (HasAuthority())
+		{
+			MC_InitMinigame();
+		}
 	}
 	else if (TrackedSite != nullptr && distanceToDigsite <= GameConstants::DigSiteInteractDistance && TrackedSite->GetNumPlayers() == 1)
 	{
 		TrackedSite->SetNumPlayers(2);
+		//TrackedSite->GetMinigame()->SetOwner(this);
 		GetPlayerState<ADinoCharacterState>()->SetMinigame(TrackedSite->GetMinigame());
-		MC_InitMinigame(TrackedSite->GetMinigame());
+
+		if (HasAuthority())
+		{
+			MC_InitMinigame();
+		}
 	}
 	//TODO else if digsite isn't tracked but already has a player
 
 }
 
-void ADinoCharacter::MC_InitMinigame_Implementation(AMinigame* game)
+void ADinoCharacter::MC_InitMinigame_Implementation()
 {
 	if (IsLocallyControlled())
 	{
-		GetPlayerState<ADinoCharacterState>()->SetMinigame(game);
 		//now that you have it, call start minigame to create the widget
 		UMinigameWidget* minigameWidget = CreateWidget<UMinigameWidget>(GetWorld(), MinigameWidgetTemplate);
 		auto* minigame = GetPlayerState<ADinoCharacterState>()->GetMinigame();
@@ -184,6 +191,7 @@ void ADinoCharacter::MC_InitMinigame_Implementation(AMinigame* game)
 			minigame->widget = minigameWidget;
 			minigameWidget->AddToViewport();
 			minigameWidget->Init(minigame);
+			minigame->SetOwner(this);
 			GetPlayerState<ADinoCharacterState>()->MinigameWidget = minigameWidget;
 			rootWidget->SetVisibility(ESlateVisibility::Collapsed);
 			Client_StopBoneMeter();

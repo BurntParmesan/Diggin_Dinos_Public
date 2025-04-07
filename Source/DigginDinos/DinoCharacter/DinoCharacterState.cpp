@@ -104,6 +104,11 @@ void ADinoCharacterState::OnRepSetPlayerName()
 	Cast<ADinoCharacter>(GetPlayerController()->GetCharacter())->MC_SetNameplateText(PlayerName);
 }
 
+void ADinoCharacterState::OnRepSetMinigame()
+{
+    Cast<ADinoCharacter>(GetPawn())->MC_InitMinigame();
+}
+
 void ADinoCharacterState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
 

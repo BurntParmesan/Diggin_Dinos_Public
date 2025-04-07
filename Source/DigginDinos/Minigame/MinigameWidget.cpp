@@ -187,6 +187,8 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 			ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
 			ActivePieceButton = nullptr;
 
+			minigameData->Server_UpdatePressedButtons();
+
 			minigameData->PiecesRemaining--;
 			if (minigameData->PiecesRemaining == 0)
 			{
@@ -194,6 +196,49 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 				EndMinigame(false);
 			}
 		}
+	}
+}
+
+void UMinigameWidget::SetPressedButtonsFromServer()
+{
+	for (int i = 0; i < HoveredGridButtons.Num(); i++)
+	{
+		HoveredGridButtons[i]->SetVisibility(ESlateVisibility::Hidden);
+
+		//check if we found a coin
+		for (int j = 0; j < CoinGridButtons.Num(); j++)
+		{
+			if (HoveredGridButtons[i] == CoinGridButtons[j])
+			{
+				NumCoinsRevealed++;
+			}
+		}
+	}
+
+	//If the entire artifact is revealed end the minigame
+	for (int i = 0; i < ArtifactGridButtons.Num(); i++)
+	{
+		if (ArtifactGridButtons[i]->Visibility != ESlateVisibility::Hidden)
+		{
+			break;
+		}
+		else if (i == ArtifactGridButtons.Num() - 1)
+		{
+			EndMinigame(true);
+		}
+	}
+
+	//reset our hovered buttons and active piece button
+	HoveredGridButtons.Empty();
+	//ActivePieceButton->SetPieceCount(ActivePieceButton->GetPieceCount() - 1);
+	//ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
+	//ActivePieceButton = nullptr;
+
+	minigameData->PiecesRemaining--;
+	if (minigameData->PiecesRemaining == 0)
+	{
+		//this should be moved to the data class
+		EndMinigame(false);
 	}
 }
 
@@ -225,6 +270,8 @@ void UMinigameWidget::OnButtonUnhovered(UButtonUserWidget* unhoveredButton)
 	if (button != nullptr)
 	{
 		ResetHoveredButtons();
+		TArray<int> emptyArray;
+		minigameData->Server_UpdateHoveredButtons(emptyArray);
 	}
 }
 
@@ -318,7 +365,7 @@ void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 
 			if (minigameData->NumPlayers == 2)
 			{
-				minigameData->MC_UpdateHoveredButtons(ServerHoveredIndices);
+				minigameData->Server_UpdateHoveredButtons(ServerHoveredIndices);
 			}
 
 			//Set style

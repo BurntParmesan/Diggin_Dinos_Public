@@ -97,7 +97,7 @@ public:
 	void Server_OnInteract(const float distanceToDigsite);
 
 	UFUNCTION(NetMulticast, Reliable)
-	void MC_InitMinigame(AMinigame* game);
+	void MC_InitMinigame();
 
 	UFUNCTION(Client, Reliable)
 	void EndMinigame();

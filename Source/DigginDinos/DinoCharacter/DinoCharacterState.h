@@ -40,6 +40,9 @@ public:
 	UFUNCTION()
 	void OnRepSetPlayerName();
 
+	UFUNCTION()
+	void OnRepSetMinigame();
+
 	void AddMoney(int money);
 	bool SubtractMoney(int money);
 
@@ -55,7 +58,7 @@ private:
 	void SaveDelegateFunction(const FString& SlotName, const int32 UserIndex, bool bSuccess);
 	void HideAutoSaveIcon();
 
-	UPROPERTY(Replicated)
+	UPROPERTY(ReplicatedUsing = OnRepSetMinigame)
 	AMinigame* Minigame;
 
 	UPROPERTY()

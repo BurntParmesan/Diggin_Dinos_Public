@@ -70,6 +70,7 @@ public:
 	//void GenerateArtifacts(ADigSite* digsite);
 
 	void SetHoveredButtonsFromServer(TArray<int> indices);
+	void SetPressedButtonsFromServer();
 
 protected:
 
