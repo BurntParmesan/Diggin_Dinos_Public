@@ -21,6 +21,7 @@ void UPhoneWidget::SetState(EPhoneState newState)
 	//toggles visiblilty based on new state
 	if (newState != state) {
 		state = newState;
+		bool appOpen = false;
 
 		switch (state)
 		{
@@ -34,6 +35,18 @@ void UPhoneWidget::SetState(EPhoneState newState)
 				if (Apps[0] != NULL) {
 					Apps[0]->AppButton->SetFocus();
 					Apps[0]->AppButton->SetKeyboardFocus();
+				}
+			}
+
+			//open first app if nothing is open
+			for (UPhoneApp* app : Apps) {
+				if (app->AppContents->GetState() ==EPhoneAppState::Active) {
+					appOpen = true;
+				}
+			}
+			if (!appOpen) {
+				if (Apps[0] != NULL) {
+					Apps[0]->AppContents->SetState(EPhoneAppState::Active);
 				}
 			}
 			SetKeyboardFocus();

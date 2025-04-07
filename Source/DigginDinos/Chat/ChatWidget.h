@@ -7,6 +7,14 @@
 #include "Components/EditableText.h"
 #include "ChatWidget.generated.h"
 
+UENUM(BlueprintType)
+enum class EChatWidgetState : uint8
+{
+	Active			UMETA(DisplayName = "Active"),
+	Faded			UMETA(DisplayName = "Faded"),
+	Inactive		UMETA(DisplayName = "Inactive")
+};
+
 /**
  * 
  */
@@ -23,16 +31,35 @@ public:
 
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
 	UEditableText* MessageTextBox = nullptr;
-	UPROPERTY(meta = (BindWidget))
 
+	UPROPERTY(meta = (BindWidget))
 	class UListView* MessageListView;
+
+	UPROPERTY(meta = (BindWidget))
+	class UListView* CollapsedMessageListView;
+
+	UPROPERTY(meta = (BindWidget))
+	class UWidgetSwitcher* MessageListSwitcher;
 	UFUNCTION()
 	void SendButtonClicked();
 
 	UFUNCTION()
 	void MessageCommited(const FText& InText, ETextCommit::Type InCommitType);
-
-
 	UFUNCTION()
 	void AddMessage(class UMessageListItemData* message);
+
+	UFUNCTION()
+	void SetState(EChatWidgetState NewState);
+
+	UFUNCTION()
+	void OnTextChanged(const FText& Text);
+
+	UFUNCTION()
+	void OnElementHovered();
+
+protected:
+	UPROPERTY()
+	FTimerHandle ChatStateTimer;
+	UPROPERTY()
+	EChatWidgetState State;
 };

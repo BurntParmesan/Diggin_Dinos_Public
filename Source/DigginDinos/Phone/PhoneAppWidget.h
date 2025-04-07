@@ -44,6 +44,12 @@ public:
 	/// </summary>
 	/// <param name="newState">The EPhoneAppState to switch to</param>
 	void SetState(EPhoneAppState newState);
+
+	/// <summary>
+/// Gets the phones state
+/// </summary>
+/// <param name="newState">The EPhoneAppState</param>
+	EPhoneAppState GetState() { return state; };
 protected:
 	EPhoneAppState state;
 
