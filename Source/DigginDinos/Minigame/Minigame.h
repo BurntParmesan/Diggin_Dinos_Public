@@ -23,6 +23,7 @@ ENUM_RANGE_BY_COUNT(EGamePieceType, EGamePieceType::Count);
 
 class ADigSite;
 class AMinigamePiece;
+class UMinigameWidget;
 
 //This was a UObject, but I couldn;t get it to replicate, so now it isn't, sorry
 UCLASS()
@@ -38,6 +39,9 @@ public:
 	void CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor);
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
+	UFUNCTION(NetMulticast, Reliable)
+	void MC_UpdateHoveredButtons(const TArray<int>& indices);
+
 	UPROPERTY(Replicated)
 	TArray<int> Pieces;
 
@@ -52,4 +56,9 @@ public:
 
 	UPROPERTY(Replicated)
 	EArtifactType Artifact;
+
+	UPROPERTY(Replicated)
+	int NumPlayers;
+
+	UMinigameWidget* widget = nullptr;
 };

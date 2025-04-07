@@ -22,6 +22,8 @@ enum class EDigSiteType : uint8
 	Jungle			UMETA(DisplayName = "Jungle")
 };
 
+class AMinigame;
+
 UCLASS()
 class DIGGINDINOS_API ADigSite : public AActor
 {
@@ -37,13 +39,23 @@ protected:
 
 	EDigSiteType Type;
 
+	//Tracks how many players are currently interacting with the dig site
+	UPROPERTY(Replicated)
+	int NumPlayers = 0;
+
+	AMinigame* Minigame = nullptr;
+
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	
 	void SetDigSiteType(EDigSiteType type);
+	void SetNumPlayers(int num);
+	void SetMinigame(AMinigame* minigame);
 
 	EDigSiteType GetDigSiteType();
+	int GetNumPlayers();
+	AMinigame* GetMinigame();
 
 	/// <summary>
 	/// Resets the digsites state, making it hidden again
@@ -52,12 +64,12 @@ public:
 	void ResetDigSite();
 	UFUNCTION(Server, Reliable)
 	void Server_ResetDigSite();
+
 	/// <summary>
 	/// Reveals the digsite, making it visible and letting the player interact with it. 
 	/// MUST be called from server side.
 	/// </summary>
 	void RevealDigSite();
-
 	UFUNCTION(Server, Reliable)
 	void Server_RevealDigSite();
 
@@ -67,9 +79,12 @@ public:
 	/// </summary>
 	/// <param name="isVisible">Wether or not the digsite should be visible or not</param>
 	void SetVisibility(bool isVisible);
+
 	UFUNCTION()
 	void OnRep_SetVisibility();
+
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
 	// for debugging purposes, ensures the digsite is always visible in the world
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
 	bool OverrideIsVisible;

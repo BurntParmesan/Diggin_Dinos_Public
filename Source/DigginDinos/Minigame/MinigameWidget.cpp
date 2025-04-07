@@ -20,7 +20,6 @@
 #include "ArtifactList.h"
 #include "DigSite.h"
 #include "Minigame.h"
-#include "MinigamePiece.h"
 #include <DinoCharacter.h>
 
 void UMinigameWidget::NativeConstruct()
@@ -248,6 +247,33 @@ void UMinigameWidget::RotateShape()
 	}
 }
 
+void UMinigameWidget::SetHoveredButtonsFromServer(TArray<int> indices)
+{
+	ResetHoveredButtons();
+
+	int gridSize = GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows;
+
+	for (int i = 0; i < indices.Num(); i++)
+	{
+		UMiniGameGridButtonWidget* button;
+		if (indices[i] < gridSize)
+		{
+			button = Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i]));
+		}
+		else
+		{
+			button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i] - gridSize));
+		}
+
+		HoveredGridButtons.Add(button);
+
+		//Set style
+		FButtonStyle style = button->Button->GetStyle();
+		style.Normal = style.Hovered;
+		button->Button->SetStyle(style);
+	}
+}
+
 void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 {
 	if (ActivePieceButton != nullptr)
@@ -273,6 +299,7 @@ void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 		minigameData->CheckIndiciesAreOnGrid(indices, anchorIndex);
 
 		//Get the button at each index and set its style to hovered
+		TArray<int> ServerHoveredIndices;
 		bool mouseIsOnShape = false;
 		for (int i = 0; i < indices.Num(); i++)
 		{
@@ -281,8 +308,18 @@ void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 			if (button->Visibility == ESlateVisibility::Hidden)
 			{
 				button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i]));
+				ServerHoveredIndices.Add(indices[i] + GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
+			}
+			else
+			{
+				ServerHoveredIndices.Add(indices[i]);
 			}
 			HoveredGridButtons.Add(button);
+
+			if (minigameData->NumPlayers == 2)
+			{
+				minigameData->MC_UpdateHoveredButtons(ServerHoveredIndices);
+			}
 
 			//Set style
 			FButtonStyle style = button->Button->GetStyle();

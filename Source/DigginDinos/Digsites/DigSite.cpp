@@ -8,6 +8,7 @@
 
 
 #include "DigSite.h"
+#include "Minigame.h"
 #include "Components/BoxComponent.h"
 #include <Net/UnrealNetwork.h>
 
@@ -48,9 +49,38 @@ void ADigSite::SetDigSiteType(EDigSiteType type)
 	Type = type;
 }
 
+void ADigSite::SetNumPlayers(int num)
+{
+	if (num > 2)
+		num = 2;
+
+	if (num < 1)
+		num = 1;
+
+	NumPlayers = num;
+
+	if (Minigame)
+		Minigame->NumPlayers = num;
+}
+
+void ADigSite::SetMinigame(AMinigame* minigame)
+{
+	Minigame = minigame;
+}
+
 EDigSiteType ADigSite::GetDigSiteType()
 {
 	return Type;
+}
+
+int ADigSite::GetNumPlayers()
+{
+	return NumPlayers;
+}
+
+AMinigame* ADigSite::GetMinigame()
+{
+	return Minigame;
 }
 
 void ADigSite::ResetDigSite()
@@ -63,6 +93,7 @@ void ADigSite::Server_ResetDigSite_Implementation()
 	//hides the digsite and resets its state
 	SetVisibility(false);
 	revealed = false;
+	NumPlayers = 0;
 }
 
 void ADigSite::RevealDigSite()

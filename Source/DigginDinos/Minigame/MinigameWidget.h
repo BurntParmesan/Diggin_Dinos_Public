@@ -69,6 +69,8 @@ public:
 	/// <param name="digsite">determines the drop table of the artifact</param>
 	//void GenerateArtifacts(ADigSite* digsite);
 
+	void SetHoveredButtonsFromServer(TArray<int> indices);
+
 protected:
 
 	/// <summary>

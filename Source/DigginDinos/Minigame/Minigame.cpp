@@ -3,9 +3,8 @@
 #include "Minigame.h"
 #include "GameConstants.h"
 #include "DigSite.h"
-#include "MinigamePiece.h"
+#include "MinigameWidget.h"
 #include <ArtifactList.h>
-#include "Artifact.h"
 #include <Net/UnrealNetwork.h>
 
 #define ActiveArtifact ArtifactList::ArtifactList[Artifact]
@@ -152,6 +151,12 @@ void AMinigame::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetim
     DOREPLIFETIME(AMinigame, CoinIndices);
     DOREPLIFETIME(AMinigame, ArtifactIndices);
     DOREPLIFETIME(AMinigame, Artifact);
+    DOREPLIFETIME(AMinigame, NumPlayers);
+}
+
+void AMinigame::MC_UpdateHoveredButtons_Implementation(const TArray<int>& indices)
+{
+    widget->SetHoveredButtonsFromServer(indices);
 }
 
 
