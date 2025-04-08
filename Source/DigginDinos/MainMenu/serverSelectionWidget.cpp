@@ -15,6 +15,7 @@ void UServerSelectionWidget::NativeConstruct()
 
 	if (JoinButton)
 	{
+		JoinGameDelegate.BindDynamic(this, &UServerSelectionWidget::JoinGame);
 		JoinButton->OnClicked.AddDynamic(this, &UServerSelectionWidget::JoinButtonClicked);
 	}
 	if (RefreshButton)
@@ -54,8 +55,8 @@ void UServerSelectionWidget::SearchForSessions()
 
 void UServerSelectionWidget::BackButtonClicked()
 {
-	//go back to main menu
-	ParentMenu->ShowMainMenu();
+	BindToAnimationFinished(SlideOut, BackButtonDelegate);
+	PlayAnimation(SlideOut, 0.0f, 1, EUMGSequencePlayMode::Forward);
 }
 
 void UServerSelectionWidget::RefreshButtonClicked()
@@ -68,16 +69,8 @@ void UServerSelectionWidget::RefreshButtonClicked()
 
 void UServerSelectionWidget::JoinButtonClicked()
 {
-	if (LastSelectedItem && SessionListView)
-	{
-		int32 ItemIndex = SessionListView->GetIndexForItem(LastSelectedItem);
-		UDiggingGameInstance* GameInstance = Cast<UDiggingGameInstance>(GetGameInstance());
-		//do name stuff here
-		if (GameInstance)
-		{
-			GameInstance->JoinGame(ItemIndex);
-		}
-	}
+	BindToAnimationFinished(SlideOut, JoinGameDelegate);
+	PlayAnimation(SlideOut, 0.0f, 1, EUMGSequencePlayMode::Forward);
 }
 
 void UServerSelectionWidget::OnItemClicked(UObject* ClickedItem)
@@ -103,6 +96,20 @@ void UServerSelectionWidget::OnItemClicked(UObject* ClickedItem)
 	}
 }
 
+void UServerSelectionWidget::JoinGame()
+{
+	if (LastSelectedItem && SessionListView)
+	{
+		int32 ItemIndex = SessionListView->GetIndexForItem(LastSelectedItem);
+		UDiggingGameInstance* GameInstance = Cast<UDiggingGameInstance>(GetGameInstance());
+		//do name stuff here
+		if (GameInstance)
+		{
+			GameInstance->JoinGame(ItemIndex);
+		}
+	}
+}
+
 
 void UServerSelectionWidget::OnFindSessionsComplete(FString Str, int32 Pc, int32 Mc)
 {
@@ -125,9 +132,12 @@ void UServerSelectionWidget::OnFindSessionsComplete(FString Str, int32 Pc, int32
 void UServerSelectionWidget::SetParent(UMainMenuContainerWidget* InParentMenu)
 {
 	ParentMenu = InParentMenu;
+	BackButtonDelegate.BindDynamic(ParentMenu, &UMainMenuContainerWidget::ShowMainMenu);
+
 }
 void UServerSelectionWidget::OnShow()
 {
+	PlayAnimation(Slide, 0.0f, 1, EUMGSequencePlayMode::Forward);
 	JoinButton->SetIsEnabled(false);
 	RefreshButton->SetIsEnabled(false);
 	SearchForSessions();

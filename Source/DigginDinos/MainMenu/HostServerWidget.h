@@ -23,6 +23,15 @@ public:
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
 	class UEditableTextBox* ServerNameTextBox = nullptr;
 
+	UPROPERTY(Transient, meta = (BindWidgetAnim))
+	class UWidgetAnimation* Slide;
+
+	UPROPERTY(Transient, meta = (BindWidgetAnim))
+	class UWidgetAnimation* SlideOut;
+
+	UFUNCTION()
+	void OnShow();
+
 	UFUNCTION()
 	void HostButtonClicked();
 	UFUNCTION()
@@ -32,7 +41,14 @@ public:
 
 	void BackButtonClicked();
 
+	UFUNCTION()
+	void HostServer();
 protected:
 	UPROPERTY()
 	class UMainMenuContainerWidget* ParentMenu;
+
+	UPROPERTY()
+	FWidgetAnimationDynamicEvent BackButtonDelegate;
+	UPROPERTY()
+	FWidgetAnimationDynamicEvent HostGameDelegate;
 };

@@ -5,6 +5,7 @@
 #include "MainMenuContainerWidget.h"
 #include "Components/Button.h"
 #include <Kismet/KismetSystemLibrary.h>
+#include "Animation/WidgetAnimation.h"
 #include <Kismet/GameplayStatics.h>
 void UMainMenuWidget::NativeConstruct()
 {
@@ -27,19 +28,27 @@ void UMainMenuWidget::NativeConstruct()
 void UMainMenuWidget::SetParent(UMainMenuContainerWidget* InParentMenu)
 {
 	ParentMenu = InParentMenu;
+	HostGameDelegate.BindDynamic(ParentMenu, &UMainMenuContainerWidget::ShowHostServer);
+	JoinGameDelegate.BindDynamic(ParentMenu, &UMainMenuContainerWidget::ShowServerSelector);
+
 }
 void UMainMenuWidget::OnShow() 
 {
 	PlayAnimation(Slide, 0.0f, 1, EUMGSequencePlayMode::Forward);
 }
+
 void UMainMenuWidget::NewButtonClicked()
 {
-	ParentMenu->ShowHostServer();
+	UnbindFromAnimationFinished(SlideOut,JoinGameDelegate);
+	BindToAnimationFinished(SlideOut, HostGameDelegate);
+	PlayAnimation(SlideOut, 0.0f, 1, EUMGSequencePlayMode::Forward);
 }
 
 void UMainMenuWidget::LoadButtonClicked()
 {
-	ParentMenu->ShowServerSelector();
+	UnbindFromAnimationFinished(SlideOut, HostGameDelegate);
+	BindToAnimationFinished(SlideOut, JoinGameDelegate);
+	PlayAnimation(SlideOut, 0.0f, 1, EUMGSequencePlayMode::Forward);
 }
 
 void UMainMenuWidget::QuitButtonClicked()

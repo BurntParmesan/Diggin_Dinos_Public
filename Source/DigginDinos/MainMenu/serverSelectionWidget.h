@@ -26,9 +26,11 @@ public:
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
 	class UButton* JoinButton = nullptr;
 
-	//UPROPERTY(meta = (BindWidget))
-	//class UTextBlock* SearchProgress;
+	UPROPERTY(Transient, meta = (BindWidgetAnim))
+	class UWidgetAnimation* Slide;
 
+	UPROPERTY(Transient, meta = (BindWidgetAnim))
+	class UWidgetAnimation* SlideOut;
 
 protected:
 	UFUNCTION()
@@ -44,6 +46,9 @@ protected:
 	UFUNCTION()
 	void OnItemClicked(UObject* ClickedItem);
 
+	UFUNCTION()
+	void JoinGame();
+
 	UPROPERTY(meta = (BindWidget))
 
 	class UListView* SessionListView;
@@ -52,6 +57,12 @@ protected:
 
 	UPROPERTY()
 	class UMainMenuContainerWidget* ParentMenu;
+
+	UPROPERTY()
+	FWidgetAnimationDynamicEvent BackButtonDelegate;
+	UPROPERTY()
+	FWidgetAnimationDynamicEvent JoinGameDelegate;
+
 public:
 	void OnFindSessionsComplete(FString Str, int32 Pc, int32 Mc);
 

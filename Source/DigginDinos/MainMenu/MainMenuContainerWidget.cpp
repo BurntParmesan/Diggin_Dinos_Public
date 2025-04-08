@@ -45,6 +45,7 @@ void UMainMenuContainerWidget::ShowServerSelector()
 
 void UMainMenuContainerWidget::ShowHostServer()
 {
+    HostServerWidget->OnShow();
     WidgetSwitcher->SetActiveWidget(HostServerWidget);
 
 }

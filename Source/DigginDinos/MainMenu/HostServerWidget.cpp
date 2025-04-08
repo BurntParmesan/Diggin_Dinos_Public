@@ -16,6 +16,7 @@ void UHostServerWidget::NativeConstruct()
 
 	if (HostServerButton)
 	{
+		HostGameDelegate.BindDynamic(this, &UHostServerWidget::HostServer);
 		HostServerButton->OnClicked.AddDynamic(this, &UHostServerWidget::HostButtonClicked);
 	}
 	if (BackButton)
@@ -24,7 +25,31 @@ void UHostServerWidget::NativeConstruct()
 	}
 }
 
+void UHostServerWidget::OnShow()
+{
+	PlayAnimation(Slide, 0.0f, 1, EUMGSequencePlayMode::Forward);
+}
+
 void UHostServerWidget::HostButtonClicked()
+{
+	BindToAnimationFinished(SlideOut, HostGameDelegate);
+	PlayAnimation(SlideOut, 0.0f, 1, EUMGSequencePlayMode::Forward);
+}
+
+void UHostServerWidget::SetParent(UMainMenuContainerWidget* InParentMenu)
+{
+	ParentMenu = InParentMenu;
+	BackButtonDelegate.BindDynamic(ParentMenu, &UMainMenuContainerWidget::ShowMainMenu);
+}
+
+void UHostServerWidget::BackButtonClicked()
+{
+	BindToAnimationFinished(SlideOut, BackButtonDelegate);
+	PlayAnimation(SlideOut, 0.0f, 1, EUMGSequencePlayMode::Forward);
+
+}
+
+void UHostServerWidget::HostServer()
 {
 	UDiggingGameInstance* GameInstance = Cast<UDiggingGameInstance>(GetGameInstance());
 	if (GameInstance)
@@ -34,15 +59,4 @@ void UHostServerWidget::HostButtonClicked()
 			GameInstance->HostGame(ServerNameTextBox->GetText().ToString());
 		}
 	}
-}
-
-void UHostServerWidget::SetParent(UMainMenuContainerWidget* InParentMenu)
-{
-	ParentMenu = InParentMenu;
-}
-
-void UHostServerWidget::BackButtonClicked()
-{
-	//go back to main menu
-	ParentMenu->ShowMainMenu();
 }

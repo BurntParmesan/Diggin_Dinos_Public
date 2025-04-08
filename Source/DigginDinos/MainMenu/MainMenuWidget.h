@@ -28,6 +28,10 @@ public:
 	UPROPERTY(Transient, meta = (BindWidgetAnim))
 	class UWidgetAnimation* Slide;
 
+	UPROPERTY(Transient, meta = (BindWidgetAnim))
+	class UWidgetAnimation* SlideOut;
+
+
 	void SetParent(class UMainMenuContainerWidget* InParentMenu);
 
 	UFUNCTION()
@@ -44,4 +48,9 @@ protected:
 
 	UFUNCTION()
 	void QuitButtonClicked();
+
+	UPROPERTY()
+	FWidgetAnimationDynamicEvent HostGameDelegate;
+	UPROPERTY()
+	FWidgetAnimationDynamicEvent JoinGameDelegate;
 };
