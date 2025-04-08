@@ -40,6 +40,10 @@ public:
 
 	UPROPERTY(meta = (BindWidget))
 	class UWidgetSwitcher* MessageListSwitcher;
+
+	UPROPERTY(meta = (BindWidget))
+	class UBorder* HoverBorder;
+
 	UFUNCTION()
 	void SendButtonClicked();
 

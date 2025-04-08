@@ -9,6 +9,7 @@
 #include "Components/ListView.h"
 #include "Components/EditableText.h"
 #include "Components/WidgetSwitcher.h"
+#include "Components/Border.h"
 void UChatWidget::NativeConstruct()
 {
 	if (SendMessageBtn)
@@ -20,6 +21,9 @@ void UChatWidget::NativeConstruct()
 	if (MessageTextBox) {
 		MessageTextBox->OnTextCommitted.AddDynamic(this, &UChatWidget::MessageCommited);
 		MessageTextBox->OnTextChanged.AddDynamic(this, &UChatWidget::OnTextChanged);
+	}
+	if (HoverBorder) {
+		HoverBorder->OnMouseMoveEvent.BindUFunction(this, FName(TEXT("OnElementHovered")));
 	}
 	SetState(EChatWidgetState::Active);
 }
