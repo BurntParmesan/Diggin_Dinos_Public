@@ -88,6 +88,16 @@ void ADinoCharacterState::AsyncSaveGame()
     UGameplayStatics::AsyncSaveGameToSlot(SaveGame, "DinoSave", 0, saveDelegate);
 }
 
+void ADinoCharacterState::Server_UpdatePressedButtons_Implementation()
+{
+    Minigame->MC_UpdatePressedButtons();
+}
+
+void ADinoCharacterState::Server_UpdateHoveredButtons_Implementation(const TArray<int>& indices)
+{
+    Minigame->MC_UpdateHoveredButtons(indices);
+}
+
 void ADinoCharacterState::SaveDelegateFunction(const FString& SlotName, const int32 UserIndex, bool bSuccess)
 {
     FTimerHandle timer;

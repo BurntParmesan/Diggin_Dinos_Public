@@ -17,20 +17,7 @@ AMinigame::AMinigame()
 
 void AMinigame::Init(ADigSite* digsite)
 {
-    //initialize a map for each piece type
-    for (EGamePieceType Val : TEnumRange<EGamePieceType>())
-    {
-        Pieces.Add(0);
-    }
-
-    //Randomize which pieces the player gets for this minigame
-    for (int i = 0; i < GameConstants::NumInitialMiniGamePieces; i++)
-    {
-        int randPiece = FMath::RandRange(0, (int)EGamePieceType::Count -1);
-        Pieces[randPiece] += 1;
-    }
-
-    //Pieces[(int)EGamePieceType::Square] += 1;
+    RandomizePieces();
 
     PiecesRemaining = GameConstants::NumInitialMiniGamePieces;
 
@@ -76,6 +63,24 @@ void AMinigame::Init(ADigSite* digsite)
 
             CoinIndices.Add(index);
         }
+    }
+}
+
+void AMinigame::RandomizePieces()
+{
+    Pieces.Empty();
+
+    //initialize a map for each piece type
+    for (EGamePieceType Val : TEnumRange<EGamePieceType>())
+    {
+        Pieces.Add(0);
+    }
+
+    //Randomize which pieces the player gets for this minigame
+    for (int i = 0; i < GameConstants::NumInitialMiniGamePieces; i++)
+    {
+        int randPiece = FMath::RandRange(0, (int)EGamePieceType::Count - 1);
+        Pieces[randPiece] += 1;
     }
 }
 
@@ -154,15 +159,15 @@ void AMinigame::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetim
     DOREPLIFETIME(AMinigame, NumPlayers);
 }
 
-void AMinigame::Server_UpdateHoveredButtons_Implementation(const TArray<int>& indices)
-{
-    MC_UpdateHoveredButtons(indices);
-}
-
-void AMinigame::Server_UpdatePressedButtons_Implementation()
-{
-    MC_UpdatePressedButtons();
-}
+//void AMinigame::Server_UpdateHoveredButtons_Implementation(const TArray<int>& indices)
+//{
+//    MC_UpdateHoveredButtons(indices);
+//}
+//
+//void AMinigame::Server_UpdatePressedButtons_Implementation()
+//{
+//    MC_UpdatePressedButtons();
+//}
 
 void AMinigame::MC_UpdatePressedButtons_Implementation()
 {

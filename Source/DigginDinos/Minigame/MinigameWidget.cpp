@@ -187,7 +187,7 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 			ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
 			ActivePieceButton = nullptr;
 
-			minigameData->Server_UpdatePressedButtons();
+			PlayerCharacterState->Server_UpdatePressedButtons();
 
 			minigameData->PiecesRemaining--;
 			if (minigameData->PiecesRemaining == 0)
@@ -242,6 +242,11 @@ void UMinigameWidget::SetPressedButtonsFromServer()
 	}
 }
 
+void UMinigameWidget::SetCharacterState(ADinoCharacterState* state)
+{
+	PlayerCharacterState = state;
+}
+
 void UMinigameWidget::OnButtonHovered(UButtonUserWidget* hoveredButton)
 {
 	if (ActivePieceButton != nullptr)
@@ -271,7 +276,7 @@ void UMinigameWidget::OnButtonUnhovered(UButtonUserWidget* unhoveredButton)
 	{
 		ResetHoveredButtons();
 		TArray<int> emptyArray;
-		minigameData->Server_UpdateHoveredButtons(emptyArray);
+		PlayerCharacterState->Server_UpdateHoveredButtons(emptyArray);
 	}
 }
 
@@ -365,7 +370,7 @@ void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 
 			if (minigameData->NumPlayers == 2)
 			{
-				minigameData->Server_UpdateHoveredButtons(ServerHoveredIndices);
+				PlayerCharacterState->Server_UpdateHoveredButtons(ServerHoveredIndices);
 			}
 
 			//Set style

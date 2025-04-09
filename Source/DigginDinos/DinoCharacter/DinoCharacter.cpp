@@ -168,7 +168,6 @@ void ADinoCharacter::Server_OnInteract_Implementation(const float distanceToDigs
 	else if (TrackedSite != nullptr && distanceToDigsite <= GameConstants::DigSiteInteractDistance && TrackedSite->GetNumPlayers() == 1)
 	{
 		TrackedSite->SetNumPlayers(2);
-		//TrackedSite->GetMinigame()->SetOwner(this);
 		GetPlayerState<ADinoCharacterState>()->SetMinigame(TrackedSite->GetMinigame());
 
 		if (HasAuthority())
@@ -188,13 +187,17 @@ void ADinoCharacter::MC_InitMinigame_Implementation()
 		UMinigameWidget* minigameWidget = CreateWidget<UMinigameWidget>(GetWorld(), MinigameWidgetTemplate);
 		auto* minigame = GetPlayerState<ADinoCharacterState>()->GetMinigame();
 		if (minigame) {
+			minigame->RandomizePieces();
+
 			minigame->widget = minigameWidget;
 			minigameWidget->AddToViewport();
 			minigameWidget->Init(minigame);
-			minigame->SetOwner(this);
+			minigameWidget->SetCharacterState(Cast<ADinoCharacterState>(GetPlayerState()));
 			GetPlayerState<ADinoCharacterState>()->MinigameWidget = minigameWidget;
+
 			rootWidget->SetVisibility(ESlateVisibility::Collapsed);
 			Client_StopBoneMeter();
+
 			GetController<ADinoController>()->StartMinigame();
 		}
 	}

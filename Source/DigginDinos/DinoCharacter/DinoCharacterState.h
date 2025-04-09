@@ -48,6 +48,12 @@ public:
 
 	void AsyncSaveGame();
 
+	UFUNCTION(Server, Reliable)
+	void Server_UpdatePressedButtons();
+
+	UFUNCTION(Server, Reliable)
+	void Server_UpdateHoveredButtons(const TArray<int>& indices);
+
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 protected:
