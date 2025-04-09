@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <diagram program="umlet" version="15.1">
   <help_text/>
-  <zoom_level>7</zoom_level>
+  <zoom_level>6</zoom_level>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>924</x>
-      <y>154</y>
-      <w>259</w>
-      <h>84</h>
+      <x>690</x>
+      <y>252</y>
+      <w>222</w>
+      <h>72</h>
     </coordinates>
     <panel_attributes>UPhoneContainerWidget
 --
@@ -23,10 +23,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1176</x>
-      <y>182</y>
-      <w>112</w>
-      <h>28</h>
+      <x>906</x>
+      <y>276</y>
+      <w>96</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
@@ -36,10 +36,10 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1379</x>
-      <y>301</y>
-      <w>28</w>
-      <h>203</h>
+      <x>1080</x>
+      <y>378</y>
+      <w>24</w>
+      <h>174</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
 m1=1
@@ -49,10 +49,10 @@ m2=*</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>798</x>
-      <y>378</y>
-      <w>147</w>
-      <h>28</h>
+      <x>582</x>
+      <y>444</y>
+      <w>126</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>ACharacter
 --</panel_attributes>
@@ -61,10 +61,10 @@ m2=*</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>686</x>
-      <y>490</y>
-      <w>385</w>
-      <h>175</h>
+      <x>486</x>
+      <y>540</y>
+      <w>330</w>
+      <h>408</h>
     </coordinates>
     <panel_attributes>ADinoCharacter
 --
@@ -76,21 +76,48 @@ m2=*</panel_attributes>
 +rootWidget: URootUserWidget*
 +DinoMesh: TObjectPtr&lt;UMeshComponent&gt;
 +PhoneMesh: TObjectPtr&lt;UMeshComponent&gt;
++closetApp: UClosetPhoneApp*
++NamePlate: UWidgetComponent*
++MinigameWidgetTemplate: TSubclassOf&lt;UUserWidget&gt;
 --
 #BeginPlay(): void
-+Tick(float DeltaTime): void
-+SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent): void
 +ADinoCharacter(): void
-+TogglePhoneMesh(): void</panel_attributes>
++OnRep_PhoneVisibilityUpdate(): void
++OnPlayerStateChanged(APlayerState*, APlayerState*): void
++Tick(float DeltaTime): void
+SetupPlayerInputComponent(UInputComponent*): void
++TogglePhoneMesh(): void
++MC_TogglePhoneMesh(): void
++SetSprintState(bool): void
++Server_SetSprintState(bool): void
++GetLifetimeReplicatedProps(TArray&lt;FLifetimeProperty&gt;&amp;): void
++OnInteract(): void
++Server_OnInteract(float): void
++MC_InitMinigame(): void
++EndMinigame(): void
++TrackNearestDigsite(): void
++Server_TrackNearestDigsite(): void
++ClearTrackedDigsite(): void
++Server_ClearTrackedDigsite(): void
++RevealTrackedDigsite(): void
++Server_RevealTrackedDigsite(): void
++Client_StopBoneMeter(): void
++Server_SetDinoModel(UStaticMesh*): void
++MC_SetDinoModel(UStaticMesh*): void
++Server_SetDinoMesh(UMaterial*): void
++MC_SetDinoMesh(UMaterial*): void
++MC_SetNameplateText(FString&amp;): void
++Server_SendMessage(FString&amp;): void
++MC_SendMessage(const FString&amp;): void</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>868</x>
-      <y>399</y>
-      <w>21</w>
-      <h>105</h>
+      <x>642</x>
+      <y>462</y>
+      <w>18</w>
+      <h>90</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;130.0</additional_attributes>
@@ -98,10 +125,10 @@ m2=*</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1064</x>
-      <y>539</y>
-      <w>175</w>
-      <h>28</h>
+      <x>810</x>
+      <y>582</y>
+      <w>150</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=*
@@ -111,10 +138,10 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1036</x>
-      <y>231</y>
-      <w>28</w>
-      <h>273</h>
+      <x>786</x>
+      <y>318</y>
+      <w>24</w>
+      <h>234</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
@@ -124,10 +151,10 @@ m2=1</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>245</x>
-      <y>490</y>
-      <w>273</w>
-      <h>434</h>
+      <x>0</x>
+      <y>540</y>
+      <w>234</w>
+      <h>372</h>
     </coordinates>
     <panel_attributes>ADinoController
 --
@@ -144,9 +171,11 @@ m2=1</panel_attributes>
 +InteractAction :  UInputAction *
 +PhoneToggleAction :  UInputAction *
 +MinigameRotateAction :  UInputAction *
++OpenChatAction : UInputAction*
 -DinoCharacter : ADinoCharacter*
 -InputSubsystem : UEnhancedInputLocalPlayerSubsystem*
 -IsLookActive : Bool
+-InvertLookY : Bool
 --
 +ADinoController()
 #BeginPlay(): void
@@ -166,6 +195,7 @@ m2=1</panel_attributes>
 #OnInteract(FInputActionValue&amp;): void
 #OnPhoneToggle(FInputActionValue&amp;): void
 #OnMinigameRotate(FInputActionValue&amp;): void
+#OnOpenChat(FInputActionValue&amp;): void
 +StartMinigame() : void
 +EndMinigame() : void</panel_attributes>
     <additional_attributes/>
@@ -173,10 +203,10 @@ m2=1</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>308</x>
-      <y>378</y>
-      <w>147</w>
-      <h>28</h>
+      <x>54</x>
+      <y>450</y>
+      <w>126</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>APlayerController
 --</panel_attributes>
@@ -185,34 +215,34 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>371</x>
-      <y>399</y>
-      <w>21</w>
-      <h>105</h>
+      <x>108</x>
+      <y>468</y>
+      <w>18</w>
+      <h>84</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;130.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;120.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>511</x>
-      <y>546</y>
-      <w>189</w>
-      <h>28</h>
+      <x>228</x>
+      <y>588</y>
+      <w>270</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=1</panel_attributes>
-    <additional_attributes>10.0;10.0;250.0;10.0</additional_attributes>
+    <additional_attributes>10.0;10.0;430.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>686</x>
-      <y>693</y>
-      <w>196</w>
-      <h>112</h>
+      <x>276</x>
+      <y>774</y>
+      <w>168</w>
+      <h>96</h>
     </coordinates>
     <panel_attributes>DinoConstants
 --
@@ -229,51 +259,51 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>511</x>
-      <y>756</y>
-      <w>189</w>
-      <h>21</h>
+      <x>228</x>
+      <y>828</y>
+      <w>60</w>
+      <h>18</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;.</panel_attributes>
-    <additional_attributes>250.0;10.0;10.0;10.0</additional_attributes>
+    <additional_attributes>80.0;10.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>497</x>
-      <y>273</y>
-      <w>245</w>
-      <h>98</h>
+      <x>324</x>
+      <y>354</y>
+      <w>210</w>
+      <h>84</h>
     </coordinates>
     <panel_attributes>ADiggingGameModeBase
 --
-+DigSiteTemplate: TSubclassOf&lt;class ADigSite&gt;
--DigSiteManager: CDigSiteManager*
--Character: ADinoCharacter*
+-PlayerControllerList: TArray&lt;ADinoController*&gt;
++MaxPlayerNum: int32
 --
 +ADiggingGameModeBase(): void
 +GetDigSiteManager(): CDigSiteManager*
-#BeginPlay(): void</panel_attributes>
+#BeginPlay(): void
+#PostLogin(APlayerController*): void</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>763</x>
-      <y>658</y>
-      <w>21</w>
-      <h>49</h>
+      <x>438</x>
+      <y>816</y>
+      <w>60</w>
+      <h>18</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;.</panel_attributes>
-    <additional_attributes>10.0;50.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;10.0;80.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>532</x>
-      <y>420</y>
-      <w>147</w>
-      <h>28</h>
+      <x>354</x>
+      <y>480</y>
+      <w>126</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>AGameModeBase
 --</panel_attributes>
@@ -282,10 +312,10 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>602</x>
-      <y>364</y>
-      <w>21</w>
-      <h>70</h>
+      <x>414</x>
+      <y>432</y>
+      <w>18</w>
+      <h>60</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
     <additional_attributes>10.0;80.0;10.0;10.0</additional_attributes>
@@ -293,28 +323,40 @@ m2=1</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>896</x>
-      <y>805</y>
-      <w>245</w>
-      <h>56</h>
+      <x>936</x>
+      <y>834</y>
+      <w>252</w>
+      <h>186</h>
     </coordinates>
     <panel_attributes>ADinoCharacterState
 --
--Minigame : UMinigameWidget* 
+-Minigame : AMinigame* 
+-SaveGame: UDinoSaveGame* 
++TrackedDigSite: ADigSite*
++IsPhoneOpen: bool
++MinigameWidget: UMinigameWidget*
 --
 +ADinoCharacterState(): void
-+ GetMinigame() : UMinigameWidget*
-+SetMinigame(UMinigameWidget* minigame) : void
-</panel_attributes>
++ GetMinigame() : AMinigame*
++SetMinigame(AMinigame* minigame) : void
++SaveArtifact(EArtifactType, int): void
++OnRepSetMinigame(): void
++AddMoney(int): void
++SubtractMoney(int): bool
++AsyncSaveGame(): void
++GetLifetimeReplicatedProps(TArray&lt;FLifetimeProperty&gt;&amp;): void
+#BeginPlay(): void
+-SaveDelegateFunction(FString&amp;,int32,bool): void
+-HideAutoSaveIcon(): void</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>952</x>
-      <y>707</y>
-      <w>147</w>
-      <h>28</h>
+      <x>984</x>
+      <y>750</y>
+      <w>126</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>APlayerState
 --</panel_attributes>
@@ -323,10 +365,10 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1022</x>
-      <y>728</y>
-      <w>21</w>
-      <h>91</h>
+      <x>1044</x>
+      <y>768</y>
+      <w>18</w>
+      <h>78</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;110.0</additional_attributes>
@@ -334,10 +376,10 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>735</x>
-      <y>336</y>
-      <w>56</w>
-      <h>168</h>
+      <x>528</x>
+      <y>408</y>
+      <w>48</w>
+      <h>144</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
@@ -347,10 +389,10 @@ m2=1</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>777</x>
-      <y>63</y>
-      <w>301</w>
-      <h>63</h>
+      <x>564</x>
+      <y>174</y>
+      <w>258</w>
+      <h>54</h>
     </coordinates>
     <panel_attributes>URootUserWidget
 --
@@ -361,10 +403,10 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>784</x>
-      <y>119</y>
-      <w>28</w>
-      <h>385</h>
+      <x>570</x>
+      <y>222</y>
+      <w>24</w>
+      <h>330</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
@@ -374,10 +416,10 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1071</x>
-      <y>98</y>
-      <w>98</w>
-      <h>70</h>
+      <x>816</x>
+      <y>204</y>
+      <w>84</w>
+      <h>60</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
@@ -387,10 +429,10 @@ m2=1</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>1274</x>
-      <y>154</y>
-      <w>238</w>
-      <h>154</h>
+      <x>990</x>
+      <y>252</y>
+      <w>204</w>
+      <h>132</h>
     </coordinates>
     <panel_attributes>UPhoneWidget
 --
@@ -411,10 +453,10 @@ m2=1</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>1225</x>
-      <y>490</y>
-      <w>329</w>
-      <h>105</h>
+      <x>948</x>
+      <y>540</y>
+      <w>282</w>
+      <h>90</h>
     </coordinates>
     <panel_attributes>/UPhoneApp/
 --
@@ -427,5 +469,73 @@ m2=1</panel_attributes>
 --
 +Init(): void</panel_attributes>
     <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>810</x>
+      <y>888</y>
+      <w>138</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;.
+double check this relationship</panel_attributes>
+    <additional_attributes>210.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>522</x>
+      <y>1002</y>
+      <w>252</w>
+      <h>108</h>
+    </coordinates>
+    <panel_attributes>ADiggingGameStateBase
+--
++DigSiteManagerTemplate: TSubclassOf&lt;ADigSiteManager&gt;
++ChatManagerTemplate: TSubclassOf&lt;AChatManager&gt;
+-DigSiteManager: ADigSiteManager*
+-ChatManager: AChatManager*
+--
++ADiggingGameStateBase(): void
++GetDigSiteManager(): ADigSiteManager*
++GetChatManager(): AChatManager*
+#BeginPlay(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>570</x>
+      <y>1140</y>
+      <w>126</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>AGameStateBase
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>630</x>
+      <y>1104</y>
+      <w>18</w>
+      <h>48</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;60.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>636</x>
+      <y>942</y>
+      <w>126</w>
+      <h>72</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;.
+double check this relationship</panel_attributes>
+    <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
   </element>
 </diagram>

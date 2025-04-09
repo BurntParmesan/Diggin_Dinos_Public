@@ -13,8 +13,7 @@
 #include <DinoCharacterState.h>
 #include "DinoCharacter.h"
 
-ADiggingGameModeBase::ADiggingGameModeBase(): 
-	Character(nullptr)
+ADiggingGameModeBase::ADiggingGameModeBase()
 {
 }
 

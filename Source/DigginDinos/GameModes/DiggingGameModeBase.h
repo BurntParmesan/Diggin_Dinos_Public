@@ -25,11 +25,6 @@ public:
 	/// Constructor
 	/// </summary>
 	ADiggingGameModeBase();
-
-
-
-
-
 protected:
 	/// <summary>
 	/// Instanciates digsite manager
@@ -40,7 +35,6 @@ protected:
 
 private:
 
-	UPROPERTY() ADinoCharacter* Character;
 	UPROPERTY()
 	TArray<ADinoController*> PlayerControllerList;
 
