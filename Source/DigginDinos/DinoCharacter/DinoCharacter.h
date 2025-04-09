@@ -87,12 +87,16 @@ public:
 	void Server_SetSprintState(bool isSprinting);
 
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
 	UFUNCTION(Client, Reliable)
 
 	void OnInteract();
 
 	UFUNCTION(Server, Reliable)
 	void Server_OnInteract(const float distanceToDigsite);
+
+	UFUNCTION(NetMulticast, Reliable)
+	void MC_InitMinigame();
 
 	UFUNCTION(Client, Reliable)
 	void EndMinigame();

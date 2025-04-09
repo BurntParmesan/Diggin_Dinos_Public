@@ -19,6 +19,7 @@ class UButtonUserWidget;
 class UMiniGamePieceButtonWidget;
 class UMiniGameGridButtonWidget;
 class ADigSite;
+class ADinoCharacterState;
 UCLASS()
 class DIGGINDINOS_API UMinigameWidget : public UUserWidget
 {
@@ -69,6 +70,11 @@ public:
 	/// <param name="digsite">determines the drop table of the artifact</param>
 	//void GenerateArtifacts(ADigSite* digsite);
 
+	void SetHoveredButtonsFromServer(TArray<int> indices);
+	void SetPressedButtonsFromServer();
+
+	void SetCharacterState(ADinoCharacterState* state);
+
 protected:
 
 	/// <summary>
@@ -113,6 +119,7 @@ protected:
 	//int PiecesRemaining = 0;
 
 	AMinigame* minigameData;
+	ADinoCharacterState* PlayerCharacterState;
 
 	EArtifactType ArtifactType;
 	int NumCoinsRevealed = 0;

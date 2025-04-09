@@ -186,6 +186,8 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 			ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
 			ActivePieceButton = nullptr;
 
+			PlayerCharacterState->Server_UpdatePressedButtons();
+
 			minigameData->PiecesRemaining--;
 			if (minigameData->PiecesRemaining == 0)
 			{
@@ -194,6 +196,54 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 			}
 		}
 	}
+}
+
+void UMinigameWidget::SetPressedButtonsFromServer()
+{
+	for (int i = 0; i < HoveredGridButtons.Num(); i++)
+	{
+		HoveredGridButtons[i]->SetVisibility(ESlateVisibility::Hidden);
+
+		//check if we found a coin
+		for (int j = 0; j < CoinGridButtons.Num(); j++)
+		{
+			if (HoveredGridButtons[i] == CoinGridButtons[j])
+			{
+				NumCoinsRevealed++;
+			}
+		}
+	}
+
+	//If the entire artifact is revealed end the minigame
+	for (int i = 0; i < ArtifactGridButtons.Num(); i++)
+	{
+		if (ArtifactGridButtons[i]->Visibility != ESlateVisibility::Hidden)
+		{
+			break;
+		}
+		else if (i == ArtifactGridButtons.Num() - 1)
+		{
+			EndMinigame(true);
+		}
+	}
+
+	//reset our hovered buttons and active piece button
+	HoveredGridButtons.Empty();
+	//ActivePieceButton->SetPieceCount(ActivePieceButton->GetPieceCount() - 1);
+	//ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
+	//ActivePieceButton = nullptr;
+
+	minigameData->PiecesRemaining--;
+	if (minigameData->PiecesRemaining == 0)
+	{
+		//this should be moved to the data class
+		EndMinigame(false);
+	}
+}
+
+void UMinigameWidget::SetCharacterState(ADinoCharacterState* state)
+{
+	PlayerCharacterState = state;
 }
 
 void UMinigameWidget::OnButtonHovered(UButtonUserWidget* hoveredButton)
@@ -224,6 +274,8 @@ void UMinigameWidget::OnButtonUnhovered(UButtonUserWidget* unhoveredButton)
 	if (button != nullptr)
 	{
 		ResetHoveredButtons();
+		TArray<int> emptyArray;
+		PlayerCharacterState->Server_UpdateHoveredButtons(emptyArray);
 	}
 }
 
@@ -243,6 +295,33 @@ void UMinigameWidget::RotateShape()
 	if (LastAnchorIndex != -1)
 	{
 		FindHoveredGridButtons(LastAnchorIndex);
+	}
+}
+
+void UMinigameWidget::SetHoveredButtonsFromServer(TArray<int> indices)
+{
+	ResetHoveredButtons();
+
+	int gridSize = GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows;
+
+	for (int i = 0; i < indices.Num(); i++)
+	{
+		UMiniGameGridButtonWidget* button;
+		if (indices[i] < gridSize)
+		{
+			button = Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i]));
+		}
+		else
+		{
+			button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i] - gridSize));
+		}
+
+		HoveredGridButtons.Add(button);
+
+		//Set style
+		FButtonStyle style = button->Button->GetStyle();
+		style.Normal = style.Hovered;
+		button->Button->SetStyle(style);
 	}
 }
 
@@ -271,6 +350,7 @@ void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 		minigameData->CheckIndiciesAreOnGrid(indices, anchorIndex);
 
 		//Get the button at each index and set its style to hovered
+		TArray<int> ServerHoveredIndices;
 		bool mouseIsOnShape = false;
 		for (int i = 0; i < indices.Num(); i++)
 		{
@@ -279,8 +359,18 @@ void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 			if (button->Visibility == ESlateVisibility::Hidden)
 			{
 				button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i]));
+				ServerHoveredIndices.Add(indices[i] + GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
+			}
+			else
+			{
+				ServerHoveredIndices.Add(indices[i]);
 			}
 			HoveredGridButtons.Add(button);
+
+			if (minigameData->NumPlayers == 2)
+			{
+				PlayerCharacterState->Server_UpdateHoveredButtons(ServerHoveredIndices);
+			}
 
 			//Set style
 			FButtonStyle style = button->Button->GetStyle();

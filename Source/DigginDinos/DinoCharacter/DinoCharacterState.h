@@ -38,10 +38,19 @@ public:
 	void SetMinigame(AMinigame* minigame);
 	void SaveArtifact(EArtifactType artifact, int numCoins = 0);
 
+	UFUNCTION()
+	void OnRepSetMinigame();
+
 	void AddMoney(int money);
 	bool SubtractMoney(int money);
 
 	void AsyncSaveGame();
+
+	UFUNCTION(Server, Reliable)
+	void Server_UpdatePressedButtons();
+
+	UFUNCTION(Server, Reliable)
+	void Server_UpdateHoveredButtons(const TArray<int>& indices);
 
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
@@ -53,7 +62,7 @@ private:
 	void SaveDelegateFunction(const FString& SlotName, const int32 UserIndex, bool bSuccess);
 	void HideAutoSaveIcon();
 
-	UPROPERTY(Replicated)
+	UPROPERTY(ReplicatedUsing = OnRepSetMinigame)
 	AMinigame* Minigame;
 
 	UPROPERTY()
