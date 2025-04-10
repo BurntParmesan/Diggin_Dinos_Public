@@ -28,11 +28,25 @@ public:
 
 	//materials
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Materials)
-	UMaterial* RedMaterial;
+	UMaterial* TRexRedMaterial;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Materials)
-	UMaterial* GreenMaterial;
+	UMaterial* TRexGreenMaterial;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Materials)
-	UMaterial* BlueMaterial;
+	UMaterial* TRexBlueMaterial;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Materials)
+	UMaterial* DiploRedMaterial;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Materials)
+	UMaterial* DiploGreenMaterial;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Materials)
+	UMaterial* DiploBlueMaterial;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Materials)
+	UMaterial* TricRedMaterial;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Materials)
+	UMaterial* TricGreenMaterial;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Materials)
+	UMaterial* TricBlueMaterial;
 
 	//meshes
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Meshes)

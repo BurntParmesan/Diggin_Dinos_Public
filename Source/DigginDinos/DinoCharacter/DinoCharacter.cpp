@@ -260,6 +260,8 @@ void ADinoCharacter::Server_SetDinoModel_Implementation(UStaticMesh* newMesh)
 void ADinoCharacter::MC_SetDinoModel_Implementation(UStaticMesh* newMesh)
 {
 	GetComponentByClass<UStaticMeshComponent>()->SetStaticMesh(newMesh);
+	PhoneMesh->DetachFromParent();
+	PhoneMesh->AttachToComponent(GetComponentByClass<UStaticMeshComponent>(),FAttachmentTransformRules::SnapToTargetNotIncludingScale, FName("PhoneSocket"));
 }
 
 void ADinoCharacter::Server_RevealTrackedDigsite_Implementation()

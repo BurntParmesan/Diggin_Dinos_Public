@@ -37,8 +37,14 @@ void UClosetPhoneAppWidget::Init()
 void UClosetPhoneAppWidget::ApplyRed()
 {
 	UClosetPhoneApp* parent = static_cast<UClosetPhoneApp*>(parentApp);
-	//parent->character->GetComponentByClass <UStaticMeshComponent>()->SetMaterial(0, RedMaterial);
-	parent->character->Server_SetDinoMesh(RedMaterial);
+	if (parent->character->GetComponentByClass<UStaticMeshComponent>()->GetStaticMesh() == TricMesh) {
+		parent->character->Server_SetDinoMesh(TricRedMaterial);
+	}
+	else if (parent->character->GetComponentByClass<UStaticMeshComponent>()->GetStaticMesh() == DiploMesh) {
+		parent->character->Server_SetDinoMesh(DiploRedMaterial);
+	}else if (parent->character->GetComponentByClass<UStaticMeshComponent>()->GetStaticMesh() == TrexMesh) {
+		parent->character->Server_SetDinoMesh(TRexRedMaterial);
+	}
 
 	ColourTxtBlock->SetText(RedTxt);
 }
@@ -47,7 +53,15 @@ void UClosetPhoneAppWidget::ApplyGreen()
 {
 	UClosetPhoneApp* parent = static_cast<UClosetPhoneApp*>(parentApp);
 	//parent->character->GetComponentByClass<UStaticMeshComponent>()->SetMaterial(0, GreenMaterial);
-	parent->character->Server_SetDinoMesh(GreenMaterial);
+	if (parent->character->GetComponentByClass<UStaticMeshComponent>()->GetStaticMesh() == TricMesh) {
+		parent->character->Server_SetDinoMesh(TricGreenMaterial);
+	}
+	else if (parent->character->GetComponentByClass<UStaticMeshComponent>()->GetStaticMesh() == DiploMesh) {
+		parent->character->Server_SetDinoMesh(DiploGreenMaterial);
+	}
+	else if (parent->character->GetComponentByClass<UStaticMeshComponent>()->GetStaticMesh() == TrexMesh) {
+		parent->character->Server_SetDinoMesh(TRexGreenMaterial);
+	}
 
 	ColourTxtBlock->SetText(GreenTxt);
 }
@@ -55,9 +69,15 @@ void UClosetPhoneAppWidget::ApplyGreen()
 void UClosetPhoneAppWidget::ApplyBlue()
 {
 	UClosetPhoneApp* parent = static_cast<UClosetPhoneApp*>(parentApp);
-	//parent->character->GetComponentByClass<UStaticMeshComponent>()->SetMaterial(0, BlueMaterial);
-	parent->character->Server_SetDinoMesh(BlueMaterial);
-
+	if (parent->character->GetComponentByClass<UStaticMeshComponent>()->GetStaticMesh() == TricMesh) {
+		parent->character->Server_SetDinoMesh(TricBlueMaterial);
+	}
+	else if (parent->character->GetComponentByClass<UStaticMeshComponent>()->GetStaticMesh() == DiploMesh) {
+		parent->character->Server_SetDinoMesh(DiploBlueMaterial);
+	}
+	else if (parent->character->GetComponentByClass<UStaticMeshComponent>()->GetStaticMesh() == TrexMesh) {
+		parent->character->Server_SetDinoMesh(TRexBlueMaterial);
+	}
 	ColourTxtBlock->SetText(BlueTxt);
 }
 
@@ -66,7 +86,7 @@ void UClosetPhoneAppWidget::ApplyTrex()
 	UClosetPhoneApp* parent = static_cast<UClosetPhoneApp*>(parentApp);
 	//parent->character->GetComponentByClass<UStaticMeshComponent>()->SetStaticMesh(TrexMesh);
 	parent->character->Server_SetDinoModel(TrexMesh);
-
+	ApplyRed();
 	DinoTxtBlock->SetText(TrexTxt);
 }
 
@@ -75,6 +95,9 @@ void UClosetPhoneAppWidget::ApplyDiplo()
 	UClosetPhoneApp* parent = static_cast<UClosetPhoneApp*>(parentApp);
 	//parent->character->GetComponentByClass<UStaticMeshComponent>()->SetStaticMesh(DiploMesh);
 	parent->character->Server_SetDinoModel(DiploMesh);
+
+	ApplyBlue();
+
 	DinoTxtBlock->SetText(DiploTxt);
 }
 
@@ -83,6 +106,8 @@ void UClosetPhoneAppWidget::ApplyTric()
 	UClosetPhoneApp* parent = static_cast<UClosetPhoneApp*>(parentApp);
 	//parent->character->GetComponentByClass<UStaticMeshComponent>()->SetStaticMesh(TricMesh);
 	parent->character->Server_SetDinoModel(TricMesh);
+
+	ApplyRed();
 
 	DinoTxtBlock->SetText(TricTxt);
 }
