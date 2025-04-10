@@ -55,6 +55,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Templates")
 	TSubclassOf<UUserWidget> MinigameWidgetTemplate;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	class UNiagaraComponent* particleEmitter;
+
 	UFUNCTION()
 	void OnRep_PhoneVisibilityUpdate();
 

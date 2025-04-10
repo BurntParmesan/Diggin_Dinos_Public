@@ -28,6 +28,9 @@
 #include "DinoController.h"
 #include "Engine/GameEngine.h"
 #include "NameplateWidget.h"
+#include "NiagaraComponent.h"
+#include "NiagaraFunctionLibrary.h"
+
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
@@ -66,6 +69,11 @@ ADinoCharacter::ADinoCharacter() :
 
 	NamePlate = CreateDefaultSubobject<UWidgetComponent>("Name Plate");
 	NamePlate->SetupAttachment(RootComponent);
+
+	particleEmitter = CreateDefaultSubobject<UNiagaraComponent>("Particle Emitter");
+	particleEmitter->SetupAttachment(RootComponent);
+	particleEmitter->Deactivate();
+
 	//I think these are true by default but just to be sure
 	SetReplicates(true);
 	SetReplicateMovement(true);
@@ -101,6 +109,7 @@ void ADinoCharacter::BeginPlay()
 	//else if (HasAuthority()) {
 	//	MC_SetNameplateText(GetPlayerState<ADinoCharacterState>()->GetPlayerName());
 	//}
+	particleEmitter->Deactivate();
 
 }
 
@@ -139,9 +148,11 @@ void ADinoCharacter::Server_SetSprintState_Implementation(bool isSprinting)
 {
 	if (isSprinting) {
 		GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxRunSpeed;
+		particleEmitter->Activate();
 	}
 	else {
 		GetCharacterMovement()->MaxWalkSpeed = DinoConstants::MaxWalkSpeed;
+		particleEmitter->Deactivate();
 	}
 }
 
