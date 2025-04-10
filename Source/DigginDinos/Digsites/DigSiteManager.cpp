@@ -112,13 +112,13 @@ void ADigSiteManager::MoveDigSite(ADigSite* DigSite)
 
 	//moves the dig site to a new empty spawn point and hides it
 	DigSite->SetActorLocation(newPos);
-	DigSite->ResetDigSite();
+	//DigSite->ResetDigSite();
 }
 
-ADigSite* ADigSiteManager::GetNearestValidDigSiteToPlayer(ADinoCharacter* Player)
+ADigSite* ADigSiteManager::GetNearestValidDigSiteToPlayer(ADinoCharacter* Player, float validDistance)
 {
 	ADigSite* NearestSite = nullptr;
-	float DistToNearestSite = GameConstants::DigSiteMinDetectionDistance * 100;
+	float DistToNearestSite = INT_MAX;
 
 	//loops through all digsites and returns the closest one to the player that is farther than the minimum detection distance
 	for (auto pair : DigSites)
@@ -127,7 +127,7 @@ ADigSite* ADigSiteManager::GetNearestValidDigSiteToPlayer(ADinoCharacter* Player
 		{
 			float dist = Player->GetDistanceTo(pair.Value[i]);
 
-			if (dist < DistToNearestSite && dist > GameConstants::DigSiteMinDetectionDistance)
+			if (dist < DistToNearestSite && dist > validDistance)
 			{
 				NearestSite = pair.Value[i];
 				DistToNearestSite = dist;

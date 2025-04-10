@@ -10,6 +10,8 @@
 #include "DigSite.h"
 #include "Minigame.h"
 #include "Components/BoxComponent.h"
+#include "DiggingGameStateBase.h"
+#include "DigSiteManager.h"
 #include <Net/UnrealNetwork.h>
 
 // Sets default values
@@ -94,6 +96,7 @@ void ADigSite::Server_ResetDigSite_Implementation()
 	SetVisibility(false);
 	revealed = false;
 	NumPlayers = 0;
+	Cast<ADiggingGameStateBase>(GetWorld()->GetGameState())->GetDigSiteManager()->MoveDigSite(this);
 }
 
 void ADigSite::RevealDigSite()

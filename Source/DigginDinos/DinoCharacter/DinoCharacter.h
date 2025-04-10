@@ -93,10 +93,13 @@ public:
 	void OnInteract();
 
 	UFUNCTION(Server, Reliable)
-	void Server_OnInteract(const float distanceToDigsite);
+	void Server_OnInteract(ADigSite* interactedSite);
+
+	UFUNCTION(Server,Reliable)
+	void Server_FindInteractedDigSite();
 
 	UFUNCTION(NetMulticast, Reliable)
-	void MC_InitMinigame();
+	void MC_InitMinigame(const bool isPlayer1);
 
 	UFUNCTION(Client, Reliable)
 	void EndMinigame();

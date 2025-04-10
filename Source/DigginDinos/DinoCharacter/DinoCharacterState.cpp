@@ -112,7 +112,17 @@ void ADinoCharacterState::HideAutoSaveIcon()
 
 void ADinoCharacterState::OnRepSetMinigame()
 {
-    Cast<ADinoCharacter>(GetPawn())->MC_InitMinigame();
+    if (Minigame)
+    {
+        if (Minigame->NumPlayers == 1)
+        {
+            Cast<ADinoCharacter>(GetPawn())->MC_InitMinigame(true);
+        }
+        else
+        {
+            Cast<ADinoCharacter>(GetPawn())->MC_InitMinigame(false);
+        }
+    } 
 }
 
 void ADinoCharacterState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const

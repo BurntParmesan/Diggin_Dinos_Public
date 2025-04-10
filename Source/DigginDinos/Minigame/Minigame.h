@@ -70,5 +70,7 @@ public:
 	UPROPERTY(Replicated)
 	int NumPlayers;
 
+	bool isThisClientsTurn;
+
 	UMinigameWidget* widget = nullptr;
 };

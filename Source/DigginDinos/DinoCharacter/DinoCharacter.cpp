@@ -158,42 +158,72 @@ void ADinoCharacter::OnInteract_Implementation()
 {
 	//go to server side, here you'll get the minigame data and pass to state, which will replicate back here
 	float dist = boneMeterApp->GetDistanceToNearestDigSite();
-	Server_OnInteract(dist);
+	ADigSite* trackedSite = Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite;
+	if (dist <= GameConstants::DigSiteInteractDistance && trackedSite != nullptr)
+	{
+		Server_OnInteract(trackedSite);
+	}
+	else
+	{
+		Server_FindInteractedDigSite();
+	}
 }
 
-void ADinoCharacter::Server_OnInteract_Implementation(const float distanceToDigsite)
+void ADinoCharacter::Server_FindInteractedDigSite_Implementation()
+{
+	ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
+	ADigSite* closestSite = gameState->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(this, 0);
+	float dist = this->GetDistanceTo(closestSite);
+	if (dist <= GameConstants::DigSiteInteractDistance)
+	{
+		Server_OnInteract(closestSite);
+	}
+}
+
+void ADinoCharacter::Server_OnInteract_Implementation(ADigSite* interactedSite)
 {
 	ADigSite* TrackedSite = Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite;
-	if (TrackedSite != nullptr && distanceToDigsite <= GameConstants::DigSiteInteractDistance && TrackedSite->GetNumPlayers() == 0)
+	if (TrackedSite == interactedSite && TrackedSite != nullptr)
 	{
-		TrackedSite->SetNumPlayers(1);
-		ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
-		AMinigame* minigame = GetWorld()->SpawnActor<AMinigame>(TrackedSite->GetActorLocation(), FRotator());
-		//minigame->SetOwner(this);
-		minigame->Init(TrackedSite);
-		GetPlayerState<ADinoCharacterState>()->SetMinigame(minigame);
-		TrackedSite->SetMinigame(minigame);
-		
-		if (HasAuthority())
+		if (TrackedSite->GetNumPlayers() == 0)
 		{
-			MC_InitMinigame();
+			TrackedSite->SetNumPlayers(1);
+			ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
+			AMinigame* minigame = GetWorld()->SpawnActor<AMinigame>(TrackedSite->GetActorLocation(), FRotator());
+			//minigame->SetOwner(this);
+			minigame->Init(TrackedSite);
+			GetPlayerState<ADinoCharacterState>()->SetMinigame(minigame);
+			TrackedSite->SetMinigame(minigame);
+
+			if (HasAuthority())
+			{
+				MC_InitMinigame(true);
+			}
+		}
+		else if (TrackedSite->GetNumPlayers() == 1)
+		{
+			TrackedSite->SetNumPlayers(2);
+			GetPlayerState<ADinoCharacterState>()->SetMinigame(TrackedSite->GetMinigame());
+
+			if (HasAuthority())
+			{
+				MC_InitMinigame(false);
+			}
 		}
 	}
-	else if (TrackedSite != nullptr && distanceToDigsite <= GameConstants::DigSiteInteractDistance && TrackedSite->GetNumPlayers() == 1)
+	else if (TrackedSite != interactedSite && interactedSite->revealed == true && interactedSite->GetNumPlayers() == 1)
 	{
-		TrackedSite->SetNumPlayers(2);
-		GetPlayerState<ADinoCharacterState>()->SetMinigame(TrackedSite->GetMinigame());
+		interactedSite->SetNumPlayers(2);
+		GetPlayerState<ADinoCharacterState>()->SetMinigame(interactedSite->GetMinigame());
 
 		if (HasAuthority())
 		{
-			MC_InitMinigame();
+			MC_InitMinigame(false);
 		}
 	}
-	//TODO else if digsite isn't tracked but already has a player
-
 }
 
-void ADinoCharacter::MC_InitMinigame_Implementation()
+void ADinoCharacter::MC_InitMinigame_Implementation(const bool isPlayer1)
 {
 	if (IsLocallyControlled())
 	{
@@ -202,6 +232,7 @@ void ADinoCharacter::MC_InitMinigame_Implementation()
 		auto* minigame = GetPlayerState<ADinoCharacterState>()->GetMinigame();
 		if (minigame) {
 			minigame->RandomizePieces();
+			minigame->isThisClientsTurn = isPlayer1;
 
 			minigame->widget = minigameWidget;
 			minigameWidget->AddToViewport();

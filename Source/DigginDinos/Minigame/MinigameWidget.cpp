@@ -129,70 +129,73 @@ void UMinigameWidget::Init(AMinigame* pminigameData)
 
 void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 {
-	//Check if the pressed button is a piece button
-	UMiniGamePieceButtonWidget* pieceButton = Cast<UMiniGamePieceButtonWidget>(pressedButton);
-	if (pieceButton != nullptr)
+	if (minigameData->isThisClientsTurn)
 	{
-		//If we already have a piece button pressed reset it
-		if (ActivePieceButton != nullptr)
+		//Check if the pressed button is a piece button
+		UMiniGamePieceButtonWidget* pieceButton = Cast<UMiniGamePieceButtonWidget>(pressedButton);
+		if (pieceButton != nullptr)
 		{
-			ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
-		}
-
-		//If the new button has pieces remaining make it the active button
-		if (pieceButton->GetPieceCount() > 0)
-		{
-			ActivePieceButton = pieceButton;
-			pieceButton->SetColorAndOpacity(pieceButton->PressedColor);
-		}	
-	}
-	//If the pressed button isn't a piece button check if we have an active piece button
-	else if (ActivePieceButton != nullptr)
-	{
-		//check if the pressed button is a grid button
-		UMiniGameGridButtonWidget* gridButton = Cast<UMiniGameGridButtonWidget>(pressedButton);
-		if (gridButton != nullptr)
-		{
-			for (int i = 0; i < HoveredGridButtons.Num(); i++)
+			//If we already have a piece button pressed reset it
+			if (ActivePieceButton != nullptr)
 			{
-				HoveredGridButtons[i]->SetVisibility(ESlateVisibility::Hidden);
+				ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
+			}
 
-				//check if we found a coin
-				for (int j = 0; j < CoinGridButtons.Num(); j++)
+			//If the new button has pieces remaining make it the active button
+			if (pieceButton->GetPieceCount() > 0)
+			{
+				ActivePieceButton = pieceButton;
+				pieceButton->SetColorAndOpacity(pieceButton->PressedColor);
+			}
+		}
+		//If the pressed button isn't a piece button check if we have an active piece button
+		else if (ActivePieceButton != nullptr)
+		{
+			//check if the pressed button is a grid button
+			UMiniGameGridButtonWidget* gridButton = Cast<UMiniGameGridButtonWidget>(pressedButton);
+			if (gridButton != nullptr)
+			{
+				for (int i = 0; i < HoveredGridButtons.Num(); i++)
 				{
-					if (HoveredGridButtons[i] == CoinGridButtons[j])
+					HoveredGridButtons[i]->SetVisibility(ESlateVisibility::Hidden);
+
+					//check if we found a coin
+					for (int j = 0; j < CoinGridButtons.Num(); j++)
 					{
-						NumCoinsRevealed++;
+						if (HoveredGridButtons[i] == CoinGridButtons[j])
+						{
+							NumCoinsRevealed++;
+						}
 					}
 				}
-			}
 
-			//If the entire artifact is revealed end the minigame
-			for (int i = 0; i < ArtifactGridButtons.Num(); i++)
-			{
-				if (ArtifactGridButtons[i]->Visibility != ESlateVisibility::Hidden)
+				//If the entire artifact is revealed end the minigame
+				for (int i = 0; i < ArtifactGridButtons.Num(); i++)
 				{
-					break;
+					if (ArtifactGridButtons[i]->Visibility != ESlateVisibility::Hidden)
+					{
+						break;
+					}
+					else if (i == ArtifactGridButtons.Num() - 1)
+					{
+						EndMinigame(true);
+					}
 				}
-				else if (i == ArtifactGridButtons.Num() - 1)
+
+				//reset our hovered buttons and active piece button
+				HoveredGridButtons.Empty();
+				ActivePieceButton->SetPieceCount(ActivePieceButton->GetPieceCount() - 1);
+				ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
+				ActivePieceButton = nullptr;
+
+				PlayerCharacterState->Server_UpdatePressedButtons();
+
+				minigameData->PiecesRemaining--;
+				if (minigameData->PiecesRemaining == 0)
 				{
-					EndMinigame(true);
+					//this should be moved to the data class
+					EndMinigame(false);
 				}
-			}
-
-			//reset our hovered buttons and active piece button
-			HoveredGridButtons.Empty();
-			ActivePieceButton->SetPieceCount(ActivePieceButton->GetPieceCount() - 1);
-			ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
-			ActivePieceButton = nullptr;
-
-			PlayerCharacterState->Server_UpdatePressedButtons();
-
-			minigameData->PiecesRemaining--;
-			if (minigameData->PiecesRemaining == 0)
-			{
-				//this should be moved to the data class
-				EndMinigame(false);
 			}
 		}
 	}
@@ -619,6 +622,13 @@ void UMinigameWidget::EndMinigame(bool foundArtifact)
 
 			Cast<ADinoController>(dinoPlayer->GetPlayerController())->EndMinigame();
 			dinoPlayer->SetMinigame(nullptr);
+		}
+		
+		if (dinoPlayer->TrackedDigSite)
+		{
+			dinoPlayer->TrackedDigSite->SetOwner(dinoPlayer);
+			dinoPlayer->TrackedDigSite;
+			dinoPlayer->TrackedDigSite = nullptr;
 		}
 	}
 

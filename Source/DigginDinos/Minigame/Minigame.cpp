@@ -174,6 +174,10 @@ void AMinigame::MC_UpdatePressedButtons_Implementation()
     if (widget)
     {
         widget->SetPressedButtonsFromServer();
+        if (NumPlayers > 1)
+        {
+            isThisClientsTurn = !isThisClientsTurn;
+        }
     }
 }
 
