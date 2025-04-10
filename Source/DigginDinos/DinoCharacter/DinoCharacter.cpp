@@ -187,13 +187,13 @@ void ADinoCharacter::Server_OnInteract_Implementation(ADigSite* interactedSite)
 	{
 		if (TrackedSite->GetNumPlayers() == 0)
 		{
-			TrackedSite->SetNumPlayers(1);
 			ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
 			AMinigame* minigame = GetWorld()->SpawnActor<AMinigame>(TrackedSite->GetActorLocation(), FRotator());
 			//minigame->SetOwner(this);
 			minigame->Init(TrackedSite);
 			GetPlayerState<ADinoCharacterState>()->SetMinigame(minigame);
 			TrackedSite->SetMinigame(minigame);
+			TrackedSite->SetNumPlayers(1);
 
 			if (HasAuthority())
 			{
@@ -233,6 +233,9 @@ void ADinoCharacter::MC_InitMinigame_Implementation(const bool isPlayer1)
 		if (minigame) {
 			minigame->RandomizePieces();
 			minigame->isThisClientsTurn = isPlayer1;
+
+			//if (isPlayer1)
+			//	minigame->NumPlayers = 1;
 
 			minigame->widget = minigameWidget;
 			minigameWidget->AddToViewport();

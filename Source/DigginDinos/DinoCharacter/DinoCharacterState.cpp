@@ -98,6 +98,11 @@ void ADinoCharacterState::Server_UpdateHoveredButtons_Implementation(const TArra
     Minigame->MC_UpdateHoveredButtons(indices);
 }
 
+void ADinoCharacterState::Server_SyncPressedButtons_Implementation(const TArray<int>& indices)
+{
+    Minigame->MC_SyncPressedButtons(indices);
+}
+
 void ADinoCharacterState::SaveDelegateFunction(const FString& SlotName, const int32 UserIndex, bool bSuccess)
 {
     FTimerHandle timer;

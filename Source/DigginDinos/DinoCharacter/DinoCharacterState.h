@@ -52,6 +52,9 @@ public:
 	UFUNCTION(Server, Reliable)
 	void Server_UpdateHoveredButtons(const TArray<int>& indices);
 
+	UFUNCTION(Server, Reliable)
+	void Server_SyncPressedButtons(const TArray<int>& indices);
+
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 protected:

@@ -52,8 +52,16 @@ public:
 	UFUNCTION(NetMulticast, Reliable)
 	void MC_UpdatePressedButtons();
 
+	UFUNCTION(NetMulticast, Reliable)
+	void MC_SyncPressedButtons(const TArray<int>& indices);
+
+	UPROPERTY(Replicated)
+	TArray<int>HiddenButtonIndices;
+
 	UPROPERTY(Replicated)
 	TArray<int> Pieces;
+
+	TArray<int> OtherPlayerPieces;
 
 	UPROPERTY(Replicated)
 	int PiecesRemaining;

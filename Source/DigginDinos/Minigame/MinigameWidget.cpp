@@ -88,6 +88,22 @@ void UMinigameWidget::Init(AMinigame* pminigameData)
 		button->SetPieceData((EGamePieceType)i, minigameData->Pieces[i]);
 	}
 
+	//syncing hidden buttons for player 2
+	if (minigameData->NumPlayers == 2)
+	{
+		for (int i = 0; i < minigameData->HiddenButtonIndices.Num(); i++)
+		{
+			if (minigameData->HiddenButtonIndices[i] < GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows)
+			{
+				GridPanel->GetChildAt(minigameData->HiddenButtonIndices[i])->SetVisibility(ESlateVisibility::Hidden);
+			}
+			else
+			{
+				BottomGridPanel->GetChildAt(minigameData->HiddenButtonIndices[i] - GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows)->SetVisibility(ESlateVisibility::Hidden);
+			}
+		}
+	}
+
 	//adding artifacts
 	for (int i = 0; i < minigameData->ArtifactIndices.Num(); i++)
 	{
@@ -110,7 +126,7 @@ void UMinigameWidget::Init(AMinigame* pminigameData)
 	for (int i = 0; i < minigameData->CoinIndices.Num(); i++)
 	{
 		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(minigameData->CoinIndices[i]));
-		if (button->Visibility == ESlateVisibility::Hidden)
+		if (button && button->Visibility == ESlateVisibility::Hidden)
 		{
 			CoinGridButtons.Add(Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(minigameData->CoinIndices[i])));
 			button->SetColorAndOpacity(FLinearColor::White);
@@ -159,6 +175,26 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 				{
 					HoveredGridButtons[i]->SetVisibility(ESlateVisibility::Hidden);
 
+					//if theres only 1 player store buttons to hide when initializing player 2
+					if (minigameData->NumPlayers == 1)
+					{
+						int buttonIndex = GridPanel->GetChildIndex(HoveredGridButtons[i]);
+						if (buttonIndex != -1)
+						{
+							minigameData->HiddenButtonIndices.Add(buttonIndex);
+						}
+						else
+						{
+							buttonIndex = BottomGridPanel->GetChildIndex(HoveredGridButtons[i]);
+							if (buttonIndex != -1)
+							{
+								minigameData->HiddenButtonIndices.Add(buttonIndex + GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
+							}
+						}
+
+						PlayerCharacterState->Server_SyncPressedButtons(minigameData->HiddenButtonIndices);
+					}
+					
 					//check if we found a coin
 					for (int j = 0; j < CoinGridButtons.Num(); j++)
 					{
@@ -303,28 +339,31 @@ void UMinigameWidget::RotateShape()
 
 void UMinigameWidget::SetHoveredButtonsFromServer(TArray<int> indices)
 {
-	ResetHoveredButtons();
-
-	int gridSize = GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows;
-
-	for (int i = 0; i < indices.Num(); i++)
+	if (minigameData->NumPlayers == 2)
 	{
-		UMiniGameGridButtonWidget* button;
-		if (indices[i] < gridSize)
-		{
-			button = Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i]));
-		}
-		else
-		{
-			button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i] - gridSize));
-		}
+		ResetHoveredButtons();
 
-		HoveredGridButtons.Add(button);
+		int gridSize = GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows;
 
-		//Set style
-		FButtonStyle style = button->Button->GetStyle();
-		style.Normal = style.Hovered;
-		button->Button->SetStyle(style);
+		for (int i = 0; i < indices.Num(); i++)
+		{
+			UMiniGameGridButtonWidget* button;
+			if (indices[i] < gridSize)
+			{
+				button = Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i]));
+			}
+			else
+			{
+				button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i] - gridSize));
+			}
+
+			HoveredGridButtons.Add(button);
+
+			//Set style
+			FButtonStyle style = button->Button->GetStyle();
+			style.Normal = style.Hovered;
+			button->Button->SetStyle(style);
+		}
 	}
 }
 
