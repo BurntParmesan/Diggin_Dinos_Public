@@ -11,6 +11,9 @@
 #include "Minigame.h"
 #include "Components/BoxComponent.h"
 #include <Net/UnrealNetwork.h>
+#include "NiagaraComponent.h"
+#include "NiagaraFunctionLibrary.h"
+
 
 // Sets default values
 ADigSite::ADigSite() :
@@ -20,6 +23,17 @@ ADigSite::ADigSite() :
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+
+
+
+	RevealedMesh = CreateDefaultSubobject<UStaticMeshComponent>("Revealed Mesh");
+	RevealedMesh->SetupAttachment(RootComponent);
+
+	particleEmitter = CreateDefaultSubobject<UNiagaraComponent>("Particle Emitter");
+	particleEmitter->SetupAttachment(RootComponent);
+
+	ActiveMesh = CreateDefaultSubobject<UStaticMeshComponent>("Active Mesh");
+	ActiveMesh->SetupAttachment(RootComponent);
 
 	Tags.Add("DigSite");
 
@@ -31,10 +45,11 @@ void ADigSite::BeginPlay()
 {
 	Super::BeginPlay();
 	//hiding the mesh if override is false
-	auto mesh = GetComponentByClass<UStaticMeshComponent>();
-	if (mesh) {
-		mesh->SetVisibility(OverrideIsVisible, true);
-	}
+
+	RevealedMesh->SetVisibility(OverrideIsVisible, true);
+	UE_LOG(LogTemp, Warning, TEXT("ACTIVE SET TO FALSE"));
+
+	ActiveMesh->SetVisibility(OverrideIsVisible, true);
 	revealed = false;
 }
 
@@ -47,6 +62,26 @@ void ADigSite::Tick(float DeltaTime)
 void ADigSite::SetDigSiteType(EDigSiteType type)
 {
 	Type = type;
+	switch (Type)
+	{
+	case EDigSiteType::Unknown:
+		particleEmitter->SetAsset(FieldParticle);
+		break;
+	case EDigSiteType::Beach:
+		particleEmitter->SetAsset(BeachParticle);
+		break;
+	case EDigSiteType::Field:
+		particleEmitter->SetAsset(FieldParticle);
+		break;
+	case EDigSiteType::Mountain:
+		particleEmitter->SetAsset(MountainParticle);
+		break;
+	case EDigSiteType::Jungle:
+		particleEmitter->SetAsset(JungleParticle);
+		break;
+	default:
+		break;
+	}
 }
 
 void ADigSite::SetNumPlayers(int num)
@@ -91,7 +126,8 @@ void ADigSite::ResetDigSite()
 void ADigSite::Server_ResetDigSite_Implementation()
 {
 	//hides the digsite and resets its state
-	SetVisibility(false);
+	SetActiveModelVisibility(false);
+	SetRevealedModelVisibility(false);
 	revealed = false;
 	NumPlayers = 0;
 }
@@ -104,30 +140,36 @@ void ADigSite::RevealDigSite()
 void ADigSite::Server_RevealDigSite_Implementation()
 {
 	if (!revealed) {
-		SetVisibility(true);
+		SetRevealedModelVisibility(true);
 		revealed = true;
+		particleEmitter->Activate();
 	}
 }
 
 
-void ADigSite::SetVisibility(bool isVisible)
+void ADigSite::SetRevealedModelVisibility(bool isVisible)
 {
-	//getting the mesh
-	auto mesh = GetComponentByClass<UStaticMeshComponent>();
-	if (mesh) {
 		//setting the visiblilty, if overrideIsVisible is set, then it's always made visible
 		if (OverrideIsVisible) {
-			mesh->SetVisibility(true, true);
+			RevealedMesh->SetVisibility(true, false);
 		}
 		else {
-			mesh->SetVisibility(isVisible, true);
+			RevealedMesh->SetVisibility(isVisible, false);
 		}
-	}
+	
+}
+
+void ADigSite::SetActiveModelVisibility_Implementation(bool isVisible)
+{
+	//setting the visiblilty, if overrideIsVisible is set, then it's always made visible
+	RevealedMesh->SetVisibility(false, false);
+	UE_LOG(LogTemp, Warning, TEXT("ACTIVE SET TO TRUE"));
+	ActiveMesh->SetVisibility(isVisible, false);
 }
 
 void ADigSite::OnRep_SetVisibility()
 {
-	SetVisibility(revealed);
+	SetRevealedModelVisibility(revealed);
 }
 
 void ADigSite::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const

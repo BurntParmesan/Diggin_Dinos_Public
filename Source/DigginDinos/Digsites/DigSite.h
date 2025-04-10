@@ -78,7 +78,10 @@ public:
 	/// Does not affect the Revealed bool.
 	/// </summary>
 	/// <param name="isVisible">Wether or not the digsite should be visible or not</param>
-	void SetVisibility(bool isVisible);
+	void SetRevealedModelVisibility(bool isVisible);
+	UFUNCTION(NetMulticast, Reliable)
+
+	void SetActiveModelVisibility(bool isVisible);
 
 	UFUNCTION()
 	void OnRep_SetVisibility();
@@ -93,4 +96,24 @@ public:
 	UPROPERTY(ReplicatedUsing = OnRep_SetVisibility)
 	bool revealed;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	class UNiagaraComponent* particleEmitter;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	class UStaticMeshComponent* RevealedMesh;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	class UStaticMeshComponent* ActiveMesh;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	class UNiagaraSystem* BeachParticle;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UNiagaraSystem* FieldParticle;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UNiagaraSystem* MountainParticle;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UNiagaraSystem* JungleParticle;
 };

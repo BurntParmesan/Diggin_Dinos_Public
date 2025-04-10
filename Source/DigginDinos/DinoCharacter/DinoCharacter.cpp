@@ -72,7 +72,6 @@ ADinoCharacter::ADinoCharacter() :
 
 	particleEmitter = CreateDefaultSubobject<UNiagaraComponent>("Particle Emitter");
 	particleEmitter->SetupAttachment(RootComponent);
-	particleEmitter->Deactivate();
 
 	//I think these are true by default but just to be sure
 	SetReplicates(true);
@@ -109,7 +108,6 @@ void ADinoCharacter::BeginPlay()
 	//else if (HasAuthority()) {
 	//	MC_SetNameplateText(GetPlayerState<ADinoCharacterState>()->GetPlayerName());
 	//}
-	particleEmitter->Deactivate();
 
 }
 
@@ -188,6 +186,7 @@ void ADinoCharacter::Server_OnInteract_Implementation(const float distanceToDigs
 		if (HasAuthority())
 		{
 			MC_InitMinigame();
+			TrackedSite->SetActiveModelVisibility(true);
 		}
 	}
 	else if (TrackedSite != nullptr && distanceToDigsite <= GameConstants::DigSiteInteractDistance && TrackedSite->GetNumPlayers() == 1)
@@ -198,6 +197,7 @@ void ADinoCharacter::Server_OnInteract_Implementation(const float distanceToDigs
 		if (HasAuthority())
 		{
 			MC_InitMinigame();
+			TrackedSite->SetActiveModelVisibility(true);
 		}
 	}
 	//TODO else if digsite isn't tracked but already has a player
@@ -231,6 +231,7 @@ void ADinoCharacter::MC_InitMinigame_Implementation()
 void ADinoCharacter::EndMinigame_Implementation()
 {
 	GetController<ADinoController>()->EndMinigame();
+
 }
 
 void ADinoCharacter::TrackNearestDigsite()
