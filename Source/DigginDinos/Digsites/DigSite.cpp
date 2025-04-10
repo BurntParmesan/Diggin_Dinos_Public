@@ -24,13 +24,16 @@ ADigSite::ADigSite() :
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
+	BaseMesh = CreateDefaultSubobject<UStaticMeshComponent>("Base Mesh");
+	RootComponent = BaseMesh;
 
+	particleEmitter = CreateDefaultSubobject<UNiagaraComponent>("Particle Emitter");
+	particleEmitter->SetupAttachment(RootComponent);
 
 	RevealedMesh = CreateDefaultSubobject<UStaticMeshComponent>("Revealed Mesh");
 	RevealedMesh->SetupAttachment(RootComponent);
 
-	particleEmitter = CreateDefaultSubobject<UNiagaraComponent>("Particle Emitter");
-	particleEmitter->SetupAttachment(RootComponent);
+
 
 	ActiveMesh = CreateDefaultSubobject<UStaticMeshComponent>("Active Mesh");
 	ActiveMesh->SetupAttachment(RootComponent);

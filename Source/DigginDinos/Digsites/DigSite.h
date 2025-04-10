@@ -106,6 +106,9 @@ public:
 	class UStaticMeshComponent* ActiveMesh;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	class UStaticMeshComponent* BaseMesh;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	class UNiagaraSystem* BeachParticle;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
