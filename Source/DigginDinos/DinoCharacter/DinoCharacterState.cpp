@@ -19,6 +19,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "DinoCharacter.h"
 #include "DiggingGameInstance.h"
+#include "TutorialManager.h"
 
 ADinoCharacterState::ADinoCharacterState()
 {
@@ -29,6 +30,13 @@ ADinoCharacterState::ADinoCharacterState()
 void ADinoCharacterState::BeginPlay()
 {
     SaveGame = Cast<UDiggingGameInstance>(GetGameInstance())->SaveGame;
+    if (!SaveGame->HasCompletedTutorial)
+    {
+        TutorialManager = GetWorld()->SpawnActor<ATutorialManager>();
+        TutorialManager->Character = this;
+        //TutorialManager->RootWidget = Cast<ADinoCharacter>(GetPlayerController()->GetCharacter())->rootWidget;
+        TutorialManager->SetTutorialStage(ETutorialStage::OpenPhone);
+    }
 }
 
 AMinigame* ADinoCharacterState::GetMinigame()
@@ -78,6 +86,11 @@ bool ADinoCharacterState::SubtractMoney(int money)
     return false;
 }
 
+void ADinoCharacterState::SetTutorialCompletion(bool state)
+{
+    SaveGame->HasCompletedTutorial = state;
+}
+
 void ADinoCharacterState::AsyncSaveGame()
 {
     Cast<ADinoCharacter>(GetOwningController()->GetCharacter())->rootWidget->AutoSaveIcon->SetVisibility(ESlateVisibility::Visible);
@@ -90,16 +103,25 @@ void ADinoCharacterState::AsyncSaveGame()
 
 void ADinoCharacterState::Server_UpdatePressedButtons_Implementation()
 {
+    if(Minigame)
     Minigame->MC_UpdatePressedButtons();
+}
+
+void ADinoCharacterState::Server_UpdateOtherPlayerPieces_Implementation(const TArray<int>& piecesRemaining, const bool wasCalledByPlayer1)
+{
+    if(Minigame)
+    Minigame->MC_UpdateOtherPlayerPieces(piecesRemaining, wasCalledByPlayer1);
 }
 
 void ADinoCharacterState::Server_UpdateHoveredButtons_Implementation(const TArray<int>& indices)
 {
+    if (Minigame)
     Minigame->MC_UpdateHoveredButtons(indices);
 }
 
 void ADinoCharacterState::Server_SyncPressedButtons_Implementation(const TArray<int>& indices)
 {
+    if (Minigame)
     Minigame->MC_SyncPressedButtons(indices);
 }
 

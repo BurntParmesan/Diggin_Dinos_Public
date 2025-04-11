@@ -10,6 +10,8 @@
 #include "Components/GridPanel.h"
 #include "Components/UniformGridPanel.h"
 #include "Components/Button.h"
+#include "Components/TextBlock.h"
+#include "Components/CanvasPanel.h"
 #include "MiniGameGridButtonWidget.h"
 #include "MiniGamePieceButtonWidget.h"
 #include "GameConstants.h"
@@ -20,6 +22,7 @@
 #include "ArtifactList.h"
 #include "DigSite.h"
 #include "Minigame.h"
+#include "TutorialManager.h"
 #include <DinoCharacter.h>
 
 void UMinigameWidget::NativeConstruct()
@@ -163,6 +166,12 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 				ActivePieceButton = pieceButton;
 				pieceButton->SetColorAndOpacity(pieceButton->PressedColor);
 			}
+
+			if (PlayerCharacterState->TutorialManager)
+			{
+				PlayerCharacterState->TutorialManager->SetTutorialStage(ETutorialStage::RotateBlock);
+			}
+
 		}
 		//If the pressed button isn't a piece button check if we have an active piece button
 		else if (ActivePieceButton != nullptr)
@@ -222,15 +231,24 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 				HoveredGridButtons.Empty();
 				ActivePieceButton->SetPieceCount(ActivePieceButton->GetPieceCount() - 1);
 				ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
+
+				minigameData->Pieces[(int)ActivePieceButton->ActivePiece] -= 1;
+
 				ActivePieceButton = nullptr;
 
 				PlayerCharacterState->Server_UpdatePressedButtons();
+				PlayerCharacterState->Server_UpdateOtherPlayerPieces(minigameData->Pieces, minigameData->isPlayer1);
 
 				minigameData->PiecesRemaining--;
 				if (minigameData->PiecesRemaining == 0)
 				{
 					//this should be moved to the data class
 					EndMinigame(false);
+				}
+
+				if (PlayerCharacterState->TutorialManager)
+				{
+					PlayerCharacterState->TutorialManager->SetTutorialStage(ETutorialStage::EndTutorial);
 				}
 			}
 		}
@@ -239,6 +257,7 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 
 void UMinigameWidget::SetPressedButtonsFromServer()
 {
+
 	for (int i = 0; i < HoveredGridButtons.Num(); i++)
 	{
 		HoveredGridButtons[i]->SetVisibility(ESlateVisibility::Hidden);
@@ -277,6 +296,21 @@ void UMinigameWidget::SetPressedButtonsFromServer()
 	{
 		//this should be moved to the data class
 		EndMinigame(false);
+	}
+}
+
+void UMinigameWidget::SetOtherPlayersPiecesFromServer(TArray<int> piecesRemaining, bool wasCalledByPlayer1)
+{
+	if (wasCalledByPlayer1 != minigameData->isPlayer1)
+	{
+		minigameData->OtherPlayerPieces = piecesRemaining;
+
+		TArray<UWidget*> pieceText = OtherPlayerPiecePanel->GetAllChildren();
+		for (int i = 0; i < pieceText.Num(); i++)
+		{
+			UTextBlock* text = Cast<UTextBlock>(pieceText[i]);
+			text->SetText(FText::FromString(FString::FromInt(piecesRemaining[i])));
+		}
 	}
 }
 
@@ -334,6 +368,11 @@ void UMinigameWidget::RotateShape()
 	if (LastAnchorIndex != -1)
 	{
 		FindHoveredGridButtons(LastAnchorIndex);
+	}
+
+	if (PlayerCharacterState->TutorialManager)
+	{
+		PlayerCharacterState->TutorialManager->SetTutorialStage(ETutorialStage::ClickGrid);
 	}
 }
 

@@ -21,6 +21,7 @@
 #include "GameConstants.h"
 #include "Components/CapsuleComponent.h"
 #include <DinoCharacterState.h>
+#include "TutorialManager.h"
 
 void UBoneMeterPhoneApp::Init()
 {
@@ -43,6 +44,11 @@ void UBoneMeterPhoneApp::OnStart_Implementation()
 			characterStartPosition.Z -= character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 			//making the collapsed meter visible
 			collapsedMeter->SetVisibility(ESlateVisibility::Visible);
+
+		if(character->GetPlayerState<ADinoCharacterState>()->TutorialManager)
+		{
+			character->GetPlayerState<ADinoCharacterState>()->TutorialManager->SetTutorialStage(ETutorialStage::FindSite);
+		}
 	}
 }
 
@@ -80,6 +86,11 @@ void UBoneMeterPhoneApp::Tick(float delta)
 		//if the player is within the interact distance, reveal the digsite
 		if (DistanceToNearestSite <= GameConstants::DigSiteInteractDistance && !GetTrackedDigSite()->revealed) {
 			character->RevealTrackedDigsite();
+
+			if (character->GetPlayerState<ADinoCharacterState>()->TutorialManager)
+			{
+				character->GetPlayerState<ADinoCharacterState>()->TutorialManager->SetTutorialStage(ETutorialStage::OpenSite);
+			}
 		}
 		//update the needle on both meters
 		float distPerc = DistanceToNearestSite / FVector::Distance(characterStartPosition, GetTrackedDigSite()->GetActorLocation());

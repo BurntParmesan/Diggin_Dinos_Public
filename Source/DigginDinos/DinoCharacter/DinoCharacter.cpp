@@ -28,6 +28,8 @@
 #include "DinoController.h"
 #include "Engine/GameEngine.h"
 #include "NameplateWidget.h"
+#include "TutorialManager.h"
+
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
@@ -162,6 +164,11 @@ void ADinoCharacter::OnInteract_Implementation()
 	if (dist <= GameConstants::DigSiteInteractDistance && trackedSite != nullptr)
 	{
 		Server_OnInteract(trackedSite);
+
+		if (GetPlayerState<ADinoCharacterState>()->TutorialManager)
+		{
+			GetPlayerState<ADinoCharacterState>()->TutorialManager->SetTutorialStage(ETutorialStage::SelectBlock);
+		}
 	}
 	else
 	{
@@ -176,6 +183,10 @@ void ADinoCharacter::Server_FindInteractedDigSite_Implementation()
 	float dist = this->GetDistanceTo(closestSite);
 	if (dist <= GameConstants::DigSiteInteractDistance)
 	{
+		if (GetPlayerState<ADinoCharacterState>()->TutorialManager)
+		{
+			GetPlayerState<ADinoCharacterState>()->TutorialManager->SetTutorialStage(ETutorialStage::SelectBlock);
+		}
 		Server_OnInteract(closestSite);
 	}
 }
@@ -229,19 +240,20 @@ void ADinoCharacter::MC_InitMinigame_Implementation(const bool isPlayer1)
 	{
 		//now that you have it, call start minigame to create the widget
 		UMinigameWidget* minigameWidget = CreateWidget<UMinigameWidget>(GetWorld(), MinigameWidgetTemplate);
-		auto* minigame = GetPlayerState<ADinoCharacterState>()->GetMinigame();
+		ADinoCharacterState* gamestate = GetPlayerState<ADinoCharacterState>();
+		auto* minigame = gamestate->GetMinigame();
 		if (minigame) {
 			minigame->RandomizePieces();
 			minigame->isThisClientsTurn = isPlayer1;
+			minigame->isPlayer1 = isPlayer1;
 
-			//if (isPlayer1)
-			//	minigame->NumPlayers = 1;
+			gamestate->Server_UpdateOtherPlayerPieces(minigame->Pieces, isPlayer1);
 
 			minigame->widget = minigameWidget;
 			minigameWidget->AddToViewport();
 			minigameWidget->Init(minigame);
 			minigameWidget->SetCharacterState(Cast<ADinoCharacterState>(GetPlayerState()));
-			GetPlayerState<ADinoCharacterState>()->MinigameWidget = minigameWidget;
+			gamestate->MinigameWidget = minigameWidget;
 
 			rootWidget->SetVisibility(ESlateVisibility::Collapsed);
 			Client_StopBoneMeter();

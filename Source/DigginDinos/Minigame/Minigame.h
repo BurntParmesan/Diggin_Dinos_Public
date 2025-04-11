@@ -53,6 +53,9 @@ public:
 	void MC_UpdatePressedButtons();
 
 	UFUNCTION(NetMulticast, Reliable)
+	void MC_UpdateOtherPlayerPieces(const TArray<int>& piecesRemaining, const bool wasCalledByPlayer1);
+
+	UFUNCTION(NetMulticast, Reliable)
 	void MC_SyncPressedButtons(const TArray<int>& indices);
 
 	UPROPERTY(Replicated)
@@ -79,6 +82,7 @@ public:
 	int NumPlayers;
 
 	bool isThisClientsTurn;
+	bool isPlayer1;
 
 	UMinigameWidget* widget = nullptr;
 };

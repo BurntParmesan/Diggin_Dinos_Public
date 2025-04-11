@@ -32,4 +32,7 @@ public:
 
 	UPROPERTY(VisibleAnywhere, Category = Basic)
 	int Money;
+
+	UPROPERTY(VisibleAnywhere, Category = Basic)
+	bool HasCompletedTutorial = false;
 };

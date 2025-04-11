@@ -96,6 +96,7 @@ void ADigSite::Server_ResetDigSite_Implementation()
 	SetVisibility(false);
 	revealed = false;
 	NumPlayers = 0;
+	Minigame = nullptr;
 	Cast<ADiggingGameStateBase>(GetWorld()->GetGameState())->GetDigSiteManager()->MoveDigSite(this);
 }
 

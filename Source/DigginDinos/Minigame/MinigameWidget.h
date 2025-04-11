@@ -20,6 +20,8 @@ class UMiniGamePieceButtonWidget;
 class UMiniGameGridButtonWidget;
 class ADigSite;
 class ADinoCharacterState;
+class UCanvasPanel;
+class UImage;
 UCLASS()
 class DIGGINDINOS_API UMinigameWidget : public UUserWidget
 {
@@ -40,6 +42,18 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UUniformGridPanel> PieceButtonGridPanel;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UCanvasPanel> OtherPlayerPiecePanel;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UImage> Tutorial1;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UImage> Tutorial2;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UImage> Tutorial3;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
 	TSubclassOf<UUserWidget> GridButtonWidgetTemplate;
@@ -72,6 +86,7 @@ public:
 
 	void SetHoveredButtonsFromServer(TArray<int> indices);
 	void SetPressedButtonsFromServer();
+	void SetOtherPlayersPiecesFromServer(TArray<int> piecesRemaining, bool wasCalledByPlayer1);
 
 	void SetCharacterState(ADinoCharacterState* state);
 

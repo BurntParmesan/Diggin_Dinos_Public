@@ -16,6 +16,7 @@ class UMinigameWidget;
 class UDinoSaveGame;
 
 class AMinigame;
+class ATutorialManager;
 UCLASS()
 class DIGGINDINOS_API ADinoCharacterState : public APlayerState
 {
@@ -44,10 +45,15 @@ public:
 	void AddMoney(int money);
 	bool SubtractMoney(int money);
 
+	void SetTutorialCompletion(bool state);
+
 	void AsyncSaveGame();
 
 	UFUNCTION(Server, Reliable)
 	void Server_UpdatePressedButtons();
+
+	UFUNCTION(Server, Reliable)
+	void Server_UpdateOtherPlayerPieces(const TArray<int>& piecesRemaining, const bool wasCalledByPlayer1);
 
 	UFUNCTION(Server, Reliable)
 	void Server_UpdateHoveredButtons(const TArray<int>& indices);
@@ -81,6 +87,6 @@ public:
 
 	UMinigameWidget* MinigameWidget;
 
-
+	ATutorialManager* TutorialManager;
 
 };

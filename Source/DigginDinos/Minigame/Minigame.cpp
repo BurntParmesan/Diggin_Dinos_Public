@@ -160,20 +160,18 @@ void AMinigame::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetim
     DOREPLIFETIME(AMinigame, HiddenButtonIndices);
 }
 
+void AMinigame::MC_UpdateOtherPlayerPieces_Implementation(const TArray<int>& piecesRemaining, const bool wasCalledByPlayer1)
+{
+    if (widget)
+    {
+        widget->SetOtherPlayersPiecesFromServer(piecesRemaining, wasCalledByPlayer1);
+    }
+}
+
 void AMinigame::MC_SyncPressedButtons_Implementation(const TArray<int>& indices)
 {
     HiddenButtonIndices = indices;
 }
-
-//void AMinigame::Server_UpdateHoveredButtons_Implementation(const TArray<int>& indices)
-//{
-//    MC_UpdateHoveredButtons(indices);
-//}
-//
-//void AMinigame::Server_UpdatePressedButtons_Implementation()
-//{
-//    MC_UpdatePressedButtons();
-//}
 
 void AMinigame::MC_UpdatePressedButtons_Implementation()
 {
