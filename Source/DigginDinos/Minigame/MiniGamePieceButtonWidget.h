@@ -28,6 +28,10 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UTextBlock> PieceCountText;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TObjectPtr<UObject> ButtonIcon;
+
 	void SetPieceData(EGamePieceType type, int count);
 	void SetPieceCount(int count);
 	int GetPieceCount();

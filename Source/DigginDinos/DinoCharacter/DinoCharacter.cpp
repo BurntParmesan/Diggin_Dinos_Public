@@ -32,6 +32,8 @@
 #include "NiagaraFunctionLibrary.h"
 #include "Components/AudioComponent.h"
 
+#include "TutorialManager.h"
+
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
 	PlayerCamera(nullptr),
@@ -186,58 +188,100 @@ void ADinoCharacter::OnInteract_Implementation()
 {
 	//go to server side, here you'll get the minigame data and pass to state, which will replicate back here
 	float dist = boneMeterApp->GetDistanceToNearestDigSite();
-	Server_OnInteract(dist);
+	ADigSite* trackedSite = Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite;
+	if (dist <= GameConstants::DigSiteInteractDistance && trackedSite != nullptr)
+	{
+		Server_OnInteract(trackedSite);
+
+		if (GetPlayerState<ADinoCharacterState>()->TutorialManager)
+		{
+			GetPlayerState<ADinoCharacterState>()->TutorialManager->SetTutorialStage(ETutorialStage::SelectBlock);
+		}
+	}
+	else
+	{
+		Server_FindInteractedDigSite();
+	}
 }
 
-void ADinoCharacter::Server_OnInteract_Implementation(const float distanceToDigsite)
+void ADinoCharacter::Server_FindInteractedDigSite_Implementation()
+{
+	ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
+	ADigSite* closestSite = gameState->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(this, 0);
+	float dist = this->GetDistanceTo(closestSite);
+	if (dist <= GameConstants::DigSiteInteractDistance)
+	{
+		if (GetPlayerState<ADinoCharacterState>()->TutorialManager)
+		{
+			GetPlayerState<ADinoCharacterState>()->TutorialManager->SetTutorialStage(ETutorialStage::SelectBlock);
+		}
+		Server_OnInteract(closestSite);
+	}
+}
+
+void ADinoCharacter::Server_OnInteract_Implementation(ADigSite* interactedSite)
 {
 	ADigSite* TrackedSite = Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite;
-	if (TrackedSite != nullptr && distanceToDigsite <= GameConstants::DigSiteInteractDistance && TrackedSite->GetNumPlayers() == 0)
+	if (TrackedSite == interactedSite && TrackedSite != nullptr)
 	{
-		TrackedSite->SetNumPlayers(1);
-		ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
-		AMinigame* minigame = GetWorld()->SpawnActor<AMinigame>(TrackedSite->GetActorLocation(), FRotator());
-		//minigame->SetOwner(this);
-		minigame->Init(TrackedSite);
-		GetPlayerState<ADinoCharacterState>()->SetMinigame(minigame);
-		TrackedSite->SetMinigame(minigame);
-		
-		if (HasAuthority())
+		if (TrackedSite->GetNumPlayers() == 0)
 		{
-			MC_InitMinigame();
-			TrackedSite->SetActiveModelVisibility(true);
+			AMinigame* minigame = GetWorld()->SpawnActor<AMinigame>(TrackedSite->GetActorLocation(), FRotator());
+			//minigame->SetOwner(this);
+			minigame->Init(TrackedSite);
+			GetPlayerState<ADinoCharacterState>()->SetMinigame(minigame);
+			TrackedSite->SetMinigame(minigame);
+			TrackedSite->SetNumPlayers(1);
+
+			if (HasAuthority())
+			{
+				MC_InitMinigame(true);
+				TrackedSite->SetActiveModelVisibility(true);
+			}
+		}
+		else if (TrackedSite->GetNumPlayers() == 1)
+		{
+			TrackedSite->SetNumPlayers(2);
+			GetPlayerState<ADinoCharacterState>()->SetMinigame(TrackedSite->GetMinigame());
+
+			if (HasAuthority())
+			{
+				MC_InitMinigame(false);
+			}
 		}
 	}
-	else if (TrackedSite != nullptr && distanceToDigsite <= GameConstants::DigSiteInteractDistance && TrackedSite->GetNumPlayers() == 1)
+	else if (TrackedSite != interactedSite && interactedSite->revealed == true && interactedSite->GetNumPlayers() == 1)
 	{
-		TrackedSite->SetNumPlayers(2);
-		GetPlayerState<ADinoCharacterState>()->SetMinigame(TrackedSite->GetMinigame());
+		interactedSite->SetNumPlayers(2);
+		GetPlayerState<ADinoCharacterState>()->SetMinigame(interactedSite->GetMinigame());
 
 		if (HasAuthority())
 		{
-			MC_InitMinigame();
-			TrackedSite->SetActiveModelVisibility(true);
+			MC_InitMinigame(false);
 		}
 	}
-	//TODO else if digsite isn't tracked but already has a player
-
 }
 
-void ADinoCharacter::MC_InitMinigame_Implementation()
+void ADinoCharacter::MC_InitMinigame_Implementation(const bool isPlayer1)
 {
 	if (IsLocallyControlled())
 	{
 		//now that you have it, call start minigame to create the widget
 		UMinigameWidget* minigameWidget = CreateWidget<UMinigameWidget>(GetWorld(), MinigameWidgetTemplate);
-		auto* minigame = GetPlayerState<ADinoCharacterState>()->GetMinigame();
+		ADinoCharacterState* gamestate = GetPlayerState<ADinoCharacterState>();
+		auto* minigame = gamestate->GetMinigame();
 		if (minigame) {
 			minigame->RandomizePieces();
+			minigame->isThisClientsTurn = isPlayer1;
+			minigame->isPlayer1 = isPlayer1;
+
+			gamestate->Server_UpdateOtherPlayerPieces(minigame->Pieces, isPlayer1);
 
 			minigame->widget = minigameWidget;
 			minigameWidget->AddToViewport();
 			minigameWidget->Init(minigame);
 			minigameWidget->SetCharacterState(Cast<ADinoCharacterState>(GetPlayerState()));
-			GetPlayerState<ADinoCharacterState>()->MinigameWidget = minigameWidget;
+			gamestate->MinigameWidget = minigameWidget;
 
 			rootWidget->SetVisibility(ESlateVisibility::Collapsed);
 			Client_StopBoneMeter();

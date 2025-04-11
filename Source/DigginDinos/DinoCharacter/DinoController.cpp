@@ -29,6 +29,7 @@
 #include "MinigameWidget.h"
 #include "RootUserWidget.h"
 #include "ChatWidget.h"
+#include "TutorialManager.h"
 
 ADinoController::ADinoController() :
 	InputMappingContext(nullptr),
@@ -242,6 +243,11 @@ void ADinoController::OnPhoneToggle(const FInputActionValue& Value)
 
 		DinoCharacter->phoneWidget->ToggleState();
 		DinoCharacter->TogglePhoneMesh();
+
+		if (GetPlayerState<ADinoCharacterState>()->TutorialManager)
+		{
+			GetPlayerState<ADinoCharacterState>()->TutorialManager->SetTutorialStage(ETutorialStage::StartMeter);
+		}
 	}
 }
 

@@ -8,6 +8,7 @@
 
 #include "CoreMinimal.h"
 #include "DigSite.h"
+#include "GameConstants.h"
 #include "DigSiteManager.generated.h"
 
 class ADinoCharacter;
@@ -28,8 +29,14 @@ public:
 	class AMinigame* GetMinigame(ADigSite* DigSite, ADinoCharacter* Player);
 
 	/// <param name="Player"></param>
-	/// <returns>The nearest digsite to the player that is farther than GameConstants::DigSiteMinDetectionDistance</returns>
-	ADigSite* GetNearestValidDigSiteToPlayer(ADinoCharacter* Player);
+	/// <returns>The nearest digsite to the player that is farther than validDistance</returns>
+	ADigSite* GetNearestValidDigSiteToPlayer(ADinoCharacter* Player, float validDistance = GameConstants::DigSiteMinDetectionDistance);
+
+	/// <summary>
+	/// Places the digsite in an empty spawn point and hides it
+	/// </summary>
+	/// <param name="DigSite">the digsite to move</param>
+	void MoveDigSite(ADigSite* DigSite);
 
 	UPROPERTY(EditAnyWhere, Category = "Templates")
 	TSubclassOf<class ADigSite> DigSiteTemplate;
@@ -55,12 +62,6 @@ protected:
 	/// <param name="position">the position to spawn the digsite</param>
 	/// <param name="type">the type of digsite to spawn</param>
 	void SpawnDigSite(FVector position, EDigSiteType type);
-
-	/// <summary>
-	/// Places the digsite in an empty spawn point and hides it
-	/// </summary>
-	/// <param name="DigSite">the digsite to move</param>
-	void MoveDigSite(ADigSite* DigSite);
 
 private:
 	TMap<EDigSiteType, TArray<ADigSite*>> DigSites;

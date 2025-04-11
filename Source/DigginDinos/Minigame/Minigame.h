@@ -52,8 +52,19 @@ public:
 	UFUNCTION(NetMulticast, Reliable)
 	void MC_UpdatePressedButtons();
 
+	UFUNCTION(NetMulticast, Reliable)
+	void MC_UpdateOtherPlayerPieces(const TArray<int>& piecesRemaining, const bool wasCalledByPlayer1);
+
+	UFUNCTION(NetMulticast, Reliable)
+	void MC_SyncPressedButtons(const TArray<int>& indices);
+
+	UPROPERTY(Replicated)
+	TArray<int>HiddenButtonIndices;
+
 	UPROPERTY(Replicated)
 	TArray<int> Pieces;
+
+	TArray<int> OtherPlayerPieces;
 
 	UPROPERTY(Replicated)
 	int PiecesRemaining;
@@ -69,6 +80,9 @@ public:
 
 	UPROPERTY(Replicated)
 	int NumPlayers;
+
+	bool isThisClientsTurn;
+	bool isPlayer1;
 
 	UMinigameWidget* widget = nullptr;
 };

@@ -14,6 +14,7 @@
 #include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
 #include "Components/AudioComponent.h"
+#include <DiggingGameStateBase.h>
 
 
 // Sets default values
@@ -138,6 +139,8 @@ void ADigSite::Server_ResetDigSite_Implementation()
 	AudioComp->Stop();
 	particleEmitter->Deactivate();
 
+	Minigame = nullptr;
+	Cast<ADiggingGameStateBase>(GetWorld()->GetGameState())->GetDigSiteManager()->MoveDigSite(this);
 }
 
 void ADigSite::RevealDigSite()

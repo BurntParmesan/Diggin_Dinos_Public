@@ -10,6 +10,8 @@
 #include "Components/GridPanel.h"
 #include "Components/UniformGridPanel.h"
 #include "Components/Button.h"
+#include "Components/TextBlock.h"
+#include "Components/CanvasPanel.h"
 #include "MiniGameGridButtonWidget.h"
 #include "MiniGamePieceButtonWidget.h"
 #include "GameConstants.h"
@@ -20,6 +22,7 @@
 #include "ArtifactList.h"
 #include "DigSite.h"
 #include "Minigame.h"
+#include "TutorialManager.h"
 #include <DinoCharacter.h>
 
 void UMinigameWidget::NativeConstruct()
@@ -88,6 +91,22 @@ void UMinigameWidget::Init(AMinigame* pminigameData)
 		button->SetPieceData((EGamePieceType)i, minigameData->Pieces[i]);
 	}
 
+	//syncing hidden buttons for player 2
+	if (minigameData->NumPlayers == 2)
+	{
+		for (int i = 0; i < minigameData->HiddenButtonIndices.Num(); i++)
+		{
+			if (minigameData->HiddenButtonIndices[i] < GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows)
+			{
+				GridPanel->GetChildAt(minigameData->HiddenButtonIndices[i])->SetVisibility(ESlateVisibility::Hidden);
+			}
+			else
+			{
+				BottomGridPanel->GetChildAt(minigameData->HiddenButtonIndices[i] - GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows)->SetVisibility(ESlateVisibility::Hidden);
+			}
+		}
+	}
+
 	//adding artifacts
 	for (int i = 0; i < minigameData->ArtifactIndices.Num(); i++)
 	{
@@ -110,7 +129,7 @@ void UMinigameWidget::Init(AMinigame* pminigameData)
 	for (int i = 0; i < minigameData->CoinIndices.Num(); i++)
 	{
 		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(minigameData->CoinIndices[i]));
-		if (button->Visibility == ESlateVisibility::Hidden)
+		if (button && button->Visibility == ESlateVisibility::Hidden)
 		{
 			CoinGridButtons.Add(Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(minigameData->CoinIndices[i])));
 			button->SetColorAndOpacity(FLinearColor::White);
@@ -129,70 +148,108 @@ void UMinigameWidget::Init(AMinigame* pminigameData)
 
 void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 {
-	//Check if the pressed button is a piece button
-	UMiniGamePieceButtonWidget* pieceButton = Cast<UMiniGamePieceButtonWidget>(pressedButton);
-	if (pieceButton != nullptr)
+	if (minigameData->isThisClientsTurn)
 	{
-		//If we already have a piece button pressed reset it
-		if (ActivePieceButton != nullptr)
+		//Check if the pressed button is a piece button
+		UMiniGamePieceButtonWidget* pieceButton = Cast<UMiniGamePieceButtonWidget>(pressedButton);
+		if (pieceButton != nullptr)
 		{
-			ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
-		}
-
-		//If the new button has pieces remaining make it the active button
-		if (pieceButton->GetPieceCount() > 0)
-		{
-			ActivePieceButton = pieceButton;
-			pieceButton->SetColorAndOpacity(pieceButton->PressedColor);
-		}	
-	}
-	//If the pressed button isn't a piece button check if we have an active piece button
-	else if (ActivePieceButton != nullptr)
-	{
-		//check if the pressed button is a grid button
-		UMiniGameGridButtonWidget* gridButton = Cast<UMiniGameGridButtonWidget>(pressedButton);
-		if (gridButton != nullptr)
-		{
-			for (int i = 0; i < HoveredGridButtons.Num(); i++)
+			//If we already have a piece button pressed reset it
+			if (ActivePieceButton != nullptr)
 			{
-				HoveredGridButtons[i]->SetVisibility(ESlateVisibility::Hidden);
+				ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
+			}
 
-				//check if we found a coin
-				for (int j = 0; j < CoinGridButtons.Num(); j++)
+			//If the new button has pieces remaining make it the active button
+			if (pieceButton->GetPieceCount() > 0)
+			{
+				ActivePieceButton = pieceButton;
+				pieceButton->SetColorAndOpacity(pieceButton->PressedColor);
+			}
+
+			if (PlayerCharacterState->TutorialManager)
+			{
+				PlayerCharacterState->TutorialManager->SetTutorialStage(ETutorialStage::RotateBlock);
+			}
+
+		}
+		//If the pressed button isn't a piece button check if we have an active piece button
+		else if (ActivePieceButton != nullptr)
+		{
+			//check if the pressed button is a grid button
+			UMiniGameGridButtonWidget* gridButton = Cast<UMiniGameGridButtonWidget>(pressedButton);
+			if (gridButton != nullptr)
+			{
+				for (int i = 0; i < HoveredGridButtons.Num(); i++)
 				{
-					if (HoveredGridButtons[i] == CoinGridButtons[j])
+					HoveredGridButtons[i]->SetVisibility(ESlateVisibility::Hidden);
+
+					//if theres only 1 player store buttons to hide when initializing player 2
+					if (minigameData->NumPlayers == 1)
 					{
-						NumCoinsRevealed++;
+						int buttonIndex = GridPanel->GetChildIndex(HoveredGridButtons[i]);
+						if (buttonIndex != -1)
+						{
+							minigameData->HiddenButtonIndices.Add(buttonIndex);
+						}
+						else
+						{
+							buttonIndex = BottomGridPanel->GetChildIndex(HoveredGridButtons[i]);
+							if (buttonIndex != -1)
+							{
+								minigameData->HiddenButtonIndices.Add(buttonIndex + GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
+							}
+						}
+
+						PlayerCharacterState->Server_SyncPressedButtons(minigameData->HiddenButtonIndices);
+					}
+					
+					//check if we found a coin
+					for (int j = 0; j < CoinGridButtons.Num(); j++)
+					{
+						if (HoveredGridButtons[i] == CoinGridButtons[j])
+						{
+							NumCoinsRevealed++;
+						}
 					}
 				}
-			}
 
-			//If the entire artifact is revealed end the minigame
-			for (int i = 0; i < ArtifactGridButtons.Num(); i++)
-			{
-				if (ArtifactGridButtons[i]->Visibility != ESlateVisibility::Hidden)
+				//If the entire artifact is revealed end the minigame
+				for (int i = 0; i < ArtifactGridButtons.Num(); i++)
 				{
-					break;
+					if (ArtifactGridButtons[i]->Visibility != ESlateVisibility::Hidden)
+					{
+						break;
+					}
+					else if (i == ArtifactGridButtons.Num() - 1)
+					{
+						EndMinigame(true);
+					}
 				}
-				else if (i == ArtifactGridButtons.Num() - 1)
+
+				//reset our hovered buttons and active piece button
+				HoveredGridButtons.Empty();
+				ActivePieceButton->SetPieceCount(ActivePieceButton->GetPieceCount() - 1);
+				ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
+
+				minigameData->Pieces[(int)ActivePieceButton->ActivePiece] -= 1;
+
+				ActivePieceButton = nullptr;
+
+				PlayerCharacterState->Server_UpdatePressedButtons();
+				PlayerCharacterState->Server_UpdateOtherPlayerPieces(minigameData->Pieces, minigameData->isPlayer1);
+
+				minigameData->PiecesRemaining--;
+				if (minigameData->PiecesRemaining == 0)
 				{
-					EndMinigame(true);
+					//this should be moved to the data class
+					EndMinigame(false);
 				}
-			}
 
-			//reset our hovered buttons and active piece button
-			HoveredGridButtons.Empty();
-			ActivePieceButton->SetPieceCount(ActivePieceButton->GetPieceCount() - 1);
-			ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
-			ActivePieceButton = nullptr;
-
-			PlayerCharacterState->Server_UpdatePressedButtons();
-
-			minigameData->PiecesRemaining--;
-			if (minigameData->PiecesRemaining == 0)
-			{
-				//this should be moved to the data class
-				EndMinigame(false);
+				if (PlayerCharacterState->TutorialManager)
+				{
+					PlayerCharacterState->TutorialManager->SetTutorialStage(ETutorialStage::EndTutorial);
+				}
 			}
 		}
 	}
@@ -200,6 +257,7 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 
 void UMinigameWidget::SetPressedButtonsFromServer()
 {
+
 	for (int i = 0; i < HoveredGridButtons.Num(); i++)
 	{
 		HoveredGridButtons[i]->SetVisibility(ESlateVisibility::Hidden);
@@ -238,6 +296,21 @@ void UMinigameWidget::SetPressedButtonsFromServer()
 	{
 		//this should be moved to the data class
 		EndMinigame(false);
+	}
+}
+
+void UMinigameWidget::SetOtherPlayersPiecesFromServer(TArray<int> piecesRemaining, bool wasCalledByPlayer1)
+{
+	if (wasCalledByPlayer1 != minigameData->isPlayer1)
+	{
+		minigameData->OtherPlayerPieces = piecesRemaining;
+
+		TArray<UWidget*> pieceText = OtherPlayerPiecePanel->GetAllChildren();
+		for (int i = 0; i < pieceText.Num(); i++)
+		{
+			UTextBlock* text = Cast<UTextBlock>(pieceText[i]);
+			text->SetText(FText::FromString(FString::FromInt(piecesRemaining[i])));
+		}
 	}
 }
 
@@ -296,32 +369,40 @@ void UMinigameWidget::RotateShape()
 	{
 		FindHoveredGridButtons(LastAnchorIndex);
 	}
+
+	if (PlayerCharacterState->TutorialManager)
+	{
+		PlayerCharacterState->TutorialManager->SetTutorialStage(ETutorialStage::ClickGrid);
+	}
 }
 
 void UMinigameWidget::SetHoveredButtonsFromServer(TArray<int> indices)
 {
-	ResetHoveredButtons();
-
-	int gridSize = GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows;
-
-	for (int i = 0; i < indices.Num(); i++)
+	if (minigameData->NumPlayers == 2)
 	{
-		UMiniGameGridButtonWidget* button;
-		if (indices[i] < gridSize)
-		{
-			button = Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i]));
-		}
-		else
-		{
-			button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i] - gridSize));
-		}
+		ResetHoveredButtons();
 
-		HoveredGridButtons.Add(button);
+		int gridSize = GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows;
 
-		//Set style
-		FButtonStyle style = button->Button->GetStyle();
-		style.Normal = style.Hovered;
-		button->Button->SetStyle(style);
+		for (int i = 0; i < indices.Num(); i++)
+		{
+			UMiniGameGridButtonWidget* button;
+			if (indices[i] < gridSize)
+			{
+				button = Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i]));
+			}
+			else
+			{
+				button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i] - gridSize));
+			}
+
+			HoveredGridButtons.Add(button);
+
+			//Set style
+			FButtonStyle style = button->Button->GetStyle();
+			style.Normal = style.Hovered;
+			button->Button->SetStyle(style);
+		}
 	}
 }
 
@@ -619,6 +700,13 @@ void UMinigameWidget::EndMinigame(bool foundArtifact)
 
 			Cast<ADinoController>(dinoPlayer->GetPlayerController())->EndMinigame();
 			dinoPlayer->SetMinigame(nullptr);
+		}
+		
+		if (dinoPlayer->TrackedDigSite)
+		{
+			dinoPlayer->TrackedDigSite->SetOwner(dinoPlayer);
+			dinoPlayer->TrackedDigSite;
+			dinoPlayer->TrackedDigSite = nullptr;
 		}
 	}
 
