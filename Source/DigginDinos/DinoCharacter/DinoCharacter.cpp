@@ -30,6 +30,7 @@
 #include "NameplateWidget.h"
 #include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
+#include "Components/AudioComponent.h"
 
 // Sets default values
 ADinoCharacter::ADinoCharacter() :
@@ -73,10 +74,15 @@ ADinoCharacter::ADinoCharacter() :
 	particleEmitter = CreateDefaultSubobject<UNiagaraComponent>("Particle Emitter");
 	particleEmitter->SetupAttachment(RootComponent);
 
+	AudioComp = CreateDefaultSubobject<UAudioComponent>("Audio player");
+	AudioComp->SetupAttachment(RootComponent);
+
 	//I think these are true by default but just to be sure
 	SetReplicates(true);
 	SetReplicateMovement(true);
 	bAlwaysRelevant = true;
+
+
 }
 
 void ADinoCharacter::OnRep_PhoneVisibilityUpdate()
@@ -108,6 +114,7 @@ void ADinoCharacter::BeginPlay()
 	//else if (HasAuthority()) {
 	//	MC_SetNameplateText(GetPlayerState<ADinoCharacterState>()->GetPlayerName());
 	//}
+	OnCharacterMovementUpdated.AddDynamic(this, &ADinoCharacter::OnMove);
 
 }
 
@@ -123,6 +130,18 @@ void ADinoCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
+}
+
+void ADinoCharacter::OnMove(float DeltaTime, FVector OldLocation, const FVector OldVelocity)
+{
+	if (OldVelocity != FVector::Zero()) {
+		if (!AudioComp->IsPlaying()) {
+			AudioComp->Play();
+		}
+	}
+	else {
+		AudioComp->Stop();
+	}
 }
 
 void ADinoCharacter::TogglePhoneMesh()

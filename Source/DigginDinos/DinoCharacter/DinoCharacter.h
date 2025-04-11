@@ -58,6 +58,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	class UNiagaraComponent* particleEmitter;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	class UAudioComponent* AudioComp;
+
 	UFUNCTION()
 	void OnRep_PhoneVisibilityUpdate();
 
@@ -73,7 +76,8 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-
+	UFUNCTION(BlueprintCallable)
+	void OnMove(float DeltaTime, FVector OldLocation, const FVector OldVelocity);
 	/// <summary>
 	/// Hides and reveals the phone model in the dino's hand.
 	/// </summary>

@@ -13,6 +13,7 @@
 #include <Net/UnrealNetwork.h>
 #include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
+#include "Components/AudioComponent.h"
 
 
 // Sets default values
@@ -33,7 +34,8 @@ ADigSite::ADigSite() :
 	RevealedMesh = CreateDefaultSubobject<UStaticMeshComponent>("Revealed Mesh");
 	RevealedMesh->SetupAttachment(RootComponent);
 
-
+	AudioComp = CreateDefaultSubobject<UAudioComponent>("Audio player");
+	AudioComp->SetupAttachment(RootComponent);
 
 	ActiveMesh = CreateDefaultSubobject<UStaticMeshComponent>("Active Mesh");
 	ActiveMesh->SetupAttachment(RootComponent);
@@ -133,6 +135,9 @@ void ADigSite::Server_ResetDigSite_Implementation()
 	SetRevealedModelVisibility(false);
 	revealed = false;
 	NumPlayers = 0;
+	AudioComp->Stop();
+	particleEmitter->Deactivate();
+
 }
 
 void ADigSite::RevealDigSite()
@@ -145,7 +150,7 @@ void ADigSite::Server_RevealDigSite_Implementation()
 	if (!revealed) {
 		SetRevealedModelVisibility(true);
 		revealed = true;
-		particleEmitter->Activate();
+
 	}
 }
 
@@ -158,6 +163,11 @@ void ADigSite::SetRevealedModelVisibility(bool isVisible)
 		}
 		else {
 			RevealedMesh->SetVisibility(isVisible, false);
+
+			if (isVisible) {
+				AudioComp->Play();
+				particleEmitter->Activate();
+			}
 		}
 	
 }
@@ -166,7 +176,6 @@ void ADigSite::SetActiveModelVisibility_Implementation(bool isVisible)
 {
 	//setting the visiblilty, if overrideIsVisible is set, then it's always made visible
 	RevealedMesh->SetVisibility(false, false);
-	UE_LOG(LogTemp, Warning, TEXT("ACTIVE SET TO TRUE"));
 	ActiveMesh->SetVisibility(isVisible, false);
 }
 

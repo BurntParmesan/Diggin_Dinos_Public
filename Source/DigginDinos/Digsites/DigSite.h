@@ -109,6 +109,10 @@ public:
 	class UStaticMeshComponent* BaseMesh;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	class UAudioComponent* AudioComp;
+
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	class UNiagaraSystem* BeachParticle;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
