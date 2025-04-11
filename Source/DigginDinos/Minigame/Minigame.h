@@ -35,26 +35,40 @@ public:
 	AMinigame();
 	// Sets default values for this actor's properties
 	void Init(ADigSite* digsite);
+
+	/// <summary>
+	/// Randomizes the Pieces array but does not update piece buttons. Should only be called before Init to make sure buttons are updated properly.
+	/// </summary>
 	void RandomizePieces();
 public:	
 	void CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor);
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
-	//UFUNCTION(Server,Reliable)
-	//void Server_UpdateHoveredButtons(const TArray<int>& indices);
-
-	//UFUNCTION(Server, Reliable)
-	//void Server_UpdatePressedButtons();
-
+	/// <summary>
+	/// Should only be called from server function in DinoCharacterState.
+	/// </summary>
+	/// <param name="indices">The indices of the hovered buttons. Buttons on the bottom grid should be (index + gridsize)</param>
 	UFUNCTION(NetMulticast, Reliable)
 	void MC_UpdateHoveredButtons(const TArray<int>& indices);
 
+	/// <summary>
+	/// Should only be called from server function in DinoCharacterState.
+	/// </summary>
 	UFUNCTION(NetMulticast, Reliable)
 	void MC_UpdatePressedButtons();
 
+	/// <summary>
+	/// Should only be called from server function in DinoCharacterState.
+	/// </summary>
+	/// <param name="piecesRemaining">Indices in this array should represent an EGamePieceType value. Where the ints are the number of pieces of that type.</param>
+	/// <param name="wasCalledByPlayer1"></param>
 	UFUNCTION(NetMulticast, Reliable)
 	void MC_UpdateOtherPlayerPieces(const TArray<int>& piecesRemaining, const bool wasCalledByPlayer1);
 
+	/// <summary>
+	/// Only used to sync minigame if player 2 joins after player 1 has started playing. Should only be called from server function in DinoCharacterState.
+	/// </summary>
+	/// <param name="indices">The indices of the cleared buttons. Buttons on the bottom grid should be (index + gridsize)</param>
 	UFUNCTION(NetMulticast, Reliable)
 	void MC_SyncPressedButtons(const TArray<int>& indices);
 

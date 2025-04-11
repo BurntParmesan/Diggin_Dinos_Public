@@ -84,8 +84,22 @@ public:
 	/// <param name="digsite">determines the drop table of the artifact</param>
 	//void GenerateArtifacts(ADigSite* digsite);
 
+	/// <summary>
+	/// Should only be called from the multicast function in the minigame data class.
+	/// </summary>
+	/// <param name="indices"> The indices of the hovered buttons. Buttons on the bottom grid should be (index + gridsize)</param>
 	void SetHoveredButtonsFromServer(TArray<int> indices);
+
+	/// <summary>
+	/// Should only be called from the multicast function in the minigame data class.
+	/// </summary>
 	void SetPressedButtonsFromServer();
+
+	/// <summary>
+	/// Should only be called from the multicast function in the minigame data class.
+	/// </summary>
+	/// <param name="piecesRemaining">Indices in this array should represent an EGamePieceType value. Where the ints are the number of pieces of that type.</param>
+	/// <param name="wasCalledByPlayer1"></param>
 	void SetOtherPlayersPiecesFromServer(TArray<int> piecesRemaining, bool wasCalledByPlayer1);
 
 	void SetCharacterState(ADinoCharacterState* state);

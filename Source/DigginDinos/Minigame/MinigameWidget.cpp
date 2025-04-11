@@ -67,15 +67,6 @@ void UMinigameWidget::NativeConstruct()
 		PieceButtons.Add(button->ActivePiece, button);
 		button->SetParentMiniGame(this);
 	}
-
-	////Randomize which pieces the player gets for this minigame
-	//for (int i = 0; i < GameConstants::NumInitialMiniGamePieces; i++)
-	//{
-	//	EGamePieceType randPiece = EGamePieceType(FMath::RandRange(1, GameConstants::NumMiniGamePieceTypes));
-	//	PieceButtons[randPiece]->SetPieceCount(PieceButtons[randPiece]->GetPieceCount() + 1);
-	//}
-
-	//PiecesRemaining = GameConstants::NumInitialMiniGamePieces;
 }
 
 void UMinigameWidget::Init(AMinigame* pminigameData)
@@ -242,7 +233,6 @@ void UMinigameWidget::OnButtonPressed(UButtonUserWidget* pressedButton)
 				minigameData->PiecesRemaining--;
 				if (minigameData->PiecesRemaining == 0)
 				{
-					//this should be moved to the data class
 					EndMinigame(false);
 				}
 
@@ -285,16 +275,12 @@ void UMinigameWidget::SetPressedButtonsFromServer()
 		}
 	}
 
-	//reset our hovered buttons and active piece button
+	//reset our hovered buttons
 	HoveredGridButtons.Empty();
-	//ActivePieceButton->SetPieceCount(ActivePieceButton->GetPieceCount() - 1);
-	//ActivePieceButton->SetColorAndOpacity(ActivePieceButton->BaseColor);
-	//ActivePieceButton = nullptr;
 
 	minigameData->PiecesRemaining--;
 	if (minigameData->PiecesRemaining == 0)
 	{
-		//this should be moved to the data class
 		EndMinigame(false);
 	}
 }
@@ -480,142 +466,6 @@ void UMinigameWidget::FindHoveredGridButtons(int anchorIndex)
 
 	LastAnchorIndex = anchorIndex;
 }
-//void UMinigameWidget::CheckIndiciesAreOnGrid(TArray<int>& indices, int& anchor)
-//{
-//	indices.Sort();
-//
-//	//Check if shape loops horizontally
-//	for (int i = 0; i < indices.Num() - 1; i++)
-//	{
-//		//Get x coordinate of a pair of indicies
-//		int x1 = indices[i] % GameConstants::NumMiniGameColumns;
-//		int x2 = indices[i + 1] % GameConstants::NumMiniGameColumns;
-//
-//		//Flip x values if negative
-//		if (x1 < 0)
-//			x1 += GameConstants::NumMiniGameColumns - 1;
-//
-//		if (x2 < 0)
-//			x2 += GameConstants::NumMiniGameColumns - 1;
-//
-//		//if the x coordinates are too far apart they must be looping around the edge of the grid so we move them back onto the grid
-//		if (abs(x1 - x2) > 2)
-//		{
-//			//use the anchor's x position to determine which way to move the shape 
-//			int mouseX = anchor % GameConstants::NumMiniGameColumns;
-//			if (mouseX > GameConstants::NumMiniGameColumns / 2)
-//			{
-//				for (int j = 0; j < indices.Num(); j++)
-//				{
-//					indices[j]--;
-//				}
-//			}
-//			else
-//			{
-//				for (int j = 0; j < indices.Num(); j++)
-//				{
-//					indices[j]++;
-//				}
-//			}
-//			i = -1;
-//		}
-//	}
-//
-//	//Check if indicies are too high or low
-//	//if the indicies are outside the range of the array move them 
-//	//only works because we sorted the array at the top of the function
-//	while (indices[0] < 0)
-//	{
-//		for (int i = 0; i < indices.Num(); i++)
-//		{
-//			indices[i] += GameConstants::NumMiniGameColumns;
-//		}
-//	}
-//
-//	while (indices[indices.Num() - 1] > GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows - 1)
-//	{
-//		for (int i = 0; i < indices.Num(); i++)
-//		{
-//			indices[i] -= GameConstants::NumMiniGameColumns;
-//		}
-//	}
-//}
-//
-//void UMinigameWidget::GenerateArtifacts(ADigSite* digsite)
-//{
-//	ArtifactList::Artifact artifact;
-//
-//	//get a random artifact from a drop table based on the digsite type
-//	switch (digsite->GetDigSiteType())
-//	{
-//	case EDigSiteType::Jungle:
-//		artifact = ArtifactList::JungleTable[FMath::RandRange(0, ArtifactList::JungleTable.Num() - 1)];
-//		break;
-//	case EDigSiteType::Beach:
-//		artifact = ArtifactList::BeachTable[FMath::RandRange(0, ArtifactList::BeachTable.Num() - 1)];
-//		break;
-//	case EDigSiteType::Field:
-//		artifact = ArtifactList::FieldTable[FMath::RandRange(0, ArtifactList::FieldTable.Num() - 1)];
-//		break;
-//	case EDigSiteType::Mountain:
-//		artifact = ArtifactList::MountainTable[FMath::RandRange(0, ArtifactList::MountainTable.Num() - 1)];
-//		break;
-//	}
-//
-//	int artifactOffset = FMath::RandRange(0, GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
-//	TArray<int> indices;
-//	
-//	//use the relative coordinates from the selected artifact and the random offset to place the artifact on the grid
-//	for (int i = 0; i < artifact.RelativeCoords.Num(); i++)
-//	{
-//		int index = artifact.RelativeCoords[i].Y * GameConstants::NumMiniGameColumns + artifact.RelativeCoords[i].X;
-//		indices.Add(index + artifactOffset);
-//	}
-//
-//	CheckIndiciesAreOnGrid(indices, artifactOffset);
-//
-//	//this is the ui part
-//
-//	//find the button that correlates to each index and set its colour and visibility
-//	for (int i = 0; i < indices.Num(); i++)
-//	{
-//		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i]));
-//		ArtifactGridButtons.Add(button);
-//
-//		UMiniGameGridButtonWidget* widget = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(indices[i]));
-//		widget->SetColorAndOpacity(FLinearColor::Red);
-//		widget->SetVisibility(ESlateVisibility::HitTestInvisible);
-//
-//		//display the artifact's position on the top two layers for debugging
-//		if (ArtifactDebugDisplay == true)
-//		{
-//			Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(indices[i]))->SetColorAndOpacity(FLinearColor::Green);
-//			Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(indices[i]))->SetColorAndOpacity(FLinearColor::Green);
-//		}
-//	}
-//
-//	//add a random number of coins to the grid
-//	int numCoins = FMath::RandRange(0, GameConstants::MaxCoinsPerMinigame);
-//	for (int i = 0; i < numCoins; i++)
-//	{
-//		int index = FMath::RandRange(0, GameConstants::NumMiniGameColumns * GameConstants::NumMiniGameRows);
-//		UMiniGameGridButtonWidget* button = Cast<UMiniGameGridButtonWidget>(ArtifactGridPanel->GetChildAt(index));
-//		//don't add a coin to a location that already has part of an artifact
-//		if (button->Visibility == ESlateVisibility::Hidden)
-//		{
-//			CoinGridButtons.Add(button);
-//			button->SetColorAndOpacity(FLinearColor::White);
-//			button->SetVisibility(ESlateVisibility::HitTestInvisible);
-//
-//			if (ArtifactDebugDisplay == true)
-//			{
-//				Cast<UMiniGameGridButtonWidget>(BottomGridPanel->GetChildAt(index))->SetColorAndOpacity(FLinearColor::Green);
-//				Cast<UMiniGameGridButtonWidget>(GridPanel->GetChildAt(index))->SetColorAndOpacity(FLinearColor::Green);
-//			}
-//		}
-//	}
-//}
-
 	
 void UMinigameWidget::GenerateRotatedShape(TArray<FVector2D>& relativeCoordinates)
 {

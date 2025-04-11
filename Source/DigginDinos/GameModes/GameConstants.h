@@ -49,7 +49,7 @@ namespace GameConstants
 	//Mini Game Constants
 	constexpr int NumMiniGameRows = 9;
 	constexpr int NumMiniGameColumns = 9;
-	constexpr int NumInitialMiniGamePieces = 10;
+	constexpr int NumInitialMiniGamePieces = 20; //Right now 2 pieces are being subtracted every turn so this is doubled as a temp fix
 	constexpr int NumMiniGamePieceTypes = 6;
 	constexpr int MaxCoinsPerMinigame = 5;
 

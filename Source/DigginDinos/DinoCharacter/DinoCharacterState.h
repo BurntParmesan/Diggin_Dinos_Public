@@ -52,12 +52,25 @@ public:
 	UFUNCTION(Server, Reliable)
 	void Server_UpdatePressedButtons();
 
+	/// <summary>
+	/// 
+	/// </summary>
+	/// <param name="piecesRemaining">Indices in this array should represent an EGamePieceType value. Where the ints are the number of pieces of that type.</param>
+	/// <param name="wasCalledByPlayer1"></param>
 	UFUNCTION(Server, Reliable)
 	void Server_UpdateOtherPlayerPieces(const TArray<int>& piecesRemaining, const bool wasCalledByPlayer1);
 
+	/// <summary>
+	/// 
+	/// </summary>
+	/// <param name="indices">The indices of the hovered buttons. Buttons on the bottom grid should be (index + gridsize)</param>
 	UFUNCTION(Server, Reliable)
 	void Server_UpdateHoveredButtons(const TArray<int>& indices);
 
+	/// <summary>
+	/// Only used to sync minigame if player 2 joins after player 1 has started playing.
+	/// </summary>
+	/// <param name="indices">The indices of the cleared buttons. Buttons on the bottom grid should be (index + gridsize)</param>
 	UFUNCTION(Server, Reliable)
 	void Server_SyncPressedButtons(const TArray<int>& indices);
 
