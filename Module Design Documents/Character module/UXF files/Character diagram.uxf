@@ -5,52 +5,52 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>690</x>
-      <y>252</y>
-      <w>222</w>
+      <x>912</x>
+      <y>138</y>
+      <w>492</w>
       <h>72</h>
     </coordinates>
     <panel_attributes>UPhoneContainerWidget
 --
-+PhoneToggleButton: TObjectPtr&lt;UButton&gt;
-+PhoneWidget: TObjectPtr&lt;UPhoneWidget&gt;
-+CollapsedBoneMeterOverlay: TObjectPtr&lt;UOverlay&gt;
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) PhoneToggleButton: TObjectPtr&lt;UButton&gt;
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) PhoneWidget: TObjectPtr&lt;UPhoneWidget&gt;
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) CollapsedBoneMeterOverlay: TObjectPtr&lt;UOverlay&gt;
 --
 +NativeConstruct() : void
-+ToggleState() : void</panel_attributes>
++UFUNCTION() ToggleState() : void</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>906</x>
-      <y>276</y>
-      <w>96</w>
+      <x>1398</x>
+      <y>162</y>
+      <w>132</w>
       <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=1</panel_attributes>
-    <additional_attributes>10.0;10.0;140.0;10.0</additional_attributes>
+    <additional_attributes>10.0;10.0;200.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1080</x>
-      <y>378</y>
+      <x>1608</x>
+      <y>222</y>
       <w>24</w>
-      <h>174</h>
+      <h>66</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
 m1=1
 m2=*</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;270.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;90.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>582</x>
-      <y>444</y>
+      <x>906</x>
+      <y>366</y>
       <w>126</w>
       <h>24</h>
     </coordinates>
@@ -61,121 +61,124 @@ m2=*</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>486</x>
-      <y>540</y>
-      <w>330</w>
-      <h>408</h>
+      <x>798</x>
+      <y>420</y>
+      <w>654</w>
+      <h>444</h>
     </coordinates>
     <panel_attributes>ADinoCharacter
 --
-+PlayerCamera: UCameraComponent*
-+SpringArm: USpringArmComponent*
-+phoneWidget: UPhoneContainerWidget*
-+boneMeterApp: UBoneMeterPhoneApp*
-+rootWidgetTemplate: TSubclassOf&lt;class URootUserWidget&gt;
-+rootWidget: URootUserWidget*
-+DinoMesh: TObjectPtr&lt;UMeshComponent&gt;
-+PhoneMesh: TObjectPtr&lt;UMeshComponent&gt;
-+closetApp: UClosetPhoneApp*
-+NamePlate: UWidgetComponent*
-+MinigameWidgetTemplate: TSubclassOf&lt;UUserWidget&gt;
++UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Camera") PlayerCamera: UCameraComponent*
++UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Camera") SpringArm: USpringArmComponent*
++UPROPERTY() phoneWidget: UPhoneContainerWidget*
++UPROPERTY() boneMeterApp: UBoneMeterPhoneApp*
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Phone") rootWidgetTemplate: TSubclassOf&lt;class URootUserWidget&gt;
++UPROPERTY() rootWidget: URootUserWidget*
++UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"),Replicated) DinoMesh: TObjectPtr&lt;UMeshComponent&gt;
++UPROPERTY(Category = Character, VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true")) PhoneMesh: TObjectPtr&lt;UMeshComponent&gt;
++UPROPERTY() closetApp: UClosetPhoneApp*
++UPROPERTY(EditAnywhere) NamePlate: UWidgetComponent*
++PROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Templates") MinigameWidgetTemplate: TSubclassOf&lt;UUserWidget&gt;
++UPROPERTY(EditAnywhere, BlueprintReadWrite) particleEmitter: UNiagaraComponent*
++UPROPERTY(EditAnywhere, BlueprintReadWrite) AudioComp: UAudioComponent*
 --
 #BeginPlay(): void
 +ADinoCharacter(): void
-+OnRep_PhoneVisibilityUpdate(): void
++UFUNCTION() OnRep_PhoneVisibilityUpdate(): void
 +OnPlayerStateChanged(APlayerState*, APlayerState*): void
 +Tick(float DeltaTime): void
 SetupPlayerInputComponent(UInputComponent*): void
-+TogglePhoneMesh(): void
-+MC_TogglePhoneMesh(): void
-+SetSprintState(bool): void
-+Server_SetSprintState(bool): void
++UFUNCTION() TogglePhoneMesh(): void
++UFUNCTION(NetMulticast, Reliable) MC_TogglePhoneMesh(): void
++UFUNCTION() SetSprintState(bool): void
++UFUNCTION(Server, Reliable) Server_SetSprintState(bool): void
 +GetLifetimeReplicatedProps(TArray&lt;FLifetimeProperty&gt;&amp;): void
-+OnInteract(): void
-+Server_OnInteract(float): void
-+MC_InitMinigame(): void
-+EndMinigame(): void
++UFUNCTION(Client, Reliable) OnInteract(): void
++UFUNCTION(Server, Reliable) Server_OnInteract(float): void
++UFUNCTION(NetMulticast, Reliable) MC_InitMinigame(): void
++UFUNCTION(Client, Reliable) EndMinigame(): void
 +TrackNearestDigsite(): void
-+Server_TrackNearestDigsite(): void
++UFUNCTION(Server, Reliable) Server_TrackNearestDigsite(): void
 +ClearTrackedDigsite(): void
-+Server_ClearTrackedDigsite(): void
++UFUNCTION(Server, Reliable) Server_ClearTrackedDigsite(): void
 +RevealTrackedDigsite(): void
-+Server_RevealTrackedDigsite(): void
-+Client_StopBoneMeter(): void
-+Server_SetDinoModel(UStaticMesh*): void
-+MC_SetDinoModel(UStaticMesh*): void
-+Server_SetDinoMesh(UMaterial*): void
-+MC_SetDinoMesh(UMaterial*): void
-+MC_SetNameplateText(FString&amp;): void
-+Server_SendMessage(FString&amp;): void
-+MC_SendMessage(const FString&amp;): void</panel_attributes>
++UFUNCTION(Server, Reliable) Server_RevealTrackedDigsite(): void
++UFUNCTION(Client, Reliable) Client_StopBoneMeter(): void
++UFUNCTION(Server, Reliable) Server_SetDinoModel(UStaticMesh*): void
++UFUNCTION(NetMulticast, Reliable) MC_SetDinoModel(UStaticMesh*): void
++UFUNCTION(Server, Reliable) Server_SetDinoMesh(UMaterial*): void
++UFUNCTION(NetMulticast, Reliable) MC_SetDinoMesh(UMaterial*): void
++UFUNCTION(NetMulticast, Reliable) MC_SetNameplateText(FString&amp;): void
++UFUNCTION(Server, Reliable) Server_SendMessage(FString&amp;): void
++UFUNCTION(NetMulticast, Reliable) MC_SendMessage(const FString&amp;): void
++UFUNCTION(BlueprintCallable) OnMove(float, FVector, const FVector): void</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>642</x>
-      <y>462</y>
+      <x>966</x>
+      <y>384</y>
       <w>18</w>
-      <h>90</h>
+      <h>48</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;130.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>810</x>
-      <y>582</y>
-      <w>150</w>
-      <h>24</h>
+      <x>1386</x>
+      <y>330</y>
+      <w>102</w>
+      <h>102</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=*
 m2=1</panel_attributes>
-    <additional_attributes>230.0;10.0;10.0;10.0</additional_attributes>
+    <additional_attributes>150.0;10.0;10.0;10.0;10.0;150.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>786</x>
-      <y>318</y>
+      <x>1110</x>
+      <y>204</y>
       <w>24</w>
-      <h>234</h>
+      <h>228</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=1</panel_attributes>
-    <additional_attributes>10.0;370.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;360.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
       <x>0</x>
-      <y>540</y>
-      <w>234</w>
-      <h>372</h>
+      <y>420</y>
+      <w>558</w>
+      <h>402</h>
     </coordinates>
     <panel_attributes>ADinoController
 --
-+InputMappingContext: UInputMappingContext* 
-+MinigameMappingContext: UInputMappingContext* 
-+XMoveInputAction : UInputAction * 
-+YMoveInputAction :  UInputAction *
-+JumpInputAction :  UInputAction *
-+SprintInputAction :  UInputAction *
-+LookInputAction :  UInputAction *
-+MouseMoveAction :  UInputAction *
-+MouseZoomInAction :  UInputAction *
-+MouseZoomOutAction :  UInputAction *
-+InteractAction :  UInputAction *
-+PhoneToggleAction :  UInputAction *
-+MinigameRotateAction :  UInputAction *
-+OpenChatAction : UInputAction*
--DinoCharacter : ADinoCharacter*
--InputSubsystem : UEnhancedInputLocalPlayerSubsystem*
--IsLookActive : Bool
--InvertLookY : Bool
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") InputMappingContext: UInputMappingContext* 
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") MinigameMappingContext: UInputMappingContext* 
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") XMoveInputAction : UInputAction * 
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") YMoveInputAction :  UInputAction *
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") JumpInputAction :  UInputAction *
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") SprintInputAction :  UInputAction *
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") LookInputAction :  UInputAction *
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") MouseMoveAction :  UInputAction *
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") MouseZoomInAction :  UInputAction *
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") MouseZoomOutAction :  UInputAction *
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") InteractAction :  UInputAction *
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") PhoneToggleAction :  UInputAction *
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") MinigameRotateAction :  UInputAction *
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") OpenChatAction : UInputAction*
+-UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") DinoCharacter : ADinoCharacter*
+-UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") InputSubsystem : UEnhancedInputLocalPlayerSubsystem*
+-UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input") IsLookActive : Bool
+-UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Options") InvertLookY : Bool
 --
 +ADinoController()
 #BeginPlay(): void
@@ -203,8 +206,8 @@ m2=1</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>54</x>
-      <y>450</y>
+      <x>378</x>
+      <y>330</y>
       <w>126</w>
       <h>24</h>
     </coordinates>
@@ -215,8 +218,8 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>108</x>
-      <y>468</y>
+      <x>432</x>
+      <y>348</y>
       <w>18</w>
       <h>84</h>
     </coordinates>
@@ -226,21 +229,21 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>228</x>
-      <y>588</y>
-      <w>270</w>
+      <x>552</x>
+      <y>468</y>
+      <w>258</w>
       <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=1</panel_attributes>
-    <additional_attributes>10.0;10.0;430.0;10.0</additional_attributes>
+    <additional_attributes>10.0;10.0;410.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>276</x>
-      <y>774</y>
+      <x>600</x>
+      <y>654</y>
       <w>168</w>
       <h>96</h>
     </coordinates>
@@ -259,8 +262,8 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>228</x>
-      <y>828</y>
+      <x>552</x>
+      <y>708</y>
       <w>60</w>
       <h>18</h>
     </coordinates>
@@ -270,18 +273,17 @@ m2=1</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>324</x>
-      <y>354</y>
-      <w>210</w>
-      <h>84</h>
+      <x>588</x>
+      <y>246</y>
+      <w>270</w>
+      <h>72</h>
     </coordinates>
     <panel_attributes>ADiggingGameModeBase
 --
--PlayerControllerList: TArray&lt;ADinoController*&gt;
-+MaxPlayerNum: int32
+-UPROPERTY() PlayerControllerList: TArray&lt;ADinoController*&gt;
++UPROPERTY() MaxPlayerNum: int32
 --
 +ADiggingGameModeBase(): void
-+GetDigSiteManager(): CDigSiteManager*
 #BeginPlay(): void
 #PostLogin(APlayerController*): void</panel_attributes>
     <additional_attributes/>
@@ -289,19 +291,19 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>438</x>
-      <y>816</y>
-      <w>60</w>
+      <x>762</x>
+      <y>696</y>
+      <w>48</w>
       <h>18</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;.</panel_attributes>
-    <additional_attributes>10.0;10.0;80.0;10.0</additional_attributes>
+    <additional_attributes>10.0;10.0;60.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>354</x>
-      <y>480</y>
+      <x>678</x>
+      <y>360</y>
       <w>126</w>
       <h>24</h>
     </coordinates>
@@ -312,8 +314,8 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>414</x>
-      <y>432</y>
+      <x>738</x>
+      <y>312</y>
       <w>18</w>
       <h>60</h>
     </coordinates>
@@ -323,38 +325,45 @@ m2=1</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>936</x>
-      <y>834</y>
-      <w>252</w>
-      <h>186</h>
+      <x>1698</x>
+      <y>420</y>
+      <w>402</w>
+      <h>246</h>
     </coordinates>
     <panel_attributes>ADinoCharacterState
 --
--Minigame : AMinigame* 
--SaveGame: UDinoSaveGame* 
-+TrackedDigSite: ADigSite*
-+IsPhoneOpen: bool
+-UPROPERTY(ReplicatedUsing = OnRepSetMinigame) Minigame : AMinigame* 
+-UPROPERTY() SaveGame: UDinoSaveGame* 
++UPROPERTY(Replicated) TrackedDigSite: ADigSite*
++UPROPERTY(Replicated) IsPhoneOpen: bool
 +MinigameWidget: UMinigameWidget*
++TutorialManager: ATutorialManager*
 --
 +ADinoCharacterState(): void
-+ GetMinigame() : AMinigame*
++GetMinigame() : AMinigame*
 +SetMinigame(AMinigame* minigame) : void
 +SaveArtifact(EArtifactType, int): void
-+OnRepSetMinigame(): void
++UFUNCTION() OnRepSetMinigame(): void
 +AddMoney(int): void
++SetTutorialCompletion(bool): void
 +SubtractMoney(int): bool
 +AsyncSaveGame(): void
 +GetLifetimeReplicatedProps(TArray&lt;FLifetimeProperty&gt;&amp;): void
 #BeginPlay(): void
 -SaveDelegateFunction(FString&amp;,int32,bool): void
--HideAutoSaveIcon(): void</panel_attributes>
+-HideAutoSaveIcon(): void
++UFUNCTION(Server, Reliable) Server_UpdatePressedButtons(): void
++UFUNCTION(Server, Reliable)Server_UpdateOtherPlayerPieces(const TArray&lt;int&gt;&amp;, const bool): void
++UFUNCTION(Server, Reliable) Server_UpdateHoveredButtons(const TArray&lt;int&gt;&amp;): void
++UFUNCTION(Server, Reliable) Server_SyncPressedButtons(const TArray&lt;int&gt;&amp; indices): void
+</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>984</x>
-      <y>750</y>
+      <x>1806</x>
+      <y>372</y>
       <w>126</w>
       <h>24</h>
     </coordinates>
@@ -365,103 +374,108 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1044</x>
-      <y>768</y>
+      <x>1866</x>
+      <y>390</y>
       <w>18</w>
-      <h>78</h>
+      <h>42</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;110.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>528</x>
-      <y>408</y>
-      <w>48</w>
+      <x>852</x>
+      <y>288</y>
+      <w>42</w>
       <h>144</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
-m2=1</panel_attributes>
+m2=*</panel_attributes>
     <additional_attributes>10.0;10.0;50.0;10.0;50.0;220.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>564</x>
-      <y>174</y>
-      <w>258</w>
-      <h>54</h>
+      <x>624</x>
+      <y>0</y>
+      <w>522</w>
+      <h>96</h>
     </coordinates>
     <panel_attributes>URootUserWidget
 --
-+PhoneContainerWidget : TObjectPtr&lt;UPhoneContainerWidget&gt;
-+MiniMapWidget : TObjectPtr&lt;UMiniMapWidget&gt;</panel_attributes>
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) PhoneContainerWidget : TObjectPtr&lt;UPhoneContainerWidget&gt;
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) MiniMapWidget : TObjectPtr&lt;UMiniMapWidget&gt;
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) ChatWidget: UChatWidget*
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) AutoSaveIcon: TObjectPtr&lt;UImage&gt; 
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) Tutorial1: TObjectPtr&lt;UImage&gt; 
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) Tutorial2: TObjectPtr&lt;UImage&gt;
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) Tutorial3: TObjectPtr&lt;UImage&gt;
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) Tutorial4: TObjectPtr&lt;UImage&gt;</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>570</x>
-      <y>222</y>
+      <x>894</x>
+      <y>90</y>
       <w>24</w>
-      <h>330</h>
+      <h>342</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=1</panel_attributes>
-    <additional_attributes>10.0;530.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;550.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>816</x>
-      <y>204</y>
+      <x>1140</x>
+      <y>60</y>
       <w>84</w>
-      <h>60</h>
+      <h>90</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=1</panel_attributes>
-    <additional_attributes>10.0;10.0;110.0;10.0;110.0;80.0</additional_attributes>
+    <additional_attributes>10.0;10.0;110.0;10.0;110.0;130.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>990</x>
-      <y>252</y>
-      <w>204</w>
-      <h>132</h>
+      <x>1518</x>
+      <y>108</y>
+      <w>510</w>
+      <h>120</h>
     </coordinates>
     <panel_attributes>UPhoneWidget
 --
-+AppTemplates: TArray&lt;TSubclassOf&lt;UPhoneApp&gt;&gt;
-+GridPanel: TObjectPtr&lt;UUniformGridPanel&gt; 
-+AppCanvas: TObjectPtr&lt;UOverlay&gt; 
-+containerWidget: UPhoneContainerWidget*
-#state: EPhoneState
-#Apps: TArray&lt;UPhoneApp*&gt;
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) AppTemplates: TArray&lt;TSubclassOf&lt;UPhoneApp&gt;&gt;
++UPROPERTY(BlueprintReadWrite, meta = (BindWidget)) GridPanel: TObjectPtr&lt;UUniformGridPanel&gt; 
++UPROPERTY(BlueprintReadWrite, meta = (BindWidget)) AppCanvas: TObjectPtr&lt;UOverlay&gt; 
++UPROPERTY() containerWidget: UPhoneContainerWidget*
+#UPROPERTY() state: EPhoneState
+#UPROPERTY() Apps: TArray&lt;UPhoneApp*&gt;
 --
-+NativeConstruct(): void
-+SetState(EPhoneState newState): void
-+ToggleState(): void
-+CloseAllApps(): void
-+Init(): void</panel_attributes>
++UFUNCTION() SetState(EPhoneState newState): void
++UFUNCTION() ToggleState(): void
++UFUNCTION() CloseAllApps(): void
++UFUNCTION() Init(): void</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>948</x>
-      <y>540</y>
-      <w>282</w>
+      <x>1476</x>
+      <y>276</y>
+      <w>552</w>
       <h>90</h>
     </coordinates>
     <panel_attributes>/UPhoneApp/
 --
-+AppContentsTemplate: TSubclassOf&lt;class UPhoneAppWidget&gt;
-+AppButtonTemplate: TSubclassOf&lt;class UPhoneAppButtonWidget&gt;
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI) AppContentsTemplate: TSubclassOf&lt;class UPhoneAppWidget&gt;
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI) AppButtonTemplate: TSubclassOf&lt;class UPhoneAppButtonWidget&gt;
 +AppContents: UPhoneAppWidget*
 +AppButton: UPhoneAppButtonWidget*
 +character: ADinoCharacter*
@@ -473,27 +487,27 @@ m2=1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>810</x>
-      <y>888</y>
-      <w>138</w>
+      <x>1446</x>
+      <y>474</y>
+      <w>264</w>
       <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;.
-double check this relationship</panel_attributes>
-    <additional_attributes>210.0;20.0;10.0;20.0</additional_attributes>
+</panel_attributes>
+    <additional_attributes>420.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>522</x>
-      <y>1002</y>
-      <w>252</w>
+      <x>618</x>
+      <y>924</y>
+      <w>486</w>
       <h>108</h>
     </coordinates>
     <panel_attributes>ADiggingGameStateBase
 --
-+DigSiteManagerTemplate: TSubclassOf&lt;ADigSiteManager&gt;
-+ChatManagerTemplate: TSubclassOf&lt;AChatManager&gt;
++UPROPERTY(EditAnyWhere, Category = "Templates") DigSiteManagerTemplate: TSubclassOf&lt;ADigSiteManager&gt;
++UPROPERTY(EditAnyWhere, Category = "Templates") ChatManagerTemplate: TSubclassOf&lt;AChatManager&gt;
 -DigSiteManager: ADigSiteManager*
 -ChatManager: AChatManager*
 --
@@ -506,8 +520,8 @@ double check this relationship</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>570</x>
-      <y>1140</y>
+      <x>786</x>
+      <y>1062</y>
       <w>126</w>
       <h>24</h>
     </coordinates>
@@ -518,8 +532,8 @@ double check this relationship</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>630</x>
-      <y>1104</y>
+      <x>846</x>
+      <y>1026</y>
       <w>18</w>
       <h>48</h>
     </coordinates>
@@ -529,13 +543,230 @@ double check this relationship</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>636</x>
-      <y>942</y>
-      <w>126</w>
-      <h>72</h>
+      <x>846</x>
+      <y>858</y>
+      <w>18</w>
+      <h>78</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;.
-double check this relationship</panel_attributes>
-    <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
+</panel_attributes>
+    <additional_attributes>10.0;110.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1992</x>
+      <y>798</y>
+      <w>252</w>
+      <h>54</h>
+    </coordinates>
+    <panel_attributes>UMessageListItemWidget
+--
++UPROPERTY(meta = (BindWidget))MessageText: URichTextBlock*
+--
++NativeConstruct():void 
++NativeOnListItemObjectSet(UObject*):void 
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1164</x>
+      <y>948</y>
+      <w>330</w>
+      <h>66</h>
+    </coordinates>
+    <panel_attributes>AChatManager
+--
+--
++AChatManager(): void
+-BeginPlay():void
++UFUNCTION() SendMessageToAllPlayers(const FString&amp;, const FString&amp;): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1536</x>
+      <y>678</y>
+      <w>384</w>
+      <h>168</h>
+    </coordinates>
+    <panel_attributes>UChatWidget
+--
++UPROPERTY(BlueprintReadOnly, meta = (BindWidget)) SendMessageBtn: UButton* 
++UPROPERTY(BlueprintReadOnly, meta = (BindWidget)) MessageTextBox: UEditableText* 
++UPROPERTY(meta = (BindWidget)) MessageListView: UListView* 
++UPROPERTY(meta = (BindWidget)) CollapsedMessageListView: UListView*
++UPROPERTY(meta = (BindWidget)) MessageListSwitcher: UWidgetSwitcher*
++UPROPERTY(meta = (BindWidget)) HoverBorder: UBorder*
+#UPROPERTY() ChatStateTimer: FTimerHandle
+#UPROPERTY() State: EChatWidgetState
+--
++NativeConstruct(): void
++UFUNCTION() SendButtonClicked(): void
++UFUNCTION() MessageCommited(const FText&amp;, ETextCommit::Type): void
++UFUNCTION() AddMessage(class UMessageListItemData*): void
++UFUNCTION() SetState(EChatWidgetState): void
++UFUNCTION() OnTextChanged(const FText&amp;): void
++UFUNCTION() OnElementHovered(): void;
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1992</x>
+      <y>696</y>
+      <w>252</w>
+      <h>48</h>
+    </coordinates>
+    <panel_attributes>UMessageListItemData
+--
++UPROPERTY(BlueprintReadWrite) PlayerName:	FString 
++UPROPERTY(BlueprintReadWrite) Message: FString
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1098</x>
+      <y>978</y>
+      <w>78</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=*
+m2=1</panel_attributes>
+    <additional_attributes>10.0;10.0;110.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1290</x>
+      <y>858</y>
+      <w>18</w>
+      <h>102</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;150.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1446</x>
+      <y>714</y>
+      <w>102</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>150.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1914</x>
+      <y>720</y>
+      <w>90</w>
+      <h>18</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;.</panel_attributes>
+    <additional_attributes>130.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1914</x>
+      <y>822</y>
+      <w>90</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=*
+m2=1</panel_attributes>
+    <additional_attributes>130.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1554</x>
+      <y>918</y>
+      <w>480</w>
+      <h>66</h>
+    </coordinates>
+    <panel_attributes>UNameplateWidget
+--
++UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget)) PlayerNameTextBox: TObjectPtr&lt;UTextBlock&gt;
++UPROPERTY() character: ADinoCharacter* 
+--
++Init(): void
++UFUNCTION() SetNameText(FText): void </panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1404</x>
+      <y>858</y>
+      <w>264</w>
+      <h>72</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>410.0;100.0;410.0;60.0;10.0;60.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2094</x>
+      <y>246</y>
+      <w>186</w>
+      <h>102</h>
+    </coordinates>
+    <panel_attributes>ATutorialManager
+--
++Character: ADinoCharacterState* 
++RootWidget: URootUserWidget* 
++MinigameWidget: UMinigameWidget* 
+#Stage: ETutorialStage
+--
++ATutorialManager(): void
++Tick(float): void
++SetTutorialStage(ETutorialStage): void
+#BeginPlay(): void
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1140</x>
+      <y>24</y>
+      <w>966</w>
+      <h>294</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>10.0;10.0;1520.0;10.0;1520.0;460.0;1590.0;460.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2094</x>
+      <y>342</y>
+      <w>96</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>10.0;220.0;130.0;220.0;130.0;10.0</additional_attributes>
   </element>
 </diagram>

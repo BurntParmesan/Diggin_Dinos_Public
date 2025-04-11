@@ -6,7 +6,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>640</x>
+      <x>184</x>
       <y>0</y>
       <w>80</w>
       <h>24</h>
@@ -17,7 +17,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>952</x>
+      <x>496</x>
       <y>0</y>
       <w>80</w>
       <h>24</h>
@@ -28,7 +28,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>732</x>
+      <x>276</x>
       <y>0</y>
       <w>80</w>
       <h>24</h>
@@ -39,7 +39,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>676</x>
+      <x>220</x>
       <y>128</y>
       <w>8</w>
       <h>24</h>
@@ -50,7 +50,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>676</x>
+      <x>220</x>
       <y>100</y>
       <w>12</w>
       <h>36</h>
@@ -61,7 +61,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>768</x>
+      <x>312</x>
       <y>128</y>
       <w>8</w>
       <h>24</h>
@@ -72,7 +72,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>768</x>
+      <x>312</x>
       <y>20</y>
       <w>12</w>
       <h>116</h>
@@ -83,7 +83,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>128</y>
       <w>8</w>
       <h>24</h>
@@ -94,7 +94,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>20</y>
       <w>12</w>
       <h>116</h>
@@ -105,7 +105,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>680</x>
+      <x>224</x>
       <y>136</y>
       <w>96</w>
       <h>12</h>
@@ -116,7 +116,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>772</x>
+      <x>316</x>
       <y>132</y>
       <w>224</w>
       <h>16</h>
@@ -128,7 +128,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>20</y>
       <w>12</w>
       <h>164</h>
@@ -139,7 +139,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1044</x>
+      <x>588</x>
       <y>0</y>
       <w>80</w>
       <h>24</h>
@@ -150,7 +150,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>176</y>
       <w>8</w>
       <h>24</h>
@@ -161,7 +161,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>992</x>
+      <x>536</x>
       <y>180</y>
       <w>96</w>
       <h>16</h>
@@ -173,7 +173,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>176</y>
       <w>8</w>
       <h>24</h>
@@ -184,7 +184,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>148</y>
       <w>12</w>
       <h>36</h>
@@ -195,7 +195,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>968</x>
+      <x>512</x>
       <y>144</y>
       <w>28</w>
       <h>52</h>
@@ -207,9 +207,9 @@
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>1024</x>
+      <x>568</x>
       <y>268</y>
-      <w>136</w>
+      <w>144</w>
       <h>84</h>
     </coordinates>
     <panel_attributes>if state != newstate</panel_attributes>
@@ -218,7 +218,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>224</y>
       <w>8</w>
       <h>24</h>
@@ -229,7 +229,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>196</y>
       <w>12</w>
       <h>36</h>
@@ -240,7 +240,7 @@
   <element>
     <id>Text</id>
     <coordinates>
-      <x>1024</x>
+      <x>568</x>
       <y>176</y>
       <w>44</w>
       <h>12</h>
@@ -251,7 +251,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1084</x>
+      <x>628</x>
       <y>188</y>
       <w>28</w>
       <h>52</h>
@@ -263,7 +263,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>272</y>
       <w>8</w>
       <h>24</h>
@@ -274,7 +274,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>244</y>
       <w>12</w>
       <h>36</h>
@@ -285,7 +285,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1084</x>
+      <x>628</x>
       <y>240</y>
       <w>28</w>
       <h>52</h>
@@ -297,7 +297,7 @@
   <element>
     <id>Text</id>
     <coordinates>
-      <x>1104</x>
+      <x>648</x>
       <y>260</y>
       <w>56</w>
       <h>12</h>
@@ -308,7 +308,7 @@
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>828</x>
+      <x>372</x>
       <y>600</y>
       <w>216</w>
       <h>140</h>
@@ -319,7 +319,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>320</y>
       <w>8</w>
       <h>24</h>
@@ -330,7 +330,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>292</y>
       <w>12</w>
       <h>36</h>
@@ -341,7 +341,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1084</x>
+      <x>628</x>
       <y>288</y>
       <w>28</w>
       <h>52</h>
@@ -353,7 +353,7 @@
   <element>
     <id>Text</id>
     <coordinates>
-      <x>1104</x>
+      <x>648</x>
       <y>304</y>
       <w>68</w>
       <h>12</h>
@@ -364,7 +364,7 @@
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>1020</x>
+      <x>564</x>
       <y>364</y>
       <w>164</w>
       <h>136</h>
@@ -375,9 +375,9 @@
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>1024</x>
+      <x>568</x>
       <y>412</y>
-      <w>136</w>
+      <w>144</w>
       <h>84</h>
     </coordinates>
     <panel_attributes>if state != newstate</panel_attributes>
@@ -386,7 +386,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1084</x>
+      <x>628</x>
       <y>432</y>
       <w>28</w>
       <h>52</h>
@@ -398,7 +398,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>464</y>
       <w>8</w>
       <h>24</h>
@@ -409,7 +409,7 @@
   <element>
     <id>Text</id>
     <coordinates>
-      <x>1104</x>
+      <x>648</x>
       <y>448</y>
       <w>64</w>
       <h>12</h>
@@ -420,7 +420,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>436</y>
       <w>12</w>
       <h>36</h>
@@ -431,7 +431,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>416</y>
       <w>8</w>
       <h>24</h>
@@ -442,7 +442,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1084</x>
+      <x>628</x>
       <y>384</y>
       <w>28</w>
       <h>52</h>
@@ -454,7 +454,7 @@
   <element>
     <id>Text</id>
     <coordinates>
-      <x>1104</x>
+      <x>648</x>
       <y>404</y>
       <w>60</w>
       <h>12</h>
@@ -465,7 +465,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>388</y>
       <w>12</w>
       <h>36</h>
@@ -476,7 +476,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1084</x>
+      <x>628</x>
       <y>332</y>
       <w>28</w>
       <h>52</h>
@@ -488,7 +488,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>340</y>
       <w>12</w>
       <h>36</h>
@@ -499,7 +499,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>368</y>
       <w>8</w>
       <h>24</h>
@@ -510,7 +510,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>196</y>
       <w>12</w>
       <h>332</h>
@@ -521,7 +521,7 @@
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>1020</x>
+      <x>564</x>
       <y>220</y>
       <w>164</w>
       <h>140</h>
@@ -532,7 +532,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>520</y>
       <w>8</w>
       <h>24</h>
@@ -543,7 +543,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>484</y>
       <w>12</w>
       <h>44</h>
@@ -554,7 +554,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>520</y>
       <w>8</w>
       <h>24</h>
@@ -565,7 +565,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>992</x>
+      <x>536</x>
       <y>524</y>
       <w>96</w>
       <h>16</h>
@@ -577,7 +577,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>992</x>
+      <x>536</x>
       <y>572</y>
       <w>96</w>
       <h>16</h>
@@ -589,7 +589,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>568</y>
       <w>8</w>
       <h>24</h>
@@ -600,7 +600,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>568</y>
       <w>8</w>
       <h>24</h>
@@ -611,7 +611,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1080</x>
+      <x>624</x>
       <y>540</y>
       <w>12</w>
       <h>36</h>
@@ -622,7 +622,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>540</y>
       <w>12</w>
       <h>36</h>
@@ -633,7 +633,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>992</x>
+      <x>536</x>
       <y>580</y>
       <w>96</w>
       <h>16</h>
@@ -645,7 +645,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>964</x>
+      <x>508</x>
       <y>532</y>
       <w>32</w>
       <h>52</h>
@@ -657,7 +657,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>964</x>
+      <x>508</x>
       <y>580</y>
       <w>32</w>
       <h>52</h>
@@ -669,7 +669,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>612</y>
       <w>8</w>
       <h>24</h>
@@ -680,7 +680,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>588</y>
       <w>12</w>
       <h>32</h>
@@ -691,7 +691,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>964</x>
+      <x>508</x>
       <y>628</y>
       <w>32</w>
       <h>52</h>
@@ -703,7 +703,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>660</y>
       <w>8</w>
       <h>24</h>
@@ -714,7 +714,7 @@
   <element>
     <id>Text</id>
     <coordinates>
-      <x>828</x>
+      <x>372</x>
       <y>644</y>
       <w>192</w>
       <h>12</h>
@@ -726,7 +726,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>964</x>
+      <x>508</x>
       <y>676</y>
       <w>32</w>
       <h>52</h>
@@ -738,7 +738,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>708</y>
       <w>8</w>
       <h>24</h>
@@ -749,7 +749,7 @@
   <element>
     <id>Text</id>
     <coordinates>
-      <x>844</x>
+      <x>388</x>
       <y>696</y>
       <w>120</w>
       <h>12</h>
@@ -761,7 +761,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>632</y>
       <w>12</w>
       <h>36</h>
@@ -772,7 +772,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>680</y>
       <w>12</w>
       <h>36</h>
@@ -783,7 +783,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>852</y>
       <w>8</w>
       <h>24</h>
@@ -794,7 +794,7 @@
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>828</x>
+      <x>372</x>
       <y>744</y>
       <w>216</w>
       <h>140</h>
@@ -805,7 +805,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>964</x>
+      <x>508</x>
       <y>820</y>
       <w>32</w>
       <h>52</h>
@@ -817,7 +817,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>964</x>
+      <x>508</x>
       <y>772</y>
       <w>32</w>
       <h>52</h>
@@ -829,7 +829,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>776</y>
       <w>12</w>
       <h>36</h>
@@ -840,7 +840,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>804</y>
       <w>8</w>
       <h>24</h>
@@ -851,7 +851,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>824</y>
       <w>12</w>
       <h>36</h>
@@ -862,7 +862,7 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>756</y>
       <w>8</w>
       <h>24</h>
@@ -873,7 +873,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>728</y>
       <w>12</w>
       <h>36</h>
@@ -884,7 +884,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>964</x>
+      <x>508</x>
       <y>724</y>
       <w>32</w>
       <h>52</h>
@@ -896,7 +896,7 @@
   <element>
     <id>Text</id>
     <coordinates>
-      <x>828</x>
+      <x>372</x>
       <y>788</y>
       <w>192</w>
       <h>12</h>
@@ -908,7 +908,7 @@
   <element>
     <id>Text</id>
     <coordinates>
-      <x>844</x>
+      <x>388</x>
       <y>840</y>
       <w>120</w>
       <h>12</h>
@@ -920,7 +920,7 @@
   <element>
     <id>Text</id>
     <coordinates>
-      <x>636</x>
+      <x>180</x>
       <y>36</y>
       <w>40</w>
       <h>28</h>
@@ -932,7 +932,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>676</x>
+      <x>220</x>
       <y>20</y>
       <w>12</w>
       <h>68</h>
@@ -943,7 +943,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>676</x>
+      <x>220</x>
       <y>80</y>
       <w>8</w>
       <h>24</h>
@@ -954,7 +954,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Text</id>
     <coordinates>
-      <x>932</x>
+      <x>476</x>
       <y>128</y>
       <w>64</w>
       <h>28</h>
@@ -966,7 +966,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Text</id>
     <coordinates>
-      <x>620</x>
+      <x>164</x>
       <y>84</y>
       <w>64</w>
       <h>28</h>
@@ -978,7 +978,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>768</x>
+      <x>312</x>
       <y>148</y>
       <w>12</w>
       <h>760</h>
@@ -989,7 +989,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>676</x>
+      <x>220</x>
       <y>148</y>
       <w>16</w>
       <h>760</h>
@@ -1000,7 +1000,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>900</y>
       <w>8</w>
       <h>24</h>
@@ -1011,7 +1011,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>988</x>
+      <x>532</x>
       <y>872</y>
       <w>12</w>
       <h>36</h>
@@ -1022,7 +1022,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>768</x>
+      <x>312</x>
       <y>900</y>
       <w>8</w>
       <h>24</h>
@@ -1033,7 +1033,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>680</x>
+      <x>224</x>
       <y>900</y>
       <w>8</w>
       <h>24</h>
@@ -1044,7 +1044,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>772</x>
+      <x>316</x>
       <y>900</y>
       <w>224</w>
       <h>16</h>
@@ -1056,7 +1056,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>684</x>
+      <x>228</x>
       <y>900</y>
       <w>92</w>
       <h>16</h>
@@ -1068,7 +1068,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>680</x>
+      <x>224</x>
       <y>948</y>
       <w>8</w>
       <h>24</h>
@@ -1079,7 +1079,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>680</x>
+      <x>224</x>
       <y>920</y>
       <w>12</w>
       <h>36</h>
@@ -1090,7 +1090,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Text</id>
     <coordinates>
-      <x>696</x>
+      <x>240</x>
       <y>948</y>
       <w>72</w>
       <h>28</h>
@@ -1102,7 +1102,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>768</x>
+      <x>312</x>
       <y>948</y>
       <w>8</w>
       <h>24</h>
@@ -1113,7 +1113,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>768</x>
+      <x>312</x>
       <y>920</y>
       <w>12</w>
       <h>36</h>
@@ -1124,7 +1124,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>684</x>
+      <x>228</x>
       <y>952</y>
       <w>92</w>
       <h>16</h>
@@ -1136,7 +1136,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>656</x>
+      <x>200</x>
       <y>908</y>
       <w>32</w>
       <h>56</h>
@@ -1148,7 +1148,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>656</x>
+      <x>200</x>
       <y>92</y>
       <w>28</w>
       <h>52</h>
@@ -1156,5 +1156,171 @@ style=wordwrap</panel_attributes>
     <panel_attributes>lt=&lt;&lt;&lt;-
 </panel_attributes>
     <additional_attributes>50.0;110.0;10.0;110.0;10.0;10.0;50.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLFrame</id>
+    <coordinates>
+      <x>24</x>
+      <y>104</y>
+      <w>900</w>
+      <h>932</h>
+    </coordinates>
+    <panel_attributes>IF DinoCharacter != null</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>708</x>
+      <y>0</y>
+      <w>80</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>_ADinoCharacterState_</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLFrame</id>
+    <coordinates>
+      <x>44</x>
+      <y>980</y>
+      <w>864</w>
+      <h>36</h>
+    </coordinates>
+    <panel_attributes>IF GetPlayerState&lt;ADinoCharacterState&gt;()-&gt;TutorialManager</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>744</x>
+      <y>984</y>
+      <w>8</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>228</x>
+      <y>996</y>
+      <w>524</w>
+      <h>12</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;1290.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>228</x>
+      <y>988</y>
+      <w>524</w>
+      <h>12</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>1290.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>224</x>
+      <y>984</y>
+      <w>8</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Text</id>
+    <coordinates>
+      <x>272</x>
+      <y>984</y>
+      <w>296</w>
+      <h>16</h>
+    </coordinates>
+    <panel_attributes>15) GetPlayerState&lt;ADinoCharacterState&gt;()-&gt;TutorialManager-&gt;SetTutorialStage(ETutorialStage::StartMeter);
+style=wordwrap</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>840</x>
+      <y>984</y>
+      <w>8</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>748</x>
+      <y>996</y>
+      <w>100</w>
+      <h>12</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;230.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>748</x>
+      <y>988</y>
+      <w>100</w>
+      <h>12</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>230.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>744</x>
+      <y>20</y>
+      <w>12</w>
+      <h>972</h>
+    </coordinates>
+    <panel_attributes>lt=.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;2410.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>224</x>
+      <y>968</y>
+      <w>12</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>lt=.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>804</x>
+      <y>0</y>
+      <w>80</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>_ATutorialManager_</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>840</x>
+      <y>20</y>
+      <w>12</w>
+      <h>972</h>
+    </coordinates>
+    <panel_attributes>lt=.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;2410.0</additional_attributes>
   </element>
 </diagram>
