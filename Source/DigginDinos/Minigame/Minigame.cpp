@@ -6,6 +6,8 @@
 #include "MinigameWidget.h"
 #include <ArtifactList.h>
 #include <Net/UnrealNetwork.h>
+#include "DiggingGameStateBase.h"
+#include "DinoCharacterState.h"
 
 #define ActiveArtifact ArtifactList::ArtifactList[Artifact]
 
@@ -158,6 +160,14 @@ void AMinigame::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetim
     DOREPLIFETIME(AMinigame, Artifact);
     DOREPLIFETIME(AMinigame, NumPlayers);
     DOREPLIFETIME(AMinigame, HiddenButtonIndices);
+    DOREPLIFETIME(AMinigame, OwningDigsite);
+}
+
+void AMinigame::EndMinigame()
+{
+    if (OwningDigsite) {
+        OwningDigsite->ResetDigSite();
+    }
 }
 
 void AMinigame::MC_UpdateOtherPlayerPieces_Implementation(const TArray<int>& piecesRemaining, const bool wasCalledByPlayer1)

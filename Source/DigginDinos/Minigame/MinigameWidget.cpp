@@ -549,7 +549,6 @@ void UMinigameWidget::EndMinigame(bool foundArtifact)
 			}
 
 			Cast<ADinoController>(dinoPlayer->GetPlayerController())->EndMinigame();
-			dinoPlayer->SetMinigame(nullptr);
 		}
 		
 		if (dinoPlayer->TrackedDigSite)

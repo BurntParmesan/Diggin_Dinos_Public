@@ -110,6 +110,8 @@ public:
 
 	UFUNCTION(Client, Reliable)
 	void EndMinigame();
+	UFUNCTION(Server, Reliable)
+	void Server_EndMinigame();
 
 	 void TrackNearestDigsite();
 

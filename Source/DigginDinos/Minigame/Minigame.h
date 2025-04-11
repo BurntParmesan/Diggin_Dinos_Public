@@ -72,6 +72,9 @@ public:
 	UFUNCTION(NetMulticast, Reliable)
 	void MC_SyncPressedButtons(const TArray<int>& indices);
 
+	UFUNCTION()
+	void EndMinigame();
+
 	UPROPERTY(Replicated)
 	TArray<int>HiddenButtonIndices;
 
@@ -99,4 +102,7 @@ public:
 	bool isPlayer1;
 
 	UMinigameWidget* widget = nullptr;
+
+	UPROPERTY(Replicated)
+	ADigSite* OwningDigsite;
 };

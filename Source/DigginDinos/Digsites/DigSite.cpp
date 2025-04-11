@@ -53,7 +53,6 @@ void ADigSite::BeginPlay()
 	//hiding the mesh if override is false
 
 	RevealedMesh->SetVisibility(OverrideIsVisible, true);
-	UE_LOG(LogTemp, Warning, TEXT("ACTIVE SET TO FALSE"));
 
 	ActiveMesh->SetVisibility(OverrideIsVisible, true);
 	revealed = false;
@@ -107,6 +106,7 @@ void ADigSite::SetNumPlayers(int num)
 void ADigSite::SetMinigame(AMinigame* minigame)
 {
 	Minigame = minigame;
+	minigame->OwningDigsite = this;
 }
 
 EDigSiteType ADigSite::GetDigSiteType()
@@ -170,6 +170,11 @@ void ADigSite::SetRevealedModelVisibility(bool isVisible)
 			if (isVisible) {
 				AudioComp->Play();
 				particleEmitter->Activate();
+				RevealedMesh->SetCollisionProfileName("BlockAllDynamic");
+			}
+			else {
+				RevealedMesh->SetCollisionProfileName("NoCollision");
+
 			}
 		}
 	
@@ -180,6 +185,14 @@ void ADigSite::SetActiveModelVisibility_Implementation(bool isVisible)
 	//setting the visiblilty, if overrideIsVisible is set, then it's always made visible
 	RevealedMesh->SetVisibility(false, false);
 	ActiveMesh->SetVisibility(isVisible, false);
+	RevealedMesh->SetCollisionProfileName("NoCollision");
+	if (isVisible) {
+		ActiveMesh->SetCollisionProfileName("BlockAllDynamic");
+	}
+	else {
+		ActiveMesh->SetCollisionProfileName("NoCollision");
+
+	}
 }
 
 void ADigSite::OnRep_SetVisibility()

@@ -192,11 +192,7 @@ void ADinoCharacter::OnInteract_Implementation()
 	if (dist <= GameConstants::DigSiteInteractDistance && trackedSite != nullptr)
 	{
 		Server_OnInteract(trackedSite);
-
-		if (GetPlayerState<ADinoCharacterState>()->TutorialManager)
-		{
-			GetPlayerState<ADinoCharacterState>()->TutorialManager->SetTutorialStage(ETutorialStage::SelectBlock);
-		}
+	
 	}
 	else
 	{
@@ -283,20 +279,33 @@ void ADinoCharacter::MC_InitMinigame_Implementation(const bool isPlayer1)
 			minigameWidget->SetCharacterState(Cast<ADinoCharacterState>(GetPlayerState()));
 			gamestate->MinigameWidget = minigameWidget;
 
+			if (GetPlayerState<ADinoCharacterState>()->TutorialManager)
+			{
+				GetPlayerState<ADinoCharacterState>()->TutorialManager->SetTutorialStage(ETutorialStage::SelectBlock);
+			}
+
 			rootWidget->SetVisibility(ESlateVisibility::Collapsed);
 			Client_StopBoneMeter();
 
 			GetController<ADinoController>()->StartMinigame();
+
 		}
 	}
 }
 
 void ADinoCharacter::EndMinigame_Implementation()
 {
+	Server_EndMinigame();
 	GetController<ADinoController>()->EndMinigame();
 
 }
+void ADinoCharacter::Server_EndMinigame_Implementation()
+{
+	Cast<ADinoCharacterState>(GetPlayerState())->GetMinigame()->OwningDigsite->ResetDigSite();
+	Cast<ADinoCharacterState>(GetPlayerState())->SetMinigame(nullptr);
 
+
+}
 void ADinoCharacter::TrackNearestDigsite()
 {
 	 Server_TrackNearestDigsite();

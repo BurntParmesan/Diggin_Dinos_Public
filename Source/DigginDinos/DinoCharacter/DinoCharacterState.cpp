@@ -30,13 +30,14 @@ ADinoCharacterState::ADinoCharacterState()
 void ADinoCharacterState::BeginPlay()
 {
     SaveGame = Cast<UDiggingGameInstance>(GetGameInstance())->SaveGame;
-    if (!SaveGame->HasCompletedTutorial)
-    {
-        TutorialManager = GetWorld()->SpawnActor<ATutorialManager>();
-        TutorialManager->Character = this;
-        //TutorialManager->RootWidget = Cast<ADinoCharacter>(GetPlayerController()->GetCharacter())->rootWidget;
-        TutorialManager->SetTutorialStage(ETutorialStage::OpenPhone);
-    }
+        if (!SaveGame->HasCompletedTutorial)
+        {
+            TutorialManager = GetWorld()->SpawnActor<ATutorialManager>();
+            TutorialManager->Character = this;
+            //TutorialManager->RootWidget = Cast<ADinoCharacter>(GetPlayerController()->GetCharacter())->rootWidget;
+            TutorialManager->SetTutorialStage(ETutorialStage::OpenPhone);
+        }
+    
 }
 
 AMinigame* ADinoCharacterState::GetMinigame()
