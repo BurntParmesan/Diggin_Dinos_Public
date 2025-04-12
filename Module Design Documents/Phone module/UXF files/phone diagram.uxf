@@ -651,7 +651,8 @@ SetupPlayerInputComponent(UInputComponent*): void
 +UFUNCTION(NetMulticast, Reliable) MC_SetNameplateText(FString&amp;): void
 +UFUNCTION(Server, Reliable) Server_SendMessage(FString&amp;): void
 +UFUNCTION(NetMulticast, Reliable) MC_SendMessage(const FString&amp;): void
-+UFUNCTION(BlueprintCallable) OnMove(float, FVector, const FVector): void</panel_attributes>
++UFUNCTION(BlueprintCallable) OnMove(float, FVector, const FVector): void
++UFUNCTION(Server, Reliable) Server_EndMinigame(): void</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
