@@ -32,7 +32,7 @@ void ATutorialManager::Tick(float DeltaTime)
 
 void ATutorialManager::SetTutorialStage(ETutorialStage stage)
 {
-	if (int(Stage) - int(stage) == -1)
+	if (int(Stage) + 1 == int(stage))
 	{
 		Stage = stage;
 		switch (Stage)
@@ -41,7 +41,7 @@ void ATutorialManager::SetTutorialStage(ETutorialStage stage)
 			RootWidget->Tutorial1->SetVisibility(ESlateVisibility::Visible);
 			break;
 		case ETutorialStage::StartMeter:
-			RootWidget = Cast<ADinoCharacter>(Character->GetPlayerController()->GetCharacter())->rootWidget;
+			//RootWidget = Cast<ADinoCharacter>(Character->GetPlayerController()->GetCharacter())->rootWidget;
 			RootWidget->Tutorial1->SetVisibility(ESlateVisibility::Hidden);
 			RootWidget->Tutorial2->SetVisibility(ESlateVisibility::Visible);
 			break;

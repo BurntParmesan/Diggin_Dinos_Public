@@ -112,6 +112,14 @@ void ADinoCharacter::BeginPlay()
 		phoneWidget =Cast<UPhoneContainerWidget>( rootWidget->GetWidgetFromName("PhoneContainerWidget"));
 		rootWidget->AddToViewport();
 		NamePlate->SetVisibility(false);
+
+		ATutorialManager* tutorialManager = Cast<ADinoCharacterState>(GetPlayerState())->TutorialManager;
+		if (tutorialManager)
+		{
+			tutorialManager->RootWidget = rootWidget;
+			tutorialManager->SetTutorialStage(ETutorialStage::OpenPhone);
+		}
+
 	}
 	//else if (HasAuthority()) {
 	//	MC_SetNameplateText(GetPlayerState<ADinoCharacterState>()->GetPlayerName());

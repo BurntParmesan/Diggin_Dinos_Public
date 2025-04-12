@@ -9,6 +9,7 @@
 UENUM(BlueprintType)
 enum class ETutorialStage : uint8
 {
+	Start			UMETA(DisplayName = "Start"),
 	OpenPhone		UMETA(DisplayName = "OpenPhone"),
 	StartMeter		UMETA(DisplayName = "StartMeter"),
 	FindSite		UMETA(DisplayName = "FindSite"),
@@ -38,7 +39,7 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-	ETutorialStage Stage = ETutorialStage::OpenPhone;
+	ETutorialStage Stage = ETutorialStage::Start;
 
 public:	
 	// Called every frame
