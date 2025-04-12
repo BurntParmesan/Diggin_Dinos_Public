@@ -35,7 +35,7 @@ void ADinoCharacterState::BeginPlay()
             TutorialManager = GetWorld()->SpawnActor<ATutorialManager>();
             TutorialManager->Character = this;
             //TutorialManager->RootWidget = Cast<ADinoCharacter>(GetPlayerController()->GetCharacter())->rootWidget;
-            TutorialManager->SetTutorialStage(ETutorialStage::OpenPhone);
+            //TutorialManager->SetTutorialStage(ETutorialStage::OpenPhone);
         }
     
 }
