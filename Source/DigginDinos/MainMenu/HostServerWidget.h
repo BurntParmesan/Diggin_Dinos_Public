@@ -14,6 +14,9 @@ class DIGGINDINOS_API UHostServerWidget : public UUserWidget
 {
 	GENERATED_BODY()
 public:
+	/// <summary>
+	/// Initializes and binds all widgets
+	/// </summary>
 	void NativeConstruct() override;
 
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
@@ -29,18 +32,34 @@ public:
 	UPROPERTY(Transient, meta = (BindWidgetAnim))
 	class UWidgetAnimation* SlideOut;
 
+	/// <summary>
+	/// triggered when container switches to this
+	/// </summary>
 	UFUNCTION()
 	void OnShow();
 
+	/// <summary>
+	/// triggered when host button is clicked
+	/// </summary>
 	UFUNCTION()
 	void HostButtonClicked();
-	UFUNCTION()
 
+	/// <summary>
+	/// Sets the parent container
+	/// </summary>
+	/// <param name="InParentMenu">the new parent</param>
+	UFUNCTION()
 	void SetParent(class UMainMenuContainerWidget* InParentMenu);
-	UFUNCTION()
 
+	/// <summary>
+	/// Triggered when the back button is clicked
+	/// </summary>
+	UFUNCTION()
 	void BackButtonClicked();
 
+	/// <summary>
+	/// Calls the Gmae instance to host a new session
+	/// </summary>
 	UFUNCTION()
 	void HostServer();
 protected:

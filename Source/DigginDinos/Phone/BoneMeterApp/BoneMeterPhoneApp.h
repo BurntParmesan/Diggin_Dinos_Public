@@ -56,6 +56,11 @@ public:
 	UFUNCTION()
 	float GetDistanceToNearestDigSite() { return DistanceToNearestSite; };
 	
+
+	/// <summary>
+	/// returns the tracked digsite
+	/// </summary>
+	/// <returns>the digsite the player is tracking</returns>
 	UFUNCTION()
 	class ADigSite* GetTrackedDigSite();
 protected:

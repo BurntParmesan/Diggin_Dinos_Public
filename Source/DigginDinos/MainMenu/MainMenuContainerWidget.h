@@ -26,17 +26,30 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "UI")
 	TSubclassOf<UUserWidget> HostServerWidgetTemplate;
 
+	/// <summary>
+	/// Hides all other widgets and reveals the main menu
+	/// </summary>
 	UFUNCTION(BlueprintCallable)
 	void ShowMainMenu();
 
+	/// <summary>
+	/// Hides all other widgets and reveals the server selector
+	/// </summary>
 	UFUNCTION(BlueprintCallable)
 	void ShowServerSelector();
 
+	/// <summary>
+	/// hides all other widgets and reveals the hosting screen
+	/// </summary>
 	UFUNCTION(BlueprintCallable)
 	void ShowHostServer();
 
 
 protected:
+
+	/// <summary>
+	/// Initializes and binds all widgets
+	/// </summary>
 	virtual void NativeConstruct() override;
 	class UMainMenuWidget* MainMenuWidget;
 	class UServerSelectionWidget* ServerSelectionWidget;

@@ -21,6 +21,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UTextBlock> PlayerNameTextBox;
 
+	/// <summary>
+	/// Sets PlayerNameTextBox to the provided text
+	/// </summary>
+	/// <param name="newName"></param>
 	UFUNCTION()
 	void SetNameText(FText newName);
 

@@ -1,5 +1,8 @@
 // Copyright Sandcastle games - Created for Algonquin college GAM1528_020
-
+//Author: Felix Turgeon
+//Change log: 
+//	4-11-2025: Added comment block at top -FT
+//	4-4-2025: Initial creation - FT
 
 #include "ChatManager.h"
 #include <DinoCharacter.h>
@@ -30,14 +33,14 @@ void AChatManager::Tick(float DeltaTime)
 
 void AChatManager::SendMessageToAllPlayers(const FString& sender, const FString& message)
 {
-	//get local player
-//get their chat component
-//add message
+	//get character
 	ADinoCharacter* character = Cast<ADinoCharacter>(GetGameInstance()->GetFirstLocalPlayerController()->GetCharacter());
-	UMessageListItemData* messageObj = NewObject<UMessageListItemData>();
-	messageObj->PlayerName = sender;
-	messageObj->Message = message;
 	if (character) {
+		//craft message data
+		UMessageListItemData* messageObj = NewObject<UMessageListItemData>();
+		messageObj->PlayerName = sender;
+		messageObj->Message = message;
+		//add to list
 		character->rootWidget->ChatWidget->AddMessage(messageObj);
 	}
 }

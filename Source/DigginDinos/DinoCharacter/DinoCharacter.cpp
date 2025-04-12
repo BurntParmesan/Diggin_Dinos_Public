@@ -1,6 +1,7 @@
 // Copyright Sandcastle games - Created for Algonquin college GAM1528_020
 //Author: Felix Turgeon
 //Change log: 
+//  3-15-2025: Began networking changes - FT
 //	3-7-2025: Added comments to functions -FT
 //	3-5-2025: Added phone model to player model -FT
 //	3-4-2025: Replaced PhoneWidget with RootWidget -FT
@@ -31,7 +32,6 @@
 #include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
 #include "Components/AudioComponent.h"
-
 #include "TutorialManager.h"
 
 // Sets default values
@@ -70,26 +70,28 @@ ADinoCharacter::ADinoCharacter() :
 	PhoneMesh = CreateDefaultSubobject<UStaticMeshComponent>("Phone Mesh");
 	PhoneMesh->SetupAttachment(DinoMesh, FName("PhoneSocket"));
 
+	//setting up the nameplate widget
 	NamePlate = CreateDefaultSubobject<UWidgetComponent>("Name Plate");
 	NamePlate->SetupAttachment(RootComponent);
 
+	//setting up particle emitter
 	particleEmitter = CreateDefaultSubobject<UNiagaraComponent>("Particle Emitter");
 	particleEmitter->SetupAttachment(RootComponent);
 
+	//setting up audio component
 	AudioComp = CreateDefaultSubobject<UAudioComponent>("Audio player");
 	AudioComp->SetupAttachment(RootComponent);
 
-	//I think these are true by default but just to be sure
+	//setting up replication
 	SetReplicates(true);
 	SetReplicateMovement(true);
 	bAlwaysRelevant = true;
-
-
 }
 
 void ADinoCharacter::OnRep_PhoneVisibilityUpdate()
 {
-		PhoneMesh->SetVisibility(GetPlayerState<ADinoCharacterState>()->IsPhoneOpen);
+	//apply new visibility
+	PhoneMesh->SetVisibility(GetPlayerState<ADinoCharacterState>()->IsPhoneOpen);
 }
 
 void ADinoCharacter::OnPlayerStateChanged(APlayerState* NewPlayerState, APlayerState* OldPlayerState)
@@ -113,9 +115,6 @@ void ADinoCharacter::BeginPlay()
 		rootWidget->AddToViewport();
 		NamePlate->SetVisibility(false);
 	}
-	//else if (HasAuthority()) {
-	//	MC_SetNameplateText(GetPlayerState<ADinoCharacterState>()->GetPlayerName());
-	//}
 	OnCharacterMovementUpdated.AddDynamic(this, &ADinoCharacter::OnMove);
 
 }
@@ -136,6 +135,7 @@ void ADinoCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 void ADinoCharacter::OnMove(float DeltaTime, FVector OldLocation, const FVector OldVelocity)
 {
+	//play audio if player is moving
 	if (OldVelocity != FVector::Zero()) {
 		if (!AudioComp->IsPlaying()) {
 			AudioComp->Play();
@@ -153,6 +153,7 @@ void ADinoCharacter::TogglePhoneMesh()
 
 void ADinoCharacter::MC_TogglePhoneMesh_Implementation()
 {
+	//opens phone if closed, closes phone if open
 	GetPlayerState<ADinoCharacterState>()->IsPhoneOpen = !GetPlayerState<ADinoCharacterState>()->IsPhoneOpen;
 	PhoneMesh->SetVisibility(GetPlayerState<ADinoCharacterState>()->IsPhoneOpen);
 
@@ -186,27 +187,29 @@ void ADinoCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 
 void ADinoCharacter::OnInteract_Implementation()
 {
-	//go to server side, here you'll get the minigame data and pass to state, which will replicate back here
+	//check if tracked digsite is close enough
 	float dist = boneMeterApp->GetDistanceToNearestDigSite();
 	ADigSite* trackedSite = Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite;
 	if (dist <= GameConstants::DigSiteInteractDistance && trackedSite != nullptr)
 	{
 		Server_OnInteract(trackedSite);
-	
 	}
 	else
 	{
+		//find a digsite that another player might be using
 		Server_FindInteractedDigSite();
 	}
 }
 
 void ADinoCharacter::Server_FindInteractedDigSite_Implementation()
 {
+	//check distance to digsite
 	ADiggingGameStateBase* gameState = GetWorld()->GetGameState<ADiggingGameStateBase>();
 	ADigSite* closestSite = gameState->GetDigSiteManager()->GetNearestValidDigSiteToPlayer(this, 0);
 	float dist = this->GetDistanceTo(closestSite);
 	if (dist <= GameConstants::DigSiteInteractDistance)
 	{
+		//update tutorial if in progress
 		if (GetPlayerState<ADinoCharacterState>()->TutorialManager)
 		{
 			GetPlayerState<ADinoCharacterState>()->TutorialManager->SetTutorialStage(ETutorialStage::SelectBlock);
@@ -217,11 +220,13 @@ void ADinoCharacter::Server_FindInteractedDigSite_Implementation()
 
 void ADinoCharacter::Server_OnInteract_Implementation(ADigSite* interactedSite)
 {
+	//check if digsite is valid
 	ADigSite* TrackedSite = Cast<ADinoCharacterState>(GetPlayerState())->TrackedDigSite;
 	if (TrackedSite == interactedSite && TrackedSite != nullptr)
 	{
 		if (TrackedSite->GetNumPlayers() == 0)
 		{
+			//create minigame if no players
 			AMinigame* minigame = GetWorld()->SpawnActor<AMinigame>(TrackedSite->GetActorLocation(), FRotator());
 			//minigame->SetOwner(this);
 			minigame->Init(TrackedSite);
@@ -237,6 +242,7 @@ void ADinoCharacter::Server_OnInteract_Implementation(ADigSite* interactedSite)
 		}
 		else if (TrackedSite->GetNumPlayers() == 1)
 		{
+			//join minigame in progress
 			TrackedSite->SetNumPlayers(2);
 			GetPlayerState<ADinoCharacterState>()->SetMinigame(TrackedSite->GetMinigame());
 
@@ -248,6 +254,7 @@ void ADinoCharacter::Server_OnInteract_Implementation(ADigSite* interactedSite)
 	}
 	else if (TrackedSite != interactedSite && interactedSite->revealed == true && interactedSite->GetNumPlayers() == 1)
 	{
+		//join minigame in progress
 		interactedSite->SetNumPlayers(2);
 		GetPlayerState<ADinoCharacterState>()->SetMinigame(interactedSite->GetMinigame());
 
@@ -262,7 +269,7 @@ void ADinoCharacter::MC_InitMinigame_Implementation(const bool isPlayer1)
 {
 	if (IsLocallyControlled())
 	{
-		//now that you have it, call start minigame to create the widget
+		//create minigame widget and show to player
 		UMinigameWidget* minigameWidget = CreateWidget<UMinigameWidget>(GetWorld(), MinigameWidgetTemplate);
 		ADinoCharacterState* gamestate = GetPlayerState<ADinoCharacterState>();
 		auto* minigame = gamestate->GetMinigame();
@@ -302,9 +309,7 @@ void ADinoCharacter::EndMinigame_Implementation()
 void ADinoCharacter::Server_EndMinigame_Implementation()
 {
 	Cast<ADinoCharacterState>(GetPlayerState())->GetMinigame()->OwningDigsite->ResetDigSite();
-	Cast<ADinoCharacterState>(GetPlayerState())->SetMinigame(nullptr);
-
-
+	Cast<ADinoCharacterState>(GetPlayerState())->SetMinigame(nullptr);=
 }
 void ADinoCharacter::TrackNearestDigsite()
 {
@@ -344,6 +349,7 @@ void ADinoCharacter::Server_SetDinoModel_Implementation(UStaticMesh* newMesh)
 void ADinoCharacter::MC_SetDinoModel_Implementation(UStaticMesh* newMesh)
 {
 	GetComponentByClass<UStaticMeshComponent>()->SetStaticMesh(newMesh);
+	//move phone to new socket position
 	PhoneMesh->DetachFromParent();
 	PhoneMesh->AttachToComponent(GetComponentByClass<UStaticMeshComponent>(),FAttachmentTransformRules::SnapToTargetNotIncludingScale, FName("PhoneSocket"));
 }

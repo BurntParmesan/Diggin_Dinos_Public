@@ -15,8 +15,17 @@ class DIGGINDINOS_API UUSessionListItemUserWidget : public UUserWidget, public I
 {
 	GENERATED_BODY()
 public:
+
+	/// <summary>
+	/// initializes and binds all widgets
+	/// </summary>
 	virtual void NativeConstruct() override;
 
+
+	/// <summary>
+	/// sets the values of the widget based on the provided object
+	/// </summary>
+	/// <param name="ListItemObject">the data</param>
 	virtual void NativeOnListItemObjectSet(UObject* ListItemObject) override;
 
 	UPROPERTY(meta = (BindWidget))
@@ -27,5 +36,10 @@ public:
 
 	UPROPERTY(meta = (BindWidget))
 	class UTextBlock* MaxPlayersText;
+
+	/// <summary>
+	/// Triggered when the item is selected
+	/// </summary>
+	/// <param name="IsSelected"></param>
 	void SetItemSelected(bool IsSelected);
 };

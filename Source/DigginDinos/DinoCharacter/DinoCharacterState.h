@@ -1,6 +1,7 @@
 // Copyright Sandcastle games - Created for Algonquin college GAM1528_020
 //Author: Felix Turgeon
 //Change log: 
+//	3-18-2025: Updated to account for networking -FT
 //  3-5-2025: Added function summaries -FT
 //	3-3-2025: Added comment block at top -FT
 //	1-27-2025: Initial creation - FT
@@ -24,6 +25,9 @@ class DIGGINDINOS_API ADinoCharacterState : public APlayerState
 	
 
 public:
+	/// <summary>
+/// Initializes the characters components and properties
+/// </summary>
 	ADinoCharacterState();
 
 	/// <summary>
@@ -37,23 +41,53 @@ public:
 	/// </summary>
 	/// <param name="minigame">A UMinigameWidget pointer to store </param>
 	void SetMinigame(AMinigame* minigame);
+	/// <summary>
+	/// Saves artifact data to the player's save file
+	/// </summary>
+	/// <param name="artifact"> artifact to save</param>
+	/// <param name="numCoins">coins to add to save</param>
 	void SaveArtifact(EArtifactType artifact, int numCoins = 0);
 
+	/// <summary>
+	/// Triggered when minigame is replicated
+	/// </summary>
 	UFUNCTION()
 	void OnRepSetMinigame();
 
+	/// <summary>
+	/// adds to the players money count
+	/// </summary>
+	/// <param name="money">the amount to add</param>
 	void AddMoney(int money);
+
+	/// <summary>
+	/// substracts from the players money count
+	/// </summary>
+	/// <param name="money">the amount to substract</param>
+	/// <returns>if substraction was successful</returns>
 	bool SubtractMoney(int money);
 
+	/// <summary>
+	/// sets the players savefile HasCompletedTutorial value
+	/// </summary>
+	/// <param name="state">the value to set it to</param>
 	void SetTutorialCompletion(bool state);
 
+
+	/// <summary>
+	/// saves the player's game to the system
+	/// </summary>
 	void AsyncSaveGame();
 
+
+	/// <summary>
+	/// updates the minigame when a button is pressed
+	/// </summary>
 	UFUNCTION(Server, Reliable)
 	void Server_UpdatePressedButtons();
 
 	/// <summary>
-	/// 
+	/// updates the other player's piece counts
 	/// </summary>
 	/// <param name="piecesRemaining">Indices in this array should represent an EGamePieceType value. Where the ints are the number of pieces of that type.</param>
 	/// <param name="wasCalledByPlayer1"></param>
@@ -61,7 +95,7 @@ public:
 	void Server_UpdateOtherPlayerPieces(const TArray<int>& piecesRemaining, const bool wasCalledByPlayer1);
 
 	/// <summary>
-	/// 
+	/// updates the minigame to show which pieces are hovered
 	/// </summary>
 	/// <param name="indices">The indices of the hovered buttons. Buttons on the bottom grid should be (index + gridsize)</param>
 	UFUNCTION(Server, Reliable)
@@ -74,6 +108,10 @@ public:
 	UFUNCTION(Server, Reliable)
 	void Server_SyncPressedButtons(const TArray<int>& indices);
 
+	/// <summary>
+	/// sets properties to be replicated
+	/// </summary>
+	/// <param name="OutLifetimeProps"></param>
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 protected:

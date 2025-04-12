@@ -126,16 +126,6 @@ void UDiggingGameInstance::LeaveSession()
     }
 }
 
-void UDiggingGameInstance::SetPlayerName(const FString& NewName)
-{
-    PlayerName = NewName;
-}
-
-FString UDiggingGameInstance::GetPlayerName()
-{
-    return PlayerName;
-}
-
 void UDiggingGameInstance::LoadGame()
 {
     if (UDinoSaveGame* loadedGame = Cast<UDinoSaveGame>(UGameplayStatics::LoadGameFromSlot("DinoSave", 0)))

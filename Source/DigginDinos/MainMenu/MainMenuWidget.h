@@ -15,6 +15,9 @@ class DIGGINDINOS_API UMainMenuWidget : public UUserWidget
 	GENERATED_BODY()
 public:
 
+	/// <summary>
+	/// Initlaizes and binds all widgets
+	/// </summary>
 	void NativeConstruct() override;
 
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
@@ -31,9 +34,16 @@ public:
 	UPROPERTY(Transient, meta = (BindWidgetAnim))
 	class UWidgetAnimation* SlideOut;
 
-
+	/// <summary>
+	/// Sets the parent widget
+	/// </summary>
+	/// <param name="InParentMenu">The new parent</param>
 	void SetParent(class UMainMenuContainerWidget* InParentMenu);
 
+
+	/// <summary>
+	/// triggers when the widget is switched to
+	/// </summary>
 	UFUNCTION()
 	void OnShow();
 
@@ -41,11 +51,22 @@ public:
 	class UMainMenuContainerWidget* ParentMenu;
 
 protected:
+
+	/// <summary>
+	/// Triggered when the host button is clicked, goes to the host server screen
+	/// </summary>
 	UFUNCTION()
 	void NewButtonClicked();
+
+	/// <summary>
+	/// Triggered when the join button is clicked, goes to the server selection screen
+	/// </summary>
 	UFUNCTION()
 	void LoadButtonClicked();
 
+	/// <summary>
+	/// triggered when the quit button is clicked, closes the game
+	/// </summary>
 	UFUNCTION()
 	void QuitButtonClicked();
 
