@@ -317,7 +317,7 @@ void ADinoCharacter::EndMinigame_Implementation()
 void ADinoCharacter::Server_EndMinigame_Implementation()
 {
 	Cast<ADinoCharacterState>(GetPlayerState())->GetMinigame()->OwningDigsite->ResetDigSite();
-	Cast<ADinoCharacterState>(GetPlayerState())->SetMinigame(nullptr);=
+	Cast<ADinoCharacterState>(GetPlayerState())->SetMinigame(nullptr);
 }
 void ADinoCharacter::TrackNearestDigsite()
 {
